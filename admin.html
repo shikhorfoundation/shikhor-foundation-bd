@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel | Shikhor Foundation</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -61,6 +64,7 @@
       font-weight: 600;
       cursor: pointer;
       font-size: 0.92rem;
+      text-decoration: none;
     }
     .btn-primary { background: var(--earth-brown); color: var(--white); }
     .btn-primary:hover { background: var(--deep-brown); }
@@ -96,29 +100,20 @@
       <div style="text-align:center;margin-bottom:16px;">
         <img src="logo.png" alt="Shikhor Foundation" style="height:56px;margin:0 auto 10px;" />
         <h1 style="font-size:1.45rem;margin-bottom:4px;">Admin Sign In</h1>
-        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Shikhor Foundation (Free Sheet Mode)</p>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Shikhor Foundation</p>
       </div>
       <form id="loginForm">
         <div class="form-row">
-          <label>Admin User</label>
-          <select class="select" name="adminId" required>
-            <option value="ADMIN-001|shikhor@bd-1|MAIN_ADMIN">ADMIN-001 (shikhor@bd-1) — Main Admin</option>
-            <option value="ADMIN-002|shikhor@bd-01|REGULAR_ADMIN">ADMIN-002 (shikhor@bd-01)</option>
-            <option value="ADMIN-003|shikhor@bd-001|REGULAR_ADMIN">ADMIN-003 (shikhor@bd-001)</option>
-            <option value="ADMIN-004|shikhor@bd-0001|REGULAR_ADMIN">ADMIN-004 (shikhor@bd-0001)</option>
-            <option value="ADMIN-005|shikhor@bd-00001|REGULAR_ADMIN">ADMIN-005 (shikhor@bd-00001)</option>
-          </select>
+          <label for="usernameInput">Username</label>
+          <input id="usernameInput" class="input" type="text" name="username" autocomplete="username" required />
         </div>
         <div class="form-row">
-          <label>Password</label>
-          <input class="input" type="password" name="password" required />
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" class="input" type="password" name="password" autocomplete="current-password" required />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
         <div id="loginMsg" class="msg"></div>
       </form>
-      <p style="margin:14px 0 0;font-size:0.78rem;color:var(--muted);">
-        In browser-only free mode, set your own SHA-256 hash in ALLOWED_PASS_SHA256 before deploying.
-      </p>
     </div>
   </div>
 
@@ -175,12 +170,12 @@
         </div>
 
         <div class="card">
-          <h2>Quick Guide (100% Free Mode)</h2>
+          <h2>Activity &amp; Audit Notes</h2>
           <p style="color:var(--muted);font-size:0.9rem;">
             Every action recorded here appends a structured row to <strong>Website Activity Log</strong> inside your Google Sheet.
           </p>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0;">
-            <strong>Main Admin vs Regular Admin:</strong> Main Admin oversees team/admin records and audit logs, while Regular Admins manage day-to-day content updates.
+            Configure authorized admin credentials/hashes in the script block before publishing.
           </p>
         </div>
       </div>
@@ -190,7 +185,16 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
-    const ALLOWED_PASS_SHA256 = "";
+
+    // Map username -> { adminId, role, passSha256 }
+    // Set strong SHA-256 hex hashes in passSha256 before deploying
+    const ADMIN_ACCOUNTS = {
+      "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
+      "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN", passSha256: "" },
+      "shikhor@bd-001": { adminId: "ADMIN-003", role: "REGULAR_ADMIN", passSha256: "" },
+      "shikhor@bd-0001": { adminId: "ADMIN-004", role: "REGULAR_ADMIN", passSha256: "" },
+      "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN", passSha256: "" }
+    };
 
     let currentAdmin = null;
 
@@ -211,29 +215,36 @@
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const [adminId, username, role] = String(fd.get("adminId")).split("|");
+      const username = String(fd.get("username") || "").trim();
       const pass = String(fd.get("password") || "");
       const msg = document.getElementById("loginMsg");
 
-      if (ALLOWED_PASS_SHA256) {
+      const acct = ADMIN_ACCOUNTS[username];
+      if (!acct) {
+        msg.className = "msg err";
+        msg.textContent = "Invalid username or password.";
+        return;
+      }
+
+      if (acct.passSha256) {
         const digest = await sha256Hex(pass);
-        if (digest !== ALLOWED_PASS_SHA256) {
+        if (digest !== acct.passSha256) {
           msg.className = "msg err";
-          msg.textContent = "Invalid password.";
+          msg.textContent = "Invalid username or password.";
           return;
         }
       }
 
-      currentAdmin = { adminId, username, role };
+      currentAdmin = { adminId: acct.adminId, username, role: acct.role };
       const now = new Date();
       await sendLog("Admin & Security Log", [
-        "SEC-" + now.getTime(), now.toISOString(), adminId, username, "LOGIN", "Signed in via Admin Panel", "browser"
+        "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in via Admin Panel", "browser"
       ]);
 
       document.getElementById("loginBox").style.display = "none";
       document.getElementById("dashBox").style.display = "block";
-      document.getElementById("whoAmI").textContent = `${adminId} (${username})`;
-      document.getElementById("roleTag").textContent = role;
+      document.getElementById("whoAmI").textContent = `${acct.adminId} (${username})`;
+      document.getElementById("roleTag").textContent = acct.role;
     });
 
     document.getElementById("activityForm").addEventListener("submit", async (e) => {
