@@ -50,11 +50,13 @@
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.94rem;
+      background: var(--white);
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 9px 16px;
       border-radius: 8px;
       border: none;
@@ -68,8 +70,34 @@
     .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
     .btn-primary { background: var(--earth-brown); color: var(--white); }
     .btn-primary:hover { background: var(--deep-brown); }
+    .btn-accent { background: var(--warm-clay); color: var(--white); }
+    .btn-accent:hover { background: var(--deep-brown); }
     .btn-danger { background: #9B2C2C; color: var(--white); }
     .btn-outline { background: transparent; border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1px dashed var(--warm-clay);
+      border-radius: 10px;
+      background: var(--cream);
+    }
+    .thumb-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--warm-clay);
+      background: var(--white);
+      flex-shrink: 0;
+    }
+    .upload-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
     .topbar {
       background: var(--deep-brown);
@@ -90,7 +118,6 @@
       font-weight: 700;
     }
 
-    /* Sidebar Folder Layout */
     .workspace {
       display: grid;
       grid-template-columns: 250px 1fr;
@@ -140,6 +167,20 @@
       margin-bottom: 10px;
       background: var(--cream);
       flex-wrap: wrap;
+    }
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .row-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--warm-clay);
+      background: var(--white);
+      flex-shrink: 0;
     }
     .msg { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
     .msg.ok { display: block; background: #E3EFE8; color: var(--ok); }
@@ -203,22 +244,31 @@
           <div class="card">
             <h2>Team Members Folder (Add / Edit / Delete)</h2>
             <form id="teamForm">
-              <input type="hidden" name="editId" id="teamEditId" />
+              <input type="hidden" id="teamEditId" />
+              <input type="hidden" id="teamPhotoData" />
               <div class="grid-2">
                 <div class="form-row">
                   <label>Member Name *</label>
-                  <input class="input" type="text" name="name" id="teamNameInput" required />
+                  <input class="input" type="text" id="teamNameInput" required />
                 </div>
                 <div class="form-row">
                   <label>Designation / Role *</label>
-                  <input class="input" type="text" name="role" id="teamRoleInput" required />
+                  <input class="input" type="text" id="teamRoleInput" required />
                 </div>
               </div>
+
               <div class="form-row">
-                <label>Photo File Name (e.g. zarif.jpg or leave empty)</label>
-                <input class="input" type="text" name="photo" id="teamPhotoInput" placeholder="member.jpg" />
+                <label>Member Photo (Any file name from File Explorer)</label>
+                <input type="file" id="teamFilePicker" accept="image/*" style="display:none;" />
+                <div class="upload-box">
+                  <img id="teamThumbPreview" class="thumb-preview" src="logo.png" alt="Preview" />
+                  <button type="button" class="btn btn-accent btn-sm" id="teamUploadBtn">Upload Image</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="teamClearPhotoBtn">Remove Photo</button>
+                  <span id="teamFileNameLabel" class="upload-meta">No file selected yet</span>
+                </div>
               </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
                 <button type="submit" class="btn btn-primary" id="teamSaveBtn">Add Member</button>
                 <button type="button" class="btn btn-outline" id="teamResetBtn">Clear Form</button>
               </div>
@@ -237,22 +287,33 @@
           <div class="card">
             <h2>Notices Folder (Create / Edit / Delete)</h2>
             <form id="noticeForm">
-              <input type="hidden" name="editId" id="noticeEditId" />
+              <input type="hidden" id="noticeEditId" />
+              <input type="hidden" id="noticeImageData" />
               <div class="grid-2">
                 <div class="form-row">
                   <label>Notice Title *</label>
-                  <input class="input" type="text" name="title" id="noticeTitleInput" required />
+                  <input class="input" type="text" id="noticeTitleInput" required />
                 </div>
                 <div class="form-row">
                   <label>Date / Label *</label>
-                  <input class="input" type="text" name="date" id="noticeDateInput" value="November 2026" required />
+                  <input class="input" type="text" id="noticeDateInput" value="November 2026" required />
                 </div>
               </div>
               <div class="form-row">
                 <label>Notice Details *</label>
-                <textarea class="textarea" rows="3" name="body" id="noticeBodyInput" required></textarea>
+                <textarea class="textarea" rows="3" id="noticeBodyInput" required></textarea>
               </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <div class="form-row">
+                <label>Optional Notice Banner / Poster (Any file name)</label>
+                <input type="file" id="noticeFilePicker" accept="image/*" style="display:none;" />
+                <div class="upload-box">
+                  <img id="noticeThumbPreview" class="thumb-preview" src="logo.png" alt="Notice Preview" />
+                  <button type="button" class="btn btn-accent btn-sm" id="noticeUploadBtn">Upload Image</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="noticeClearPhotoBtn">Remove Image</button>
+                  <span id="noticeFileNameLabel" class="upload-meta">No notice image selected</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
                 <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Publish Notice</button>
                 <button type="button" class="btn btn-outline" id="noticeResetBtn">Clear</button>
               </div>
@@ -271,6 +332,7 @@
           <div class="card">
             <h2>Founder's Note Folder</h2>
             <form id="founderForm">
+              <input type="hidden" id="fPhoto" />
               <div class="grid-2">
                 <div class="form-row">
                   <label>Founder Name</label>
@@ -281,15 +343,20 @@
                   <input class="input" type="text" id="fRole" required />
                 </div>
               </div>
-              <div class="grid-2">
-                <div class="form-row">
-                  <label>Photo File (e.g. zarif.jpg)</label>
-                  <input class="input" type="text" id="fPhoto" />
+
+              <div class="form-row">
+                <label>Founder Photo (Click Upload Image to pick any image file)</label>
+                <input type="file" id="founderFilePicker" accept="image/*" style="display:none;" />
+                <div class="upload-box">
+                  <img id="founderThumbPreview" class="thumb-preview" src="zarif.jpg" alt="Founder Preview" onerror="this.src='logo.png'" />
+                  <button type="button" class="btn btn-accent btn-sm" id="founderUploadBtn">Upload Image</button>
+                  <span id="founderFileNameLabel" class="upload-meta">Current photo active</span>
                 </div>
-                <div class="form-row">
-                  <label>Message Heading</label>
-                  <input class="input" type="text" id="fHeading" required />
-                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Message Heading</label>
+                <input class="input" type="text" id="fHeading" required />
               </div>
               <div class="form-row">
                 <label>Paragraph 1</label>
@@ -383,8 +450,8 @@
     ];
 
     const DEFAULT_NOTICES = [
-      { id: "nt-1", date: "November 2026", title: "Volunteer Recruitment Open", body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form." },
-      { id: "nt-2", date: "November 2026", title: "Community & Environmental Drives", body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship." }
+      { id: "nt-1", date: "November 2026", title: "Volunteer Recruitment Open", body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form.", image: "" },
+      { id: "nt-2", date: "November 2026", title: "Community & Environmental Drives", body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship.", image: "" }
     ];
 
     const DEFAULT_FOUNDER = {
@@ -416,9 +483,117 @@
     }
 
     function saveCmsState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsState));
-      renderAdminLists();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsState));
+        renderAdminLists();
+        return true;
+      } catch (err) {
+        alert("Storage limit reached. Try a smaller image file.");
+        return false;
+      }
     }
+
+    // Read & resize image from File Explorer with any filename
+    function processPickedFile(file, maxSize = 600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Please select a valid image file."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Failed to read file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindUploader({ btnId, inputId, previewId, labelId, hiddenId, maxSize = 550 }) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      const label = document.getElementById(labelId);
+      const hidden = document.getElementById(hiddenId);
+
+      btn.addEventListener("click", () => {
+        input.value = "";
+        input.click();
+      });
+
+      input.addEventListener("change", async () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        label.textContent = "Processing " + file.name + "...";
+        try {
+          const dataUrl = await processPickedFile(file, maxSize, 0.82);
+          hidden.value = dataUrl;
+          preview.src = dataUrl;
+          label.textContent = "Uploaded: " + file.name;
+        } catch (err) {
+          label.textContent = err.message;
+        }
+      });
+    }
+
+    bindUploader({
+      btnId: "teamUploadBtn",
+      inputId: "teamFilePicker",
+      previewId: "teamThumbPreview",
+      labelId: "teamFileNameLabel",
+      hiddenId: "teamPhotoData",
+      maxSize: 480
+    });
+
+    bindUploader({
+      btnId: "noticeUploadBtn",
+      inputId: "noticeFilePicker",
+      previewId: "noticeThumbPreview",
+      labelId: "noticeFileNameLabel",
+      hiddenId: "noticeImageData",
+      maxSize: 720
+    });
+
+    bindUploader({
+      btnId: "founderUploadBtn",
+      inputId: "founderFilePicker",
+      previewId: "founderThumbPreview",
+      labelId: "founderFileNameLabel",
+      hiddenId: "fPhoto",
+      maxSize: 520
+    });
+
+    document.getElementById("teamClearPhotoBtn").addEventListener("click", () => {
+      document.getElementById("teamPhotoData").value = "";
+      document.getElementById("teamThumbPreview").src = "logo.png";
+      document.getElementById("teamFileNameLabel").textContent = "Photo cleared";
+    });
+
+    document.getElementById("noticeClearPhotoBtn").addEventListener("click", () => {
+      document.getElementById("noticeImageData").value = "";
+      document.getElementById("noticeThumbPreview").src = "logo.png";
+      document.getElementById("noticeFileNameLabel").textContent = "Notice image cleared";
+    });
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -446,7 +621,6 @@
       return r.json();
     }
 
-    // Folder Tabs
     document.querySelectorAll(".folder-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".folder-btn").forEach((b) => b.classList.remove("active"));
@@ -461,24 +635,33 @@
       document.getElementById("teamBadge").textContent = String(cmsState.team.length);
       document.getElementById("noticeBadge").textContent = String(cmsState.notices.length);
 
-      document.getElementById("adminTeamList").innerHTML = cmsState.team.map((m) => `
-        <div class="list-row">
-          <div>
-            <strong>${esc(m.name)}</strong>
-            <div style="font-size:0.84rem;color:var(--muted);">${esc(m.role)}${m.photo ? " • " + esc(m.photo) : ""}</div>
+      document.getElementById("adminTeamList").innerHTML = cmsState.team.map((m) => {
+        const src = m.photo || "logo.png";
+        return `
+          <div class="list-row">
+            <div class="row-left">
+              <img class="row-avatar" src="${esc(src)}" alt="${esc(m.name)}" onerror="this.src='logo.png'" />
+              <div>
+                <strong>${esc(m.name)}</strong>
+                <div style="font-size:0.84rem;color:var(--muted);">${esc(m.role)}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="editTeamMember('${esc(m.id)}')">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamMember('${esc(m.id)}')">Delete</button>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editTeamMember('${esc(m.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamMember('${esc(m.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       document.getElementById("adminNoticeList").innerHTML = cmsState.notices.map((n) => `
         <div class="list-row">
-          <div>
-            <strong>${esc(n.title)}</strong> <span style="font-size:0.8rem;color:var(--warm-clay);">(${esc(n.date)})</span>
-            <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${esc(n.body)}</div>
+          <div class="row-left">
+            ${n.image ? `<img class="row-avatar" src="${esc(n.image)}" alt="${esc(n.title)}" />` : ""}
+            <div>
+              <strong>${esc(n.title)}</strong> <span style="font-size:0.8rem;color:var(--warm-clay);">(${esc(n.date)})</span>
+              <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${esc(n.body)}</div>
+            </div>
           </div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="editNoticeItem('${esc(n.id)}')">Edit</button>
@@ -490,6 +673,7 @@
       document.getElementById("fName").value = cmsState.founder.name || "";
       document.getElementById("fRole").value = cmsState.founder.role || "";
       document.getElementById("fPhoto").value = cmsState.founder.photo || "";
+      document.getElementById("founderThumbPreview").src = cmsState.founder.photo || "zarif.jpg";
       document.getElementById("fHeading").value = cmsState.founder.heading || "";
       document.getElementById("fPara1").value = cmsState.founder.para1 || "";
       document.getElementById("fPara2").value = cmsState.founder.para2 || "";
@@ -502,7 +686,9 @@
       document.getElementById("teamEditId").value = m.id;
       document.getElementById("teamNameInput").value = m.name;
       document.getElementById("teamRoleInput").value = m.role;
-      document.getElementById("teamPhotoInput").value = m.photo || "";
+      document.getElementById("teamPhotoData").value = m.photo || "";
+      document.getElementById("teamThumbPreview").src = m.photo || "logo.png";
+      document.getElementById("teamFileNameLabel").textContent = m.photo ? "Existing photo loaded" : "No photo";
       document.getElementById("teamSaveBtn").textContent = "Update Member";
     };
 
@@ -517,25 +703,30 @@
       const editId = document.getElementById("teamEditId").value;
       const name = document.getElementById("teamNameInput").value.trim();
       const role = document.getElementById("teamRoleInput").value.trim();
-      const photo = document.getElementById("teamPhotoInput").value.trim();
+      const photo = document.getElementById("teamPhotoData").value;
       if (!name || !role) return;
 
       if (editId) {
         cmsState.team = cmsState.team.map((m) => (m.id === editId ? { ...m, name, role, photo } : m));
-        showMsg("teamMsg", "ok", "Team member updated.");
+        if (saveCmsState()) showMsg("teamMsg", "ok", "Team member updated.");
       } else {
         cmsState.team.push({ id: "tm-" + Date.now(), name, role, photo });
-        showMsg("teamMsg", "ok", "New team member added.");
+        if (saveCmsState()) showMsg("teamMsg", "ok", "New team member added.");
       }
-      saveCmsState();
       e.target.reset();
       document.getElementById("teamEditId").value = "";
+      document.getElementById("teamPhotoData").value = "";
+      document.getElementById("teamThumbPreview").src = "logo.png";
+      document.getElementById("teamFileNameLabel").textContent = "No file selected yet";
       document.getElementById("teamSaveBtn").textContent = "Add Member";
     });
 
     document.getElementById("teamResetBtn").addEventListener("click", () => {
       document.getElementById("teamForm").reset();
       document.getElementById("teamEditId").value = "";
+      document.getElementById("teamPhotoData").value = "";
+      document.getElementById("teamThumbPreview").src = "logo.png";
+      document.getElementById("teamFileNameLabel").textContent = "No file selected yet";
       document.getElementById("teamSaveBtn").textContent = "Add Member";
     });
 
@@ -546,6 +737,9 @@
       document.getElementById("noticeTitleInput").value = n.title;
       document.getElementById("noticeDateInput").value = n.date;
       document.getElementById("noticeBodyInput").value = n.body;
+      document.getElementById("noticeImageData").value = n.image || "";
+      document.getElementById("noticeThumbPreview").src = n.image || "logo.png";
+      document.getElementById("noticeFileNameLabel").textContent = n.image ? "Existing image loaded" : "No notice image selected";
       document.getElementById("noticeSaveBtn").textContent = "Update Notice";
     };
 
@@ -561,24 +755,30 @@
       const title = document.getElementById("noticeTitleInput").value.trim();
       const date = document.getElementById("noticeDateInput").value.trim();
       const body = document.getElementById("noticeBodyInput").value.trim();
+      const image = document.getElementById("noticeImageData").value;
       if (!title || !body) return;
 
       if (editId) {
-        cmsState.notices = cmsState.notices.map((n) => (n.id === editId ? { ...n, title, date, body } : n));
-        showMsg("noticeMsg", "ok", "Notice updated.");
+        cmsState.notices = cmsState.notices.map((n) => (n.id === editId ? { ...n, title, date, body, image } : n));
+        if (saveCmsState()) showMsg("noticeMsg", "ok", "Notice updated.");
       } else {
-        cmsState.notices.unshift({ id: "nt-" + Date.now(), title, date, body });
-        showMsg("noticeMsg", "ok", "Notice published.");
+        cmsState.notices.unshift({ id: "nt-" + Date.now(), title, date, body, image });
+        if (saveCmsState()) showMsg("noticeMsg", "ok", "Notice published.");
       }
-      saveCmsState();
       e.target.reset();
       document.getElementById("noticeEditId").value = "";
+      document.getElementById("noticeImageData").value = "";
+      document.getElementById("noticeThumbPreview").src = "logo.png";
+      document.getElementById("noticeFileNameLabel").textContent = "No notice image selected";
       document.getElementById("noticeSaveBtn").textContent = "Publish Notice";
     });
 
     document.getElementById("noticeResetBtn").addEventListener("click", () => {
       document.getElementById("noticeForm").reset();
       document.getElementById("noticeEditId").value = "";
+      document.getElementById("noticeImageData").value = "";
+      document.getElementById("noticeThumbPreview").src = "logo.png";
+      document.getElementById("noticeFileNameLabel").textContent = "No notice image selected";
       document.getElementById("noticeSaveBtn").textContent = "Publish Notice";
     });
 
@@ -587,14 +787,13 @@
       cmsState.founder = {
         name: document.getElementById("fName").value.trim(),
         role: document.getElementById("fRole").value.trim(),
-        photo: document.getElementById("fPhoto").value.trim(),
+        photo: document.getElementById("fPhoto").value,
         heading: document.getElementById("fHeading").value.trim(),
         para1: document.getElementById("fPara1").value.trim(),
         para2: document.getElementById("fPara2").value.trim(),
         sign: document.getElementById("fSign").value.trim()
       };
-      saveCmsState();
-      showMsg("founderMsg", "ok", "Founder's Note saved. Open Live Site to preview.");
+      if (saveCmsState()) showMsg("founderMsg", "ok", "Founder's Note saved. Open Live Site to preview.");
     });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
