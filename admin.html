@@ -42,7 +42,6 @@
       margin-top: 0;
     }
 
-    /* Login Screen */
     .login-shell {
       min-height: 100vh;
       display: flex;
@@ -81,7 +80,6 @@
       object-fit: contain;
     }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -120,7 +118,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Workspace Layout */
     .workspace {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -198,7 +195,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Main Content */
     .main-pane {
       padding: 26px;
       max-width: 1160px;
@@ -367,7 +363,6 @@
     .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #B7DEC6; }
     .msg.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #F3C2C2; }
 
-    /* Toast */
     .toast-bar {
       position: fixed;
       right: 22px;
@@ -407,7 +402,6 @@
   </style>
 </head>
 <body>
-  <!-- Manual Login -->
   <div id="loginBox" class="login-shell">
     <div class="login-card">
       <div style="text-align:center;margin-bottom:20px;">
@@ -432,7 +426,6 @@
     </div>
   </div>
 
-  <!-- Dashboard -->
   <div id="dashBox" style="display:none;">
     <header class="topbar">
       <div class="topbar-left">
@@ -485,7 +478,6 @@
           <div class="mini-stat"><span>Chat FAQs</span><strong id="sumFaq">3</strong></div>
         </div>
 
-        <!-- 1. Hero & Brand -->
         <section id="f-hero" class="folder-panel active">
           <div class="card">
             <h2>1. Hero, Brand &amp; Form Links</h2>
@@ -515,7 +507,6 @@
           </div>
         </section>
 
-        <!-- 2. Stats -->
         <section id="f-stats" class="folder-panel">
           <div class="card">
             <h2>2. Stats Counters</h2>
@@ -539,7 +530,6 @@
           </div>
         </section>
 
-        <!-- 3. About -->
         <section id="f-about" class="folder-panel">
           <div class="card">
             <h2>3. About, Mission &amp; Vision</h2>
@@ -554,7 +544,6 @@
           </div>
         </section>
 
-        <!-- 4. Founder's Note -->
         <section id="f-founder" class="folder-panel">
           <div class="card">
             <h2>4. Founder's Note</h2>
@@ -583,7 +572,6 @@
           </div>
         </section>
 
-        <!-- 5. Initiatives -->
         <section id="f-initiatives" class="folder-panel">
           <div class="card">
             <h2>5. Initiatives (Add / Edit / Delete)</h2>
@@ -598,7 +586,6 @@
           <div class="card"><h3>All Initiatives</h3><div id="listInit"></div></div>
         </section>
 
-        <!-- 6. Notices -->
         <section id="f-notices" class="folder-panel">
           <div class="card">
             <h2>6. Notices (Create / Edit / Reorder / Delete)</h2>
@@ -633,7 +620,6 @@
           </div>
         </section>
 
-        <!-- 7. Showcase -->
         <section id="f-showcase" class="folder-panel">
           <div class="card">
             <h2>7. Field Showcase Section</h2>
@@ -660,7 +646,6 @@
           </div>
         </section>
 
-        <!-- 8. Our Volunteers -->
         <section id="f-volunteers" class="folder-panel">
           <div class="card">
             <h2>8. Our Volunteers (Add / Edit / Delete)</h2>
@@ -678,7 +663,6 @@
           <div class="card"><h3>Volunteer Groups</h3><div id="listVol"></div></div>
         </section>
 
-        <!-- 9. Team -->
         <section id="f-team" class="folder-panel">
           <div class="card">
             <h2>9. Our People / Team (Add / Edit / Reorder / Delete)</h2>
@@ -712,7 +696,6 @@
           </div>
         </section>
 
-        <!-- 10. Donate & Volunteer Perks -->
         <section id="f-donate" class="folder-panel">
           <div class="card">
             <h2>10. bKash &amp; Nagad Numbers</h2>
@@ -739,7 +722,6 @@
           </div>
         </section>
 
-        <!-- 11. Contact, Social, Chat FAQ & Footer -->
         <section id="f-contact" class="folder-panel">
           <div class="card">
             <h2>11. Contact, Social &amp; Footer</h2>
@@ -771,7 +753,6 @@
           </div>
         </section>
 
-        <!-- 12. Sheet Activity Log -->
         <section id="f-logs" class="folder-panel">
           <div class="card">
             <h2>12. Google Sheet Activity Log</h2>
@@ -800,6 +781,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
+    const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
 
     const ADMIN_ACCOUNTS = {
       "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
@@ -937,12 +919,80 @@
       } catch (_) {}
     }
 
-    function persist(toastText = "Saved to live site") {
+    async function sendLog(sheetName, row, useBeacon = false) {
+      const body = JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row });
+      if (useBeacon && navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+        navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+        return { ok: true };
+      }
+      try {
+        const r = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body
+        });
+        const txt = await r.text();
+        try {
+          return JSON.parse(txt);
+        } catch (_) {
+          return { ok: r.ok };
+        }
+      } catch (_) {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body
+        });
+        return { ok: true };
+      }
+    }
+
+    async function recordSheetActivity(actionType, section, itemType, itemTitle, prevVal, newVal) {
+      if (!currentAdmin) return;
+      const now = new Date();
+      const iso = now.toISOString();
+      const actId = "ACT-" + now.getTime();
+      const row = [
+        actId,
+        iso,
+        iso.slice(0, 10),
+        iso.slice(11, 19) + " UTC",
+        currentAdmin.adminId,
+        currentAdmin.username,
+        currentAdmin.role,
+        actionType,
+        section,
+        itemType,
+        actId,
+        itemTitle,
+        itemTitle,
+        String(prevVal ?? "").slice(0, 300),
+        String(newVal ?? "").slice(0, 300),
+        "AUTO_LOGGED",
+        "studio-cms",
+        crypto.randomUUID ? crypto.randomUUID() : ("uid-" + now.getTime())
+      ];
+      await sendLog("Website Activity Log", row);
+    }
+
+    function persist(toastText = "Saved to live site", logMeta = null) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cms));
         populateAllFolders();
         updateStorageMeter();
         triggerToast(toastText);
+        if (logMeta) {
+          recordSheetActivity(
+            logMeta.actionType,
+            logMeta.section,
+            logMeta.itemType,
+            logMeta.itemTitle,
+            logMeta.prevVal,
+            logMeta.newVal
+          );
+        }
         return true;
       } catch (_) {
         alert("Browser storage limit reached. Try smaller image files.");
@@ -950,17 +1000,25 @@
       }
     }
 
-    function moveItem(arr, idx, dir) {
+    function moveItem(arr, idx, dir, label) {
       const next = idx + dir;
       if (next < 0 || next >= arr.length) return;
+      const moving = arr[idx];
       const temp = arr[idx];
       arr[idx] = arr[next];
       arr[next] = temp;
-      persist("Order updated");
+      persist("Order updated", {
+        actionType: "UPDATE",
+        section: label,
+        itemType: "Reorder",
+        itemTitle: moving.title || moving.name || label,
+        prevVal: "Pos #" + (idx + 1),
+        newVal: "Pos #" + (next + 1)
+      });
     }
 
-    window.moveTeam = (idx, dir) => moveItem(cms.team, idx, dir);
-    window.moveNotice = (idx, dir) => moveItem(cms.notices, idx, dir);
+    window.moveTeam = (idx, dir) => moveItem(cms.team, idx, dir, "Team");
+    window.moveNotice = (idx, dir) => moveItem(cms.notices, idx, dir, "Notices");
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -973,6 +1031,45 @@
       el.className = "msg " + type;
       el.textContent = text;
     }
+
+    function openDashboard(adminObj) {
+      currentAdmin = adminObj;
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashBox").style.display = "block";
+      document.getElementById("whoAmI").textContent = `${adminObj.adminId} • ${adminObj.username}`;
+      document.getElementById("roleTag").textContent = adminObj.role;
+      populateAllFolders();
+      updateStorageMeter();
+    }
+
+    // Restore session on page refresh (persists across reload, cleared when tab/window closes)
+    (function restoreTabSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && ADMIN_ACCOUNTS[parsed.username]) {
+          openDashboard(parsed);
+        }
+      } catch (_) {}
+    })();
+
+    // Auto logout only when the tab or browser window is actually closed
+    window.addEventListener("pagehide", (e) => {
+      if (e.persisted) return; // Page is entering bfcache (e.g. reload/back), keep session
+      if (!currentAdmin) return;
+      const now = new Date();
+      sendLog("Admin & Security Log", [
+        "SEC-" + now.getTime(),
+        now.toISOString(),
+        currentAdmin.adminId,
+        currentAdmin.username,
+        "TAB_CLOSED_LOGOUT",
+        "Tab/window closed",
+        "browser"
+      ], true);
+      sessionStorage.removeItem(SESSION_KEY);
+    });
 
     function processPickedFile(file, maxSize = 550, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -1198,17 +1295,28 @@
 
     document.getElementById("heroForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prevTitle = cms.site.heroTitle;
       cms.site.brandName = document.getElementById("sBrandName").value.trim();
       cms.site.tagline = document.getElementById("sTagline").value.trim();
       cms.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
       cms.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
       cms.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
       cms.site.heroLogo = document.getElementById("sHeroLogo").value || "logo.png";
-      if (persist("Hero & brand saved")) showMsg("msgHero", "ok", "Hero & Brand updated.");
+      if (persist("Hero & brand saved", {
+        actionType: "UPDATE",
+        section: "Hero & Brand",
+        itemType: "Hero",
+        itemTitle: cms.site.brandName,
+        prevVal: prevTitle,
+        newVal: cms.site.heroTitle
+      })) {
+        showMsg("msgHero", "ok", "Hero & Brand updated and logged to Sheet.");
+      }
     });
 
     document.getElementById("statsForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = `${cms.stats.val2}/${cms.stats.val3}/${cms.stats.val4}`;
       cms.stats.label1 = document.getElementById("stLabel1").value.trim();
       cms.stats.val2 = document.getElementById("stVal2").value.trim();
       cms.stats.label2 = document.getElementById("stLabel2").value.trim();
@@ -1216,20 +1324,40 @@
       cms.stats.label3 = document.getElementById("stLabel3").value.trim();
       cms.stats.val4 = document.getElementById("stVal4").value.trim();
       cms.stats.label4 = document.getElementById("stLabel4").value.trim();
-      if (persist("Stats saved")) showMsg("msgStats", "ok", "Stats updated.");
+      if (persist("Stats saved", {
+        actionType: "UPDATE",
+        section: "Stats",
+        itemType: "Counters",
+        itemTitle: "Stats Counters",
+        prevVal: prev,
+        newVal: `${cms.stats.val2}/${cms.stats.val3}/${cms.stats.val4}`
+      })) {
+        showMsg("msgStats", "ok", "Stats updated and logged to Sheet.");
+      }
     });
 
     document.getElementById("aboutForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = cms.site.aboutHeading;
       cms.site.aboutHeading = document.getElementById("abHeading").value.trim();
       cms.site.aboutDesc = document.getElementById("abDesc").value.trim();
       cms.site.mission = document.getElementById("abMission").value.trim();
       cms.site.vision = document.getElementById("abVision").value.trim();
-      if (persist("About section saved")) showMsg("msgAbout", "ok", "About section updated.");
+      if (persist("About section saved", {
+        actionType: "UPDATE",
+        section: "About",
+        itemType: "About & Mission",
+        itemTitle: cms.site.aboutHeading,
+        prevVal: prev,
+        newVal: cms.site.mission
+      })) {
+        showMsg("msgAbout", "ok", "About section updated and logged to Sheet.");
+      }
     });
 
     document.getElementById("founderForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = cms.founder.name;
       cms.founder = {
         name: document.getElementById("fName").value.trim(),
         role: document.getElementById("fRole").value.trim(),
@@ -1239,7 +1367,16 @@
         para2: document.getElementById("fPara2").value.trim(),
         sign: document.getElementById("fSign").value.trim()
       };
-      if (persist("Founder's Note saved")) showMsg("msgFounder", "ok", "Founder's Note saved.");
+      if (persist("Founder's Note saved", {
+        actionType: "UPDATE",
+        section: "Founder's Note",
+        itemType: "Founder",
+        itemTitle: cms.founder.name,
+        prevVal: prev,
+        newVal: cms.founder.heading
+      })) {
+        showMsg("msgFounder", "ok", "Founder's Note saved and logged to Sheet.");
+      }
     });
 
     window.editInit = (id) => {
@@ -1249,16 +1386,37 @@
       document.getElementById("initTitle").value = x.title;
       document.getElementById("initDesc").value = x.desc;
     };
-    window.delInit = (id) => { cms.initiatives = cms.initiatives.filter((k) => k.id !== id); persist("Initiative deleted"); };
+    window.delInit = (id) => {
+      const target = cms.initiatives.find((k) => k.id === id);
+      cms.initiatives = cms.initiatives.filter((k) => k.id !== id);
+      persist("Initiative deleted", {
+        actionType: "DELETE",
+        section: "Initiatives",
+        itemType: "Initiative",
+        itemTitle: target ? target.title : id,
+        prevVal: target ? target.desc : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("initForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("initEditId").value;
       const title = document.getElementById("initTitle").value.trim();
       const desc = document.getElementById("initDesc").value.trim();
+      const prevObj = editId ? cms.initiatives.find((x) => x.id === editId) : null;
       if (editId) cms.initiatives = cms.initiatives.map((x) => (x.id === editId ? { ...x, title, desc } : x));
       else cms.initiatives.push({ id: "in-" + Date.now(), title, desc });
       e.target.reset(); document.getElementById("initEditId").value = "";
-      if (persist("Initiative saved")) showMsg("msgInit", "ok", "Initiative saved.");
+      if (persist("Initiative saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Initiatives",
+        itemType: "Initiative",
+        itemTitle: title,
+        prevVal: prevObj ? prevObj.desc : "",
+        newVal: desc
+      })) {
+        showMsg("msgInit", "ok", "Initiative saved and logged to Sheet.");
+      }
     });
 
     window.editNotice = (id) => {
@@ -1271,7 +1429,18 @@
       document.getElementById("noticeImageData").value = x.image || "";
       document.getElementById("prevNoticeImg").src = x.image || "logo.png";
     };
-    window.delNotice = (id) => { cms.notices = cms.notices.filter((k) => k.id !== id); persist("Notice deleted"); };
+    window.delNotice = (id) => {
+      const target = cms.notices.find((k) => k.id === id);
+      cms.notices = cms.notices.filter((k) => k.id !== id);
+      persist("Notice deleted", {
+        actionType: "DELETE",
+        section: "Notices",
+        itemType: "Notice",
+        itemTitle: target ? target.title : id,
+        prevVal: target ? target.body : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("noticeForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("noticeEditId").value;
@@ -1279,20 +1448,40 @@
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
       const image = document.getElementById("noticeImageData").value;
+      const prevObj = editId ? cms.notices.find((x) => x.id === editId) : null;
       if (editId) cms.notices = cms.notices.map((x) => (x.id === editId ? { ...x, title, date, body, image } : x));
       else cms.notices.unshift({ id: "nt-" + Date.now(), title, date, body, image });
       e.target.reset(); document.getElementById("noticeEditId").value = ""; document.getElementById("noticeImageData").value = "";
-      if (persist("Notice saved")) showMsg("msgNotice", "ok", "Notice saved.");
+      if (persist("Notice saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Notices",
+        itemType: "Notice",
+        itemTitle: title,
+        prevVal: prevObj ? prevObj.body : "",
+        newVal: `${date}: ${body}`
+      })) {
+        showMsg("msgNotice", "ok", "Notice saved and logged to Sheet.");
+      }
     });
 
     document.getElementById("showcaseForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = cms.site.showcaseTitle;
       cms.site.showcaseHeading = document.getElementById("shHeading").value.trim();
       cms.site.showcaseSub = document.getElementById("shSub").value.trim();
       cms.site.showcaseTitle = document.getElementById("shTitle").value.trim();
       cms.site.showcaseBody = document.getElementById("shBody").value.trim();
       cms.site.showcaseImage = document.getElementById("shImgData").value || "gallery1.jpg";
-      if (persist("Showcase saved")) showMsg("msgShowcase", "ok", "Showcase saved.");
+      if (persist("Showcase saved", {
+        actionType: "UPDATE",
+        section: "Showcase",
+        itemType: "Field Highlight",
+        itemTitle: cms.site.showcaseTitle,
+        prevVal: prev,
+        newVal: cms.site.showcaseBody
+      })) {
+        showMsg("msgShowcase", "ok", "Showcase saved and logged to Sheet.");
+      }
     });
 
     window.editVol = (id) => {
@@ -1303,17 +1492,38 @@
       document.getElementById("volRole").value = x.role;
       document.getElementById("volNote").value = x.note;
     };
-    window.delVol = (id) => { cms.volunteers = cms.volunteers.filter((k) => k.id !== id); persist("Volunteer group deleted"); };
+    window.delVol = (id) => {
+      const target = cms.volunteers.find((k) => k.id === id);
+      cms.volunteers = cms.volunteers.filter((k) => k.id !== id);
+      persist("Volunteer group deleted", {
+        actionType: "DELETE",
+        section: "Volunteers",
+        itemType: "Volunteer Group",
+        itemTitle: target ? target.name : id,
+        prevVal: target ? target.role : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("volListForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("volEditId").value;
       const name = document.getElementById("volName").value.trim();
       const role = document.getElementById("volRole").value.trim();
       const note = document.getElementById("volNote").value.trim();
+      const prevObj = editId ? cms.volunteers.find((x) => x.id === editId) : null;
       if (editId) cms.volunteers = cms.volunteers.map((x) => (x.id === editId ? { ...x, name, role, note } : x));
       else cms.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
       e.target.reset(); document.getElementById("volEditId").value = "";
-      if (persist("Volunteer group saved")) showMsg("msgVol", "ok", "Volunteer group saved.");
+      if (persist("Volunteer group saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Volunteers",
+        itemType: "Volunteer Group",
+        itemTitle: name,
+        prevVal: prevObj ? `${prevObj.role} - ${prevObj.note}` : "",
+        newVal: `${role} - ${note}`
+      })) {
+        showMsg("msgVol", "ok", "Volunteer group saved and logged to Sheet.");
+      }
     });
 
     window.editTeam = (id) => {
@@ -1325,25 +1535,56 @@
       document.getElementById("teamPhotoData").value = x.photo || "";
       document.getElementById("prevTeamPhoto").src = x.photo || "logo.png";
     };
-    window.delTeam = (id) => { cms.team = cms.team.filter((k) => k.id !== id); persist("Team member deleted"); };
+    window.delTeam = (id) => {
+      const target = cms.team.find((k) => k.id === id);
+      cms.team = cms.team.filter((k) => k.id !== id);
+      persist("Team member deleted", {
+        actionType: "DELETE",
+        section: "Team",
+        itemType: "Team Member",
+        itemTitle: target ? target.name : id,
+        prevVal: target ? target.role : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("teamForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("teamEditId").value;
       const name = document.getElementById("teamName").value.trim();
       const role = document.getElementById("teamRole").value.trim();
       const photo = document.getElementById("teamPhotoData").value;
+      const prevObj = editId ? cms.team.find((x) => x.id === editId) : null;
       if (editId) cms.team = cms.team.map((x) => (x.id === editId ? { ...x, name, role, photo } : x));
       else cms.team.push({ id: "tm-" + Date.now(), name, role, photo });
       e.target.reset(); document.getElementById("teamEditId").value = ""; document.getElementById("teamPhotoData").value = "";
       document.getElementById("prevTeamPhoto").src = "logo.png";
-      if (persist("Team roster saved")) showMsg("msgTeam", "ok", "Team member saved.");
+      if (persist("Team roster saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Team",
+        itemType: "Team Member",
+        itemTitle: name,
+        prevVal: prevObj ? prevObj.role : "",
+        newVal: role
+      })) {
+        showMsg("msgTeam", "ok", "Team member saved and logged to Sheet.");
+      }
     });
 
     document.getElementById("donateNumForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = `${cms.site.bkashNumber} | ${cms.site.nagadNumber}`;
       cms.site.bkashNumber = document.getElementById("setBkash").value.trim();
       cms.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      if (persist("Payment numbers saved")) showMsg("msgDonate", "ok", "bKash & Nagad numbers saved.");
+      if (persist("Payment numbers saved", {
+        actionType: "UPDATE",
+        section: "Donate",
+        itemType: "Payment Numbers",
+        itemTitle: "bKash & Nagad",
+        prevVal: prev,
+        newVal: `${cms.site.bkashNumber} | ${cms.site.nagadNumber}`
+      })) {
+        showMsg("msgDonate", "ok", "bKash & Nagad numbers saved and logged to Sheet.");
+      }
     });
 
     window.editPerk = (id) => {
@@ -1353,27 +1594,58 @@
       document.getElementById("perkTitle").value = x.title;
       document.getElementById("perkDesc").value = x.desc;
     };
-    window.delPerk = (id) => { cms.perks = cms.perks.filter((k) => k.id !== id); persist("Facility deleted"); };
+    window.delPerk = (id) => {
+      const target = cms.perks.find((k) => k.id === id);
+      cms.perks = cms.perks.filter((k) => k.id !== id);
+      persist("Facility deleted", {
+        actionType: "DELETE",
+        section: "Volunteer Perks",
+        itemType: "Facility",
+        itemTitle: target ? target.title : id,
+        prevVal: target ? target.desc : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("perkForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("perkEditId").value;
       const title = document.getElementById("perkTitle").value.trim();
       const desc = document.getElementById("perkDesc").value.trim();
+      const prevObj = editId ? cms.perks.find((x) => x.id === editId) : null;
       if (editId) cms.perks = cms.perks.map((x) => (x.id === editId ? { ...x, title, desc } : x));
       else cms.perks.push({ id: "pk-" + Date.now(), title, desc });
       e.target.reset(); document.getElementById("perkEditId").value = "";
-      if (persist("Facility saved")) showMsg("msgPerk", "ok", "Facility saved.");
+      if (persist("Facility saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Volunteer Perks",
+        itemType: "Facility",
+        itemTitle: title,
+        prevVal: prevObj ? prevObj.desc : "",
+        newVal: desc
+      })) {
+        showMsg("msgPerk", "ok", "Facility saved and logged to Sheet.");
+      }
     });
 
     document.getElementById("contactSetForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const prev = `${cms.site.email} | ${cms.site.whatsapp}`;
       cms.site.email = document.getElementById("setEmail").value.trim();
       cms.site.whatsapp = document.getElementById("setWa").value.trim();
       cms.site.whatsappRaw = cms.site.whatsapp.replace(/\D/g, "") || "8801956631465";
       cms.site.facebookUrl = document.getElementById("setFb").value.trim();
       cms.site.instagramUrl = document.getElementById("setInsta").value.trim();
       cms.site.copyright = document.getElementById("setCopy").value.trim();
-      if (persist("Contact & footer saved")) showMsg("msgContact", "ok", "Contact & Footer saved.");
+      if (persist("Contact & footer saved", {
+        actionType: "UPDATE",
+        section: "Contact & Footer",
+        itemType: "Settings",
+        itemTitle: "Contact & Social",
+        prevVal: prev,
+        newVal: `${cms.site.email} | ${cms.site.whatsapp}`
+      })) {
+        showMsg("msgContact", "ok", "Contact & Footer saved and logged to Sheet.");
+      }
     });
 
     window.editFaq = (id) => {
@@ -1383,19 +1655,39 @@
       document.getElementById("faqQ").value = x.q;
       document.getElementById("faqA").value = x.a;
     };
-    window.delFaq = (id) => { cms.chatFaq = cms.chatFaq.filter((k) => k.id !== id); persist("FAQ deleted"); };
+    window.delFaq = (id) => {
+      const target = cms.chatFaq.find((k) => k.id === id);
+      cms.chatFaq = cms.chatFaq.filter((k) => k.id !== id);
+      persist("FAQ deleted", {
+        actionType: "DELETE",
+        section: "Chat FAQ",
+        itemType: "FAQ",
+        itemTitle: target ? target.q : id,
+        prevVal: target ? target.a : "",
+        newVal: "DELETED"
+      });
+    };
     document.getElementById("faqForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const editId = document.getElementById("faqEditId").value;
       const q = document.getElementById("faqQ").value.trim();
       const a = document.getElementById("faqA").value.trim();
+      const prevObj = editId ? cms.chatFaq.find((x) => x.id === editId) : null;
       if (editId) cms.chatFaq = cms.chatFaq.map((x) => (x.id === editId ? { ...x, q, a } : x));
       else cms.chatFaq.push({ id: "faq-" + Date.now(), q, a });
       e.target.reset(); document.getElementById("faqEditId").value = "";
-      if (persist("FAQ saved")) showMsg("msgFaq", "ok", "FAQ saved.");
+      if (persist("FAQ saved", {
+        actionType: editId ? "UPDATE" : "CREATE",
+        section: "Chat FAQ",
+        itemType: "FAQ",
+        itemTitle: q,
+        prevVal: prevObj ? prevObj.a : "",
+        newVal: a
+      })) {
+        showMsg("msgFaq", "ok", "FAQ saved and logged to Sheet.");
+      }
     });
 
-    // Export / Import JSON
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(cms, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1404,6 +1696,7 @@
       a.download = "shikhor-cms-backup.json";
       a.click();
       URL.revokeObjectURL(url);
+      recordSheetActivity("PUBLISH", "Backup", "JSON Export", "shikhor-cms-backup.json", "", "Exported");
       triggerToast("Backup JSON downloaded");
     });
 
@@ -1427,7 +1720,14 @@
           stats: { ...DEFAULT_CMS.stats, ...(parsed.stats || {}) },
           founder: { ...DEFAULT_CMS.founder, ...(parsed.founder || {}) }
         };
-        persist("Backup restored from JSON");
+        persist("Backup restored from JSON", {
+          actionType: "UPDATE",
+          section: "Backup",
+          itemType: "JSON Import",
+          itemTitle: file.name,
+          prevVal: "Previous CMS",
+          newVal: "Imported JSON"
+        });
       } catch (err) {
         alert("Could not import JSON: " + err.message);
       }
@@ -1436,15 +1736,6 @@
     async function sha256Hex(text) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    async function sendLog(sheetName, row) {
-      const r = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row })
-      });
-      return r.json();
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -1469,20 +1760,15 @@
         }
       }
 
-      currentAdmin = { adminId: acct.adminId, username, role: acct.role };
-      const now = new Date();
-      try {
-        await sendLog("Admin & Security Log", [
-          "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in to Admin Studio", "browser"
-        ]);
-      } catch (_) {}
+      const adminObj = { adminId: acct.adminId, username, role: acct.role };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(adminObj));
+      openDashboard(adminObj);
 
-      document.getElementById("loginBox").style.display = "none";
-      document.getElementById("dashBox").style.display = "block";
-      document.getElementById("whoAmI").textContent = `${acct.adminId} • ${username}`;
-      document.getElementById("roleTag").textContent = acct.role;
-      populateAllFolders();
-      updateStorageMeter();
+      const now = new Date();
+      await sendLog("Admin & Security Log", [
+        "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in to Admin Studio", "browser"
+      ]);
+      await recordSheetActivity("LOGIN", "Auth", "Session", username, "", "Signed In");
     });
 
     document.getElementById("activityForm").addEventListener("submit", async (e) => {
@@ -1499,7 +1785,7 @@
           d.actionType, d.section, "Content", actId, d.title, d.title,
           d.prevVal || "", d.newVal, "LOGGED", "studio-cms", crypto.randomUUID()
         ]);
-        if (!out.ok) throw new Error(out.error || "Failed");
+        if (!out || out.ok === false) throw new Error((out && out.error) || "Failed");
         showMsg("msgAct", "ok", "Logged to Google Sheet: " + actId);
         e.target.reset();
       } catch (err) {
@@ -1514,9 +1800,20 @@
       populateAllFolders();
       updateStorageMeter();
       triggerToast("Defaults restored");
+      recordSheetActivity("UPDATE", "System", "Reset", "Reset Defaults", "Custom CMS", "DEFAULT_CMS");
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => location.reload());
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (currentAdmin) {
+        const now = new Date();
+        await sendLog("Admin & Security Log", [
+          "SEC-" + now.getTime(), now.toISOString(), currentAdmin.adminId, currentAdmin.username, "LOGOUT", "Manual logout", "browser"
+        ]);
+      }
+      sessionStorage.removeItem(SESSION_KEY);
+      currentAdmin = null;
+      location.reload();
+    });
   </script>
 </body>
 </html>
