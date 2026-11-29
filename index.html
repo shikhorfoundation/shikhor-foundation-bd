@@ -54,7 +54,6 @@
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    /* Top Scroll Progress */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -73,7 +72,6 @@
       padding: 0 20px;
     }
 
-    /* Keyframe Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
@@ -87,7 +85,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(26px);
@@ -184,38 +181,38 @@
     .btn-outline { border-color: var(--earth-brown); color: var(--earth-brown); background: transparent; }
     .btn-outline:hover { background: var(--earth-brown); color: var(--white); }
 
-    /* Clean Hero: Only Logo + Side Name/Title + Socials + Headline */
+    /* Centered Hero Section */
     .hero {
       position: relative;
-      background: radial-gradient(circle at 82% 20%, rgba(166, 124, 82, 0.28), transparent 45%),
+      background: radial-gradient(circle at 50% 18%, rgba(166, 124, 82, 0.32), transparent 52%),
                   linear-gradient(135deg, var(--deep-brown) 0%, #5B3D2B 55%, var(--earth-brown) 100%);
       color: var(--cream);
-      padding: 84px 0 92px;
+      padding: 86px 0 94px;
+      text-align: center;
     }
-    .hero-single-stage {
-      max-width: 860px;
+    .hero-center-stage {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .hero-main-row {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      margin-bottom: 30px;
-    }
     .hero-main-logo {
-      width: 118px;
-      height: 118px;
+      width: 124px;
+      height: 124px;
       object-fit: contain;
-      border-radius: 20px;
+      border-radius: 22px;
       background: var(--cream);
       padding: 10px;
-      flex-shrink: 0;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
       animation: floatSlow 4.2s ease-in-out infinite;
     }
     .hero-org-name {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
       font-weight: 800;
       color: var(--white);
       margin: 0;
@@ -225,12 +222,14 @@
       color: var(--sand-beige);
       font-size: 1.02rem;
       font-weight: 600;
-      margin: 6px 0 14px;
+      margin: 6px 0 16px;
     }
     .social-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
+      margin-bottom: 24px;
     }
     .social-btn {
       display: inline-flex;
@@ -256,24 +255,24 @@
       object-fit: contain;
       border-radius: 4px;
     }
-
-    .hero-sub-block {
-      padding-top: 8px;
-      max-width: 720px;
-    }
     .hero h1 {
       color: var(--white);
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
       margin-bottom: 12px;
     }
     .hero p.hero-desc {
       color: var(--sand-beige);
       font-size: 1.05rem;
-      margin-bottom: 24px;
+      max-width: 640px;
+      margin: 0 auto 26px;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
 
-    /* Showcase Box moved lower down */
     .showcase-card {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -311,7 +310,6 @@
     .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 8px; }
     .sec-head p { color: var(--muted); margin: 0; }
 
-    /* Founder's Note */
     .founder-box {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -354,7 +352,6 @@
     .founder-speech p { color: var(--muted); margin: 0 0 12px; font-size: 0.98rem; }
     .founder-sign { margin-top: 14px; font-weight: 700; color: var(--earth-brown); font-size: 0.94rem; }
 
-    /* Notices */
     .notice-item {
       border-left: 4px solid var(--warm-clay);
       padding-left: 16px;
@@ -523,7 +520,6 @@
     @media (max-width: 640px) {
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       nav.nav-links { display: none; }
-      .hero-main-row { flex-direction: column; align-items: flex-start; gap: 18px; }
     }
   </style>
 </head>
@@ -553,35 +549,29 @@
   </header>
 
   <main id="top">
-    <!-- Clean Hero: Only Logo + Side Name/Title + Socials + Headline -->
+    <!-- Centered Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-single-stage">
-          <div class="hero-main-row">
-            <img class="hero-main-logo" src="logo.png" alt="Shikhor Foundation Logo" />
-            <div>
-              <p class="hero-org-name">SHIKHOR FOUNDATION</p>
-              <p class="hero-org-title">Youth-Led Non-Profit Initiative &bull; Bangladesh</p>
-              <div class="social-row">
-                <a class="social-btn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">
-                  <img src="fb.png" alt="Facebook" onerror="this.style.display='none'" />
-                  <span>Facebook</span>
-                </a>
-                <a class="social-btn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">
-                  <img src="insta.png" alt="Instagram" onerror="this.style.display='none'" />
-                  <span>Instagram</span>
-                </a>
-              </div>
-            </div>
+        <div class="hero-center-stage">
+          <img class="hero-main-logo" src="logo.png" alt="Shikhor Foundation Logo" />
+          <p class="hero-org-name">SHIKHOR FOUNDATION</p>
+          <p class="hero-org-title">Youth-Led Non-Profit Initiative &bull; Bangladesh</p>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">
+              <img src="fb.png" alt="Facebook" onerror="this.style.display='none'" />
+              <span>Facebook</span>
+            </a>
+            <a class="social-btn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">
+              <img src="insta.png" alt="Instagram" onerror="this.style.display='none'" />
+              <span>Instagram</span>
+            </a>
           </div>
 
-          <div class="hero-sub-block">
-            <h1 id="heroTitle">Together For A Better Tomorrow</h1>
-            <p class="hero-desc" id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
-            <div class="hero-actions">
-              <a id="heroVolunteerFormBtn" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Join Volunteer (Google Form)</a>
-              <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
-            </div>
+          <h1 id="heroTitle">Together For A Better Tomorrow</h1>
+          <p class="hero-desc" id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
+          <div class="hero-actions">
+            <a id="heroVolunteerFormBtn" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Join Volunteer (Google Form)</a>
+            <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
           </div>
         </div>
       </div>
@@ -673,7 +663,6 @@
       </div>
     </section>
 
-    <!-- Gallery / Community Photo moved lower down -->
     <section id="showcase" class="sec reveal">
       <div class="container">
         <div class="sec-head">
@@ -934,13 +923,15 @@
         id: "nt-1",
         date: "November 2026",
         title: "Volunteer Recruitment Open",
-        body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form."
+        body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form.",
+        image: ""
       },
       {
         id: "nt-2",
         date: "November 2026",
         title: "Community & Environmental Drives",
-        body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship."
+        body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship.",
+        image: ""
       }
     ];
 
@@ -978,7 +969,6 @@
     function renderAll() {
       const state = loadCmsState();
 
-      // Founder Note
       document.getElementById("founderName").textContent = state.founder.name;
       document.getElementById("founderRole").textContent = state.founder.role;
       document.getElementById("founderHeading").textContent = state.founder.heading;
@@ -988,17 +978,16 @@
       const fPhoto = document.getElementById("founderPhoto");
       if (state.founder.photo) fPhoto.src = state.founder.photo;
 
-      // Notices
       const nGrid = document.getElementById("noticesGrid");
       nGrid.innerHTML = state.notices.map((n) => `
         <div class="card notice-item">
+          ${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px;" />` : ""}
           <div class="notice-date">${esc(n.date || "Notice")}</div>
           <h3 style="margin:6px 0 8px;">${esc(n.title)}</h3>
           <p style="margin:0;color:var(--muted);">${esc(n.body)}</p>
         </div>
       `).join("");
 
-      // Team
       document.getElementById("statTeamCount").textContent = String(state.team.length);
       const tGrid = document.getElementById("teamGrid");
       tGrid.innerHTML = state.team.map((m) => {
