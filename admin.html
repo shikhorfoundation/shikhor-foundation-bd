@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shikhor Foundation | Rooted in Purpose. Growing for Change.</title>
-  <meta name="description" content="Shikhor Foundation is a youth-led non-profit organization in Bangladesh dedicated to education, environmental stewardship, and grassroots community impact." />
+  <title>Admin Panel | Shikhor Foundation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -22,643 +21,261 @@
       --ok: #2E6B47;
       --err: #9B2C2C;
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Inter', 'Hind Siliguri', sans-serif;
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.65;
     }
-    h1, h2, h3, h4 {
-      font-family: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
+    h1, h2, h3 {
+      font-family: 'Playfair Display', 'Hind Siliguri', serif;
       color: var(--deep-brown);
       margin-top: 0;
-      line-height: 1.25;
     }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(248, 245, 239, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 74px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand img {
-      height: 46px;
-      width: auto;
-      border-radius: 6px;
-    }
-    .brand strong {
-      display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
-      color: var(--deep-brown);
-    }
-    .brand span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--warm-clay);
-      font-weight: 600;
-    }
-    nav.nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-    nav.nav-links a {
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    nav.nav-links a:hover {
-      color: var(--earth-brown);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-    .btn-primary { background: var(--earth-brown); color: var(--white); }
-    .btn-primary:hover { background: var(--deep-brown); }
-    .btn-accent { background: var(--warm-clay); color: var(--white); }
-    .btn-accent:hover { background: var(--deep-brown); }
-    .btn-outline { border-color: var(--earth-brown); color: var(--earth-brown); background: transparent; }
-    .btn-outline:hover { background: var(--earth-brown); color: var(--white); }
-
-    .hero {
-      background: linear-gradient(135deg, var(--deep-brown) 0%, #5C3E2C 58%, var(--earth-brown) 100%);
-      color: var(--cream);
-      padding: 76px 0;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .hero h1 {
-      color: var(--white);
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 14px;
-    }
-    .hero p {
-      color: var(--sand-beige);
-      font-size: 1.06rem;
-      margin-bottom: 24px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-box {
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-    }
-    .hero-box img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-
-    section.sec { padding: 68px 0; }
-    section.sec-beige { background: var(--sand-beige); }
-    section.sec-white { background: var(--white); }
-
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
-    .eyebrow {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 700;
-      color: var(--warm-clay);
-      margin-bottom: 6px;
-    }
-    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); margin: 0; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px; }
     .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
+      margin-bottom: 20px;
     }
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 16px;
-      text-align: center;
-    }
-    .stat-val {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--deep-brown);
-    }
-    .stat-lbl { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-
-    .team-card { text-align: center; }
-    .avatar, .initials {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      border: 3px solid var(--warm-clay);
-    }
-    .avatar { object-fit: cover; }
-    .initials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--deep-brown);
-      color: var(--cream);
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.4rem;
-    }
-
-    .pay-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .pay-card img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: var(--cream);
-      padding: 6px;
-      border: 1px solid var(--border);
-    }
-
     .form-row { margin-bottom: 14px; }
     .form-row label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--deep-brown); }
-    .input, .textarea, .select {
+    .input, .select, .textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.95rem;
-      background: var(--white);
+      font-size: 0.94rem;
     }
-    .msg { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--earth-brown); color: var(--white); }
+    .btn-primary:hover { background: var(--deep-brown); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
+    .topbar {
+      background: var(--deep-brown);
+      color: var(--cream);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .badge {
+      background: var(--warm-clay);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
     .msg.ok { display: block; background: #E3EFE8; color: var(--ok); }
     .msg.err { display: block; background: #FDECEC; color: var(--err); }
-
-    footer {
-      background: var(--deep-brown);
-      color: var(--sand-beige);
-      padding: 46px 0 24px;
-      font-size: 0.9rem;
-    }
-    .foot-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 28px;
-      margin-bottom: 24px;
-    }
-    footer h4 { color: var(--white); margin-bottom: 10px; }
-    footer ul { list-style: none; padding: 0; margin: 0; }
-    footer li { margin-bottom: 6px; }
-    .foot-bottom {
-      border-top: 1px solid rgba(232, 220, 200, 0.2);
-      padding-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .foot-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      nav.nav-links { display: none; }
-    }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="logo.png" alt="Shikhor Foundation" />
-        <div>
-          <strong>SHIKHOR FOUNDATION</strong>
-          <span>Rooted in Purpose. Growing for Change.</span>
+  <div id="loginBox" class="container" style="max-width:420px;margin-top:60px;">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <img src="logo.png" alt="Shikhor Foundation" style="height:56px;margin:0 auto 10px;" />
+        <h1 style="font-size:1.45rem;margin-bottom:4px;">Admin Sign In</h1>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Shikhor Foundation (Free Sheet Mode)</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-row">
+          <label>Admin User</label>
+          <select class="select" name="adminId" required>
+            <option value="ADMIN-001|shikhor@bd-1|MAIN_ADMIN">ADMIN-001 (shikhor@bd-1) — Main Admin</option>
+            <option value="ADMIN-002|shikhor@bd-01|REGULAR_ADMIN">ADMIN-002 (shikhor@bd-01)</option>
+            <option value="ADMIN-003|shikhor@bd-001|REGULAR_ADMIN">ADMIN-003 (shikhor@bd-001)</option>
+            <option value="ADMIN-004|shikhor@bd-0001|REGULAR_ADMIN">ADMIN-004 (shikhor@bd-0001)</option>
+            <option value="ADMIN-005|shikhor@bd-00001|REGULAR_ADMIN">ADMIN-005 (shikhor@bd-00001)</option>
+          </select>
         </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#initiatives">Initiatives</a>
-        <a href="#team">Our People</a>
-        <a href="#donate">Donate</a>
-        <a href="#volunteer">Volunteer</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a href="admin.html" class="btn btn-outline">Admin</a>
+        <div class="form-row">
+          <label>Password</label>
+          <input class="input" type="password" name="password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+      <p style="margin:14px 0 0;font-size:0.78rem;color:var(--muted);">
+        In browser-only free mode, set your own SHA-256 hash in ALLOWED_PASS_SHA256 before deploying.
+      </p>
     </div>
-  </header>
+  </div>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1 id="heroTitle">Rooted in Purpose. Growing for Change.</h1>
-          <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
-          <div class="hero-actions">
-            <a href="#volunteer" class="btn btn-accent">Become a Volunteer</a>
-            <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
-          </div>
-        </div>
-        <div class="hero-box">
-          <img id="heroImg" src="gallery1.jpg" alt="Shikhor Foundation Community Work" />
-          <strong>Shikhor Foundation &bull; Bangladesh</strong>
-          <p style="margin:6px 0 0;font-size:0.88rem;color:var(--muted);">Help &bull; Support &bull; Empower</p>
-        </div>
+  <div id="dashBox" style="display:none;">
+    <header class="topbar">
+      <div>
+        <strong style="font-family:'Playfair Display',serif;font-size:1.1rem;">SHIKHOR ADMIN</strong>
+        <span id="whoAmI" style="margin-left:10px;font-size:0.85rem;color:var(--sand-beige);"></span>
       </div>
-    </section>
-
-    <section class="sec">
-      <div class="container">
-        <div class="grid-4" id="statsGrid">
-          <div class="stat-card"><div class="stat-val">14</div><div class="stat-lbl">Core Team Members</div></div>
-          <div class="stat-card"><div class="stat-val" id="statFamilies">Updating Soon</div><div class="stat-lbl">Families Supported</div></div>
-          <div class="stat-card"><div class="stat-val" id="statVolunteers">Updating Soon</div><div class="stat-lbl">Active Volunteers</div></div>
-          <div class="stat-card"><div class="stat-val" id="statEvents">Updating Soon</div><div class="stat-lbl">Events &amp; Drives</div></div>
-        </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span id="roleTag" class="badge"></span>
+        <a href="index.html" class="btn btn-outline" style="color:#fff;border-color:#E8DCC8;padding:6px 12px;">View Site</a>
+        <button id="logoutBtn" class="btn btn-primary" style="padding:6px 12px;">Logout</button>
       </div>
-    </section>
+    </header>
 
-    <section id="about" class="sec sec-beige">
-      <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow">About Us</span>
-          <h2>Who We Are</h2>
-          <p id="aboutDesc">Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.</p>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Our Mission</h3>
-            <p style="margin:0;color:var(--muted);">To empower youth and support underserved communities across Bangladesh through accessible education, environmental stewardship, humanitarian care, and transparent local action.</p>
-          </div>
-          <div class="card">
-            <h3>Our Vision</h3>
-            <p style="margin:0;color:var(--muted);">A resilient, compassionate Bangladesh where young people lead honest, sustainable change in their own communities.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="initiatives" class="sec">
-      <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow">Focus Areas</span>
-          <h2>Our Initiatives</h2>
-          <p>Core pillars guiding our youth-led community work.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card"><h3>Education &amp; Literacy</h3><p style="color:var(--muted);margin:0;">Supporting learning resources, student encouragement, and grassroots mentorship.</p></div>
-          <div class="card"><h3>Environmental Protection</h3><p style="color:var(--muted);margin:0;">Promoting local greening, cleanliness, and youth climate responsibility.</p></div>
-          <div class="card"><h3>Humanitarian Support</h3><p style="color:var(--muted);margin:0;">Coordinating dignified assistance for families during seasonal and local hardship.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="team" class="sec sec-white">
-      <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow">Verified Roster</span>
-          <h2>Our People (14 Members)</h2>
-          <p>Leadership and organizers of Shikhor Foundation.</p>
-        </div>
-        <div class="grid-4" id="teamGrid"></div>
-      </div>
-    </section>
-
-    <section id="donate" class="sec sec-beige">
-      <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow">Support Our Mission</span>
-          <h2>Donate via bKash &amp; Nagad</h2>
-          <p>Manual mobile financial contribution only. Verify the official number before sending.</p>
-        </div>
-        <div class="grid-2" style="margin-bottom:24px;">
-          <div class="card pay-card">
-            <img src="bkash.png" alt="bKash" onerror="this.style.display='none'" />
-            <div>
-              <h3 style="margin:0 0 4px;">bKash (Send Money)</h3>
-              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="bkashNum">+880 1956-631465</strong>
-            </div>
-          </div>
-          <div class="card pay-card">
-            <img src="nagad.png" alt="Nagad" onerror="this.style.display='none'" />
-            <div>
-              <h3 style="margin:0 0 4px;">Nagad (Send Money)</h3>
-              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="nagadNum">+880 1956-631465</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="max-width:640px;margin:0 auto;">
-          <h3>Submit Transaction ID (TrxID) Confirmation</h3>
-          <form id="donationForm">
-            <div class="form-row">
-              <label>Sender Name *</label>
-              <input class="input" type="text" name="donorName" required />
-            </div>
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Log Content Activity to Google Sheet</h2>
+          <form id="activityForm">
             <div class="grid-2">
               <div class="form-row">
-                <label>Method *</label>
-                <select class="select" name="channel" required>
-                  <option value="bKash">bKash</option>
-                  <option value="Nagad">Nagad</option>
+                <label>Action Type</label>
+                <select class="select" name="actionType">
+                  <option value="CREATE">CREATE</option>
+                  <option value="UPDATE">UPDATE</option>
+                  <option value="DELETE">DELETE</option>
+                  <option value="PUBLISH">PUBLISH</option>
                 </select>
               </div>
               <div class="form-row">
-                <label>Amount (BDT) *</label>
-                <input class="input" type="number" name="amount" min="1" required />
+                <label>Website Section</label>
+                <input class="input" type="text" name="section" value="Site_Sections" required />
               </div>
+            </div>
+            <div class="form-row">
+              <label>Content Title / Key</label>
+              <input class="input" type="text" name="title" required />
             </div>
             <div class="grid-2">
               <div class="form-row">
-                <label>Transaction ID (TrxID) *</label>
-                <input class="input" type="text" name="trxId" required />
+                <label>Previous Value</label>
+                <input class="input" type="text" name="prevVal" />
               </div>
               <div class="form-row">
-                <label>Sender Number *</label>
-                <input class="input" type="text" name="senderPhone" value="+880 1956-631465" required />
+                <label>New Value</label>
+                <input class="input" type="text" name="newVal" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Record Donation Confirmation</button>
-            <div id="donationMsg" class="msg"></div>
+            <button type="submit" class="btn btn-primary">Record Audit Log</button>
+            <div id="actMsg" class="msg"></div>
           </form>
         </div>
-      </div>
-    </section>
 
-    <section id="volunteer" class="sec">
-      <div class="container" style="max-width:720px;">
-        <div class="sec-head">
-          <span class="eyebrow">Join Us</span>
-          <h2>Volunteer Application</h2>
-          <p>Your application is recorded directly in our Google Sheet for coordination.</p>
+        <div class="card">
+          <h2>Quick Guide (100% Free Mode)</h2>
+          <p style="color:var(--muted);font-size:0.9rem;">
+            Every action recorded here appends a structured row to <strong>Website Activity Log</strong> inside your Google Sheet.
+          </p>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0;">
+            <strong>Main Admin vs Regular Admin:</strong> Main Admin oversees team/admin records and audit logs, while Regular Admins manage day-to-day content updates.
+          </p>
         </div>
-        <form id="volunteerForm" class="card">
-          <div class="grid-2">
-            <div class="form-row">
-              <label>Full Name *</label>
-              <input class="input" type="text" name="fullName" required />
-            </div>
-            <div class="form-row">
-              <label>Email *</label>
-              <input class="input" type="email" name="email" required />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-row">
-              <label>Phone / WhatsApp *</label>
-              <input class="input" type="text" name="phone" required />
-            </div>
-            <div class="form-row">
-              <label>Location / District *</label>
-              <input class="input" type="text" name="location" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <label>Area of Interest *</label>
-            <select class="select" name="interest" required>
-              <option value="Education & Literacy">Education &amp; Literacy</option>
-              <option value="Environmental Protection">Environmental Protection</option>
-              <option value="Humanitarian Support">Humanitarian Support</option>
-              <option value="Media & Outreach">Media &amp; Outreach</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label>Why do you want to join Shikhor Foundation? *</label>
-            <textarea class="textarea" name="motivation" rows="3" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Submit Volunteer Form</button>
-          <div id="volunteerMsg" class="msg"></div>
-        </form>
-      </div>
-    </section>
-
-    <section id="contact" class="sec sec-white">
-      <div class="container" style="max-width:720px;">
-        <div class="sec-head">
-          <span class="eyebrow">Get In Touch</span>
-          <h2>Contact Us</h2>
-          <p>WhatsApp: <strong>+880 1956-631465</strong> &bull; <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a> &bull; <a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></p>
-        </div>
-        <form id="contactForm" class="card">
-          <div class="grid-2">
-            <div class="form-row">
-              <label>Your Name *</label>
-              <input class="input" type="text" name="name" required />
-            </div>
-            <div class="form-row">
-              <label>Your Email *</label>
-              <input class="input" type="email" name="email" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <label>Subject *</label>
-            <input class="input" type="text" name="subject" required />
-          </div>
-          <div class="form-row">
-            <label>Message *</label>
-            <textarea class="textarea" name="message" rows="3" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-accent">Send Message</button>
-          <div id="contactMsg" class="msg"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="foot-grid">
-        <div>
-          <h4>Shikhor Foundation</h4>
-          <p style="margin:0;">Rooted in Purpose. Growing for Change.</p>
-          <p style="margin:8px 0 0;">WhatsApp: <a href="https://wa.me/8801956631465" target="_blank">+880 1956-631465</a></p>
-        </div>
-        <div>
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#initiatives">Initiatives</a></li>
-            <li><a href="#team">Our People</a></li>
-            <li><a href="#donate">Donate</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Social &amp; Admin</h4>
-          <ul>
-            <li><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a></li>
-            <li><a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></li>
-            <li><a href="admin.html">Admin Panel</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <span>&copy; <span id="yr">2026</span> Shikhor Foundation. All rights reserved.</span>
-        <span>Dhaka, Bangladesh</span>
       </div>
     </div>
-  </footer>
+  </div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
+    const ALLOWED_PASS_SHA256 = "";
 
-    const VERIFIED_TEAM = [
-      { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
-      { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
-      { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
-      { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
-      { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
-      { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-      { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
-      { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
-      { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
-      { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
-      { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
-      { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
-      { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
-      { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
-    ];
+    let currentAdmin = null;
 
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function renderTeam() {
-      const grid = document.getElementById("teamGrid");
-      grid.innerHTML = VERIFIED_TEAM.map((m) => {
-        const init = m.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-        const media = m.photo
-          ? `<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="initials" style="display:none;">${esc(init)}</div>`
-          : `<div class="initials">${esc(init)}</div>`;
-        return `<div class="card team-card">${media}<h3 style="margin:0 0 4px;font-size:1.05rem;">${esc(m.name)}</h3><p style="margin:0;color:var(--earth-brown);font-size:0.86rem;font-weight:600;">${esc(m.role)}</p></div>`;
-      }).join("");
-    }
-
-    async function postToSheet(sheetName, row) {
-      const res = await fetch(APPS_SCRIPT_URL, {
+    async function sendLog(sheetName, row) {
+      const r = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row })
       });
-      return res.json();
+      return r.json();
     }
 
-    function showMsg(elId, type, text) {
-      const el = document.getElementById(elId);
-      el.className = "msg " + type;
-      el.textContent = text;
-    }
-
-    document.getElementById("volunteerForm").addEventListener("submit", async (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const fd = new FormData(e.target);
+      const [adminId, username, role] = String(fd.get("adminId")).split("|");
+      const pass = String(fd.get("password") || "");
+      const msg = document.getElementById("loginMsg");
+
+      if (ALLOWED_PASS_SHA256) {
+        const digest = await sha256Hex(pass);
+        if (digest !== ALLOWED_PASS_SHA256) {
+          msg.className = "msg err";
+          msg.textContent = "Invalid password.";
+          return;
+        }
+      }
+
+      currentAdmin = { adminId, username, role };
+      const now = new Date();
+      await sendLog("Admin & Security Log", [
+        "SEC-" + now.getTime(), now.toISOString(), adminId, username, "LOGIN", "Signed in via Admin Panel", "browser"
+      ]);
+
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashBox").style.display = "block";
+      document.getElementById("whoAmI").textContent = `${adminId} (${username})`;
+      document.getElementById("roleTag").textContent = role;
+    });
+
+    document.getElementById("activityForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentAdmin) return;
       const d = Object.fromEntries(new FormData(e.target).entries());
-      const id = "VOL-" + Date.now();
-      const ts = new Date().toISOString();
+      const now = new Date();
+      const iso = now.toISOString();
+      const actId = "ACT-" + now.getTime();
+      const msg = document.getElementById("actMsg");
       try {
-        const out = await postToSheet("Volunteer Applications", [
-          id, ts, d.fullName, d.email, d.phone, "", d.location, "", "", d.interest, d.motivation, "PENDING"
+        const out = await sendLog("Website Activity Log", [
+          actId,
+          iso,
+          iso.slice(0, 10),
+          iso.slice(11, 19) + " UTC",
+          currentAdmin.adminId,
+          currentAdmin.username,
+          currentAdmin.role,
+          d.actionType,
+          d.section,
+          "Content",
+          actId,
+          d.title,
+          d.title,
+          d.prevVal || "",
+          d.newVal,
+          "LOGGED",
+          "sheet-free-mode",
+          crypto.randomUUID()
         ]);
         if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("volunteerMsg", "ok", "Application submitted successfully (" + id + ").");
+        msg.className = "msg ok";
+        msg.textContent = "Logged to Google Sheet: " + actId;
         e.target.reset();
       } catch (err) {
-        showMsg("volunteerMsg", "err", "Could not submit: " + err.message);
+        msg.className = "msg err";
+        msg.textContent = "Error: " + err.message;
       }
     });
 
-    document.getElementById("contactForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      const id = "INQ-" + Date.now();
-      const ts = new Date().toISOString();
-      try {
-        const out = await postToSheet("Contact Inquiries", [id, ts, d.name, d.email, d.subject, d.message]);
-        if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("contactMsg", "ok", "Message sent successfully.");
-        e.target.reset();
-      } catch (err) {
-        showMsg("contactMsg", "err", "Could not send: " + err.message);
-      }
-    });
-
-    document.getElementById("donationForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      const id = "DON-" + Date.now();
-      const ts = new Date().toISOString();
-      try {
-        const out = await postToSheet("Funding", [
-          id, ts, d.donorName, d.senderPhone, d.channel, d.amount, "General Fund", d.trxId, "UNVERIFIED", "Submitted via website"
-        ]);
-        if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("donationMsg", "ok", "Transaction reference recorded (" + d.trxId + ").");
-        e.target.reset();
-      } catch (err) {
-        showMsg("donationMsg", "err", "Could not record: " + err.message);
-      }
-    });
-
-    renderTeam();
+    document.getElementById("logoutBtn").addEventListener("click", () => location.reload());
   </script>
 </body>
 </html>
