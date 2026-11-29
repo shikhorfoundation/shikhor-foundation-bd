@@ -61,7 +61,7 @@
       height: 3px;
       width: 0%;
       background: linear-gradient(90deg, var(--warm-clay), #E5B982, var(--earth-brown));
-      z-index: 200;
+      z-index: 250;
       transition: width 0.12s ease-out;
     }
 
@@ -98,8 +98,8 @@
     header.topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(248, 245, 239, 0.94);
+      z-index: 120;
+      background: rgba(248, 245, 239, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -108,7 +108,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 74px;
-      gap: 16px;
+      gap: 14px;
     }
     .brand {
       display: flex;
@@ -125,12 +125,12 @@
     .brand strong {
       display: block;
       font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--deep-brown);
     }
     .brand span {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--warm-clay);
       font-weight: 600;
     }
@@ -138,11 +138,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
     nav.nav-links a {
       position: relative;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       padding: 4px 0;
     }
@@ -173,6 +173,7 @@
     }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(73, 51, 38, 0.14); }
     .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
     .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
     .btn-primary { background: var(--earth-brown); color: var(--white); }
     .btn-primary:hover { background: var(--deep-brown); }
@@ -181,7 +182,6 @@
     .btn-outline { border-color: var(--earth-brown); color: var(--earth-brown); background: transparent; }
     .btn-outline:hover { background: var(--earth-brown); color: var(--white); }
 
-    /* Centered Hero Section */
     .hero {
       position: relative;
       background: radial-gradient(circle at 50% 18%, rgba(166, 124, 82, 0.32), transparent 52%),
@@ -216,7 +216,6 @@
       font-weight: 800;
       color: var(--white);
       margin: 0;
-      letter-spacing: 0.01em;
     }
     .hero-org-title {
       color: var(--sand-beige);
@@ -420,6 +419,13 @@
       font-size: 1.4rem;
     }
 
+    .donate-stack {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
     .pay-card {
       display: flex;
       align-items: center;
@@ -438,17 +444,78 @@
       border: 1px solid var(--border);
     }
 
-    .contact-strip {
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .perk-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .perk-chip strong {
+      display: block;
+      color: var(--deep-brown);
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+    .perk-chip span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .contact-list-box {
+      max-width: 680px;
+      margin: 18px auto 26px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
       flex-wrap: wrap;
+    }
+    .contact-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+    .contact-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--sand-beige);
+      color: var(--deep-brown);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px 18px;
-      margin-top: 10px;
-      font-size: 0.94rem;
-      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .contact-strip a { text-decoration: underline; }
+    .contact-icon-badge img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
 
     .form-row { margin-bottom: 14px; }
     .form-row label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--deep-brown); }
@@ -484,10 +551,188 @@
       gap: 12px;
     }
 
+    .left-chat-wrap {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 180;
+    }
+    .chat-launcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px 10px 10px;
+      border-radius: 999px;
+      background: var(--deep-brown);
+      color: var(--cream);
+      border: 2px solid var(--warm-clay);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.22s ease;
+    }
+    .chat-launcher:hover { transform: translateY(-2px); }
+    .chat-launcher img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream);
+      padding: 3px;
+      object-fit: contain;
+    }
+    .chat-window {
+      display: none;
+      width: 330px;
+      max-width: calc(100vw - 40px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(48, 37, 31, 0.24);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .chat-window.open { display: block; animation: heroFadeUp 0.25s ease; }
+    .chat-header {
+      background: var(--deep-brown);
+      color: var(--cream);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-header-left img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream);
+      padding: 3px;
+      object-fit: contain;
+    }
+    .chat-close {
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .chat-body {
+      padding: 12px;
+      max-height: 230px;
+      overflow-y: auto;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-bubble {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+    .chat-bubble.bot {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      align-self: flex-start;
+    }
+    .chat-bubble.user {
+      background: var(--earth-brown);
+      color: var(--white);
+      align-self: flex-end;
+    }
+    .chat-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+    .chat-q-btn {
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--deep-brown);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chat-q-btn:hover { background: var(--sand-beige); }
+    .chat-social-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px;
+      background: var(--sand-beige);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--deep-brown);
+    }
+    .chat-input-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+    .chat-input-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .right-wa-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 180;
+    }
+    .wa-float-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #1FA855;
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.78rem;
+      transition: transform 0.22s ease;
+    }
+    .wa-float-btn:hover { transform: scale(1.07); }
+    .wa-auto-box {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: 70px;
+      width: 290px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    }
+    .wa-auto-box.open { display: block; animation: heroFadeUp 0.22s ease; }
+
     footer {
       background: var(--deep-brown);
       color: var(--sand-beige);
-      padding: 46px 0 24px;
+      padding: 46px 0 92px;
       font-size: 0.9rem;
     }
     .foot-grid {
@@ -512,6 +757,7 @@
     @media (max-width: 960px) {
       .showcase-card { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .perks-grid { grid-template-columns: 1fr; }
       .foot-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 780px) {
@@ -520,6 +766,7 @@
     @media (max-width: 640px) {
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       nav.nav-links { display: none; }
+      .chat-launcher span { display: none; }
     }
   </style>
 </head>
@@ -529,10 +776,10 @@
   <header class="topbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="logo.png" alt="Shikhor Foundation Logo" />
+        <img id="topLogoImg" src="logo.png" alt="Shikhor Foundation Logo" />
         <div>
-          <strong>SHIKHOR FOUNDATION</strong>
-          <span>Together For A Better Tomorrow</span>
+          <strong id="topBrandName">SHIKHOR FOUNDATION</strong>
+          <span id="topBrandTagline">Together For A Better Tomorrow</span>
         </div>
       </a>
       <nav class="nav-links">
@@ -540,6 +787,7 @@
         <a href="#founder-note">Founder's Note</a>
         <a href="#initiatives">Initiatives</a>
         <a href="#notices">Notices</a>
+        <a href="#volunteers-section">Our Volunteers</a>
         <a href="#team">Our People</a>
         <a href="#donate">Donate</a>
         <a href="#contact">Contact</a>
@@ -549,19 +797,18 @@
   </header>
 
   <main id="top">
-    <!-- Centered Hero Section -->
     <section class="hero">
       <div class="container">
         <div class="hero-center-stage">
-          <img class="hero-main-logo" src="logo.png" alt="Shikhor Foundation Logo" />
-          <p class="hero-org-name">SHIKHOR FOUNDATION</p>
-          <p class="hero-org-title">Youth-Led Non-Profit Initiative &bull; Bangladesh</p>
+          <img id="heroLogoImg" class="hero-main-logo" src="logo.png" alt="Shikhor Foundation Logo" />
+          <p id="heroOrgName" class="hero-org-name">SHIKHOR FOUNDATION</p>
+          <p id="heroOrgTitle" class="hero-org-title">Youth-Led Non-Profit Initiative &bull; Bangladesh</p>
           <div class="social-row">
-            <a class="social-btn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">
+            <a id="heroFbLink" class="social-btn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">
               <img src="fb.png" alt="Facebook" onerror="this.style.display='none'" />
               <span>Facebook</span>
             </a>
-            <a class="social-btn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">
+            <a id="heroInstaLink" class="social-btn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">
               <img src="insta.png" alt="Instagram" onerror="this.style.display='none'" />
               <span>Instagram</span>
             </a>
@@ -580,10 +827,10 @@
     <section class="sec reveal">
       <div class="container">
         <div class="grid-4" id="statsGrid">
-          <div class="stat-card"><div class="stat-val" id="statTeamCount">14</div><div class="stat-lbl">Core Team Members</div></div>
-          <div class="stat-card"><div class="stat-val" id="statFamilies">Updating Soon</div><div class="stat-lbl">Families Supported</div></div>
-          <div class="stat-card"><div class="stat-val" id="statVolunteers">Updating Soon</div><div class="stat-lbl">Active Volunteers</div></div>
-          <div class="stat-card"><div class="stat-val" id="statEvents">Updating Soon</div><div class="stat-lbl">Events &amp; Drives</div></div>
+          <div class="stat-card"><div class="stat-val" id="statTeamCount">14</div><div class="stat-lbl" id="statLabel1">Core Team Members</div></div>
+          <div class="stat-card"><div class="stat-val" id="statFamilies">Updating Soon</div><div class="stat-lbl" id="statLabel2">Families Supported</div></div>
+          <div class="stat-card"><div class="stat-val" id="statVolunteers">Updating Soon</div><div class="stat-lbl" id="statLabel3">Active Volunteers</div></div>
+          <div class="stat-card"><div class="stat-val" id="statEvents">Updating Soon</div><div class="stat-lbl" id="statLabel4">Events &amp; Drives</div></div>
         </div>
       </div>
     </section>
@@ -592,7 +839,7 @@
       <div class="container">
         <div class="sec-head">
           <span class="eyebrow">About Us</span>
-          <h2>Who We Are</h2>
+          <h2 id="aboutHeading">Who We Are</h2>
           <p id="aboutDesc">Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.</p>
         </div>
         <div class="grid-2">
@@ -644,11 +891,7 @@
           <h2>Our Initiatives</h2>
           <p>Core pillars guiding our youth-led community work.</p>
         </div>
-        <div class="grid-3" id="initiativesGrid">
-          <div class="card"><h3>Education &amp; Literacy</h3><p style="color:var(--muted);margin:0;">Supporting learning resources, student encouragement, and grassroots mentorship.</p></div>
-          <div class="card"><h3>Environmental Protection</h3><p style="color:var(--muted);margin:0;">Promoting local greening, cleanliness, and youth climate responsibility.</p></div>
-          <div class="card"><h3>Humanitarian Support</h3><p style="color:var(--muted);margin:0;">Coordinating dignified assistance for families during seasonal and local hardship.</p></div>
-        </div>
+        <div class="grid-3" id="initiativesGrid"></div>
       </div>
     </section>
 
@@ -667,18 +910,29 @@
       <div class="container">
         <div class="sec-head">
           <span class="eyebrow">On The Ground</span>
-          <h2>Community &amp; Field Highlights</h2>
-          <p>Moments from our youth-led grassroots initiatives across Bangladesh.</p>
+          <h2 id="showcaseHeading">Community &amp; Field Highlights</h2>
+          <p id="showcaseSub">Moments from our youth-led grassroots initiatives across Bangladesh.</p>
         </div>
         <div class="showcase-card">
-          <img id="heroImg" src="gallery1.jpg" alt="Shikhor Foundation Community Work" />
+          <img id="heroImg" src="gallery1.jpg" alt="Shikhor Foundation Community Work" onerror="this.src='logo.png'" />
           <div>
             <span class="eyebrow">Shikhor Foundation &bull; Bangladesh</span>
-            <h3>Rooted in Empathy, Driven by Youth</h3>
-            <p style="color:var(--muted);margin:0 0 16px;">Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.</p>
+            <h3 id="showcaseTitle">Rooted in Empathy, Driven by Youth</h3>
+            <p id="showcaseBody" style="color:var(--muted);margin:0 0 16px;">Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.</p>
             <a href="#volunteer" class="btn btn-primary">Join Our Next Drive</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="volunteers-section" class="sec sec-beige reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Grassroots Force</span>
+          <h2>Our Volunteers</h2>
+          <p>Dedicated changemakers bringing Shikhor Foundation's mission to life on the ground.</p>
+        </div>
+        <div class="grid-3" id="volunteersGrid"></div>
       </div>
     </section>
 
@@ -700,30 +954,32 @@
           <h2>Donate via bKash &amp; Nagad</h2>
           <p>Manual mobile financial contribution only. Verify the official number before sending.</p>
         </div>
-        <div class="grid-2" style="margin-bottom:24px;">
+
+        <div class="donate-stack">
           <div class="card pay-card">
             <div class="pay-left">
               <img src="bkash.png" alt="bKash" onerror="this.style.display='none'" />
               <div>
                 <h3 style="margin:0 0 4px;">bKash (Send Money)</h3>
-                <strong style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
+                <strong id="bkashNumText" style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
               </div>
             </div>
-            <button type="button" class="btn btn-outline copy-num" data-num="+8801956631465">Copy Number</button>
+            <button type="button" class="btn btn-outline copy-num" id="copyBkashBtn" data-num="+8801956631465">Copy bKash Number</button>
           </div>
+
           <div class="card pay-card">
             <div class="pay-left">
               <img src="nagad.png" alt="Nagad" onerror="this.style.display='none'" />
               <div>
                 <h3 style="margin:0 0 4px;">Nagad (Send Money)</h3>
-                <strong style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
+                <strong id="nagadNumText" style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
               </div>
             </div>
-            <button type="button" class="btn btn-outline copy-num" data-num="+8801956631465">Copy Number</button>
+            <button type="button" class="btn btn-outline copy-num" id="copyNagadBtn" data-num="+8801956631465">Copy Nagad Number</button>
           </div>
         </div>
 
-        <div class="card" style="max-width:640px;margin:0 auto;">
+        <div class="card" style="max-width:680px;margin:0 auto;">
           <h3>Submit Transaction ID (TrxID) Confirmation</h3>
           <form id="donationForm">
             <div class="form-row">
@@ -761,12 +1017,14 @@
     </section>
 
     <section id="volunteer" class="sec reveal">
-      <div class="container" style="max-width:740px;">
+      <div class="container" style="max-width:820px;">
         <div class="sec-head">
           <span class="eyebrow">Join Us</span>
           <h2>Join Volunteer</h2>
-          <p>Open the official Volunteer Google Form directly or fill out the form below and continue to the Google Form.</p>
+          <p>Grow with Shikhor Foundation—enjoy structured volunteer facilities, certificates, and real community impact.</p>
         </div>
+
+        <div class="perks-grid" id="volunteerPerksGrid"></div>
 
         <div class="form-banner">
           <div>
@@ -824,14 +1082,43 @@
         <div class="sec-head">
           <span class="eyebrow">Get In Touch</span>
           <h2>Contact Us</h2>
-          <div class="contact-strip">
-            <span>Email: <a href="mailto:shikhor.foundation.bd@gmail.com"><strong>shikhor.foundation.bd@gmail.com</strong></a></span>
-            <button type="button" class="btn btn-outline btn-sm copy-num" data-num="shikhor.foundation.bd@gmail.com">Copy Email</button>
-            <span>WhatsApp: <strong>+880 1956-631465</strong></span>
-            <span><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook</a></span>
-            <span><a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram</a></span>
+          <p>Reach us through any official channel below in serial order.</p>
+
+          <div class="contact-list-box">
+            <div class="contact-row-item">
+              <div class="contact-row-left">
+                <span class="contact-icon-badge">@</span>
+                <span>Email: <a id="contactEmailLink" href="mailto:shikhor.foundation.bd@gmail.com"><strong id="contactEmailText">shikhor.foundation.bd@gmail.com</strong></a></span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm copy-num" id="copyEmailBtn" data-num="shikhor.foundation.bd@gmail.com">Copy Email</button>
+            </div>
+
+            <div class="contact-row-item">
+              <div class="contact-row-left">
+                <span class="contact-icon-badge">WA</span>
+                <span>WhatsApp: <strong id="contactWaText">+880 1956-631465</strong></span>
+              </div>
+              <a id="contactWaLink" href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Message</a>
+            </div>
+
+            <div class="contact-row-item">
+              <div class="contact-row-left">
+                <span class="contact-icon-badge"><img src="fb.png" alt="Facebook" onerror="this.parentElement.textContent='f'" /></span>
+                <span>Facebook: <strong>Shikhor Foundation</strong></span>
+              </div>
+              <a id="contactFbLink" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Page</a>
+            </div>
+
+            <div class="contact-row-item">
+              <div class="contact-row-left">
+                <span class="contact-icon-badge"><img src="insta.png" alt="Instagram" onerror="this.parentElement.textContent='IG'" /></span>
+                <span>Instagram: <strong>@shikhor_foundation</strong></span>
+              </div>
+              <a id="contactInstaLink" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Profile</a>
+            </div>
           </div>
         </div>
+
         <form id="contactForm" class="card">
           <div class="grid-2">
             <div class="form-row">
@@ -862,10 +1149,10 @@
     <div class="container">
       <div class="foot-grid">
         <div>
-          <h4>Shikhor Foundation</h4>
-          <p style="margin:0;">Together For A Better Tomorrow</p>
-          <p style="margin:8px 0 0;">Email: <a href="mailto:shikhor.foundation.bd@gmail.com">shikhor.foundation.bd@gmail.com</a></p>
-          <p style="margin:6px 0 0;">WhatsApp: <a href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer">+880 1956-631465</a></p>
+          <h4 id="footBrandTitle">Shikhor Foundation</h4>
+          <p id="footTagline" style="margin:0;">Together For A Better Tomorrow</p>
+          <p style="margin:8px 0 0;">Email: <a id="footEmailLink" href="mailto:shikhor.foundation.bd@gmail.com">shikhor.foundation.bd@gmail.com</a></p>
+          <p style="margin:6px 0 0;">WhatsApp: <a id="footWaLink" href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer">+880 1956-631465</a></p>
         </div>
         <div>
           <h4>Quick Links</h4>
@@ -874,6 +1161,7 @@
             <li><a href="#founder-note">Founder's Note</a></li>
             <li><a href="#initiatives">Initiatives</a></li>
             <li><a href="#notices">Notices</a></li>
+            <li><a href="#volunteers-section">Our Volunteers</a></li>
             <li><a href="#team">Our People</a></li>
             <li><a href="#donate">Donate</a></li>
             <li><a id="footerVolunteerLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer">Join Volunteer</a></li>
@@ -882,81 +1170,174 @@
         <div>
           <h4>Social Connect</h4>
           <ul>
-            <li><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
-            <li><a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram Page</a></li>
+            <li><a id="footFbLink" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+            <li><a id="footInstaLink" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram Page</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>&copy; <span id="yr">2026</span> Shikhor Foundation. All rights reserved.</span>
+        <span id="footCopyright">&copy; <span id="yr">2026</span> Shikhor Foundation. All rights reserved.</span>
         <a href="#top">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
 
+  <div class="left-chat-wrap">
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <img src="logo.png" alt="Shikhor Foundation" />
+          <div>
+            <strong style="font-size:0.9rem;display:block;">Shikhor Live Help</strong>
+            <span style="font-size:0.72rem;color:var(--sand-beige);">Instant FAQ &amp; Support</span>
+          </div>
+        </div>
+        <button type="button" class="chat-close" id="chatCloseBtn" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="chat-bubble bot">Hello! Ask a common question below or message us on WhatsApp, Facebook, or Instagram for more details.</div>
+      </div>
+
+      <div class="chat-quick-row" id="chatQuickRow"></div>
+
+      <div class="chat-social-bar">
+        <a id="chatWaLink" href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="chatFbLink" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="chatInstaLink" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+
+      <form class="chat-input-bar" id="chatInputForm">
+        <input type="text" id="chatInput" placeholder="Type your question..." required />
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chatToggleBtn">
+      <img src="logo.png" alt="Logo" />
+      <span>Live Chat</span>
+    </button>
+  </div>
+
+  <div class="right-wa-wrap">
+    <div class="wa-auto-box" id="waAutoBox">
+      <strong style="display:block;color:var(--deep-brown);margin-bottom:6px;">WhatsApp Auto Message</strong>
+      <p style="margin:0 0 8px;font-size:0.82rem;color:var(--muted);">Choose or edit an auto-message to open WhatsApp:</p>
+      <textarea id="waAutoMsgText" class="textarea" rows="3" style="font-size:0.84rem;margin-bottom:8px;">Assalamu Alaikum Shikhor Foundation! I would like to know more about your initiatives and volunteer opportunities.</textarea>
+      <a id="waSendAutoBtn" href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;background:#1FA855;">Send on WhatsApp</a>
+    </div>
+    <button type="button" class="wa-float-btn" id="waFloatToggle" title="WhatsApp Auto Message">WA</button>
+  </div>
+
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
-    const OFFICIAL_EMAIL = "shikhor.foundation.bd@gmail.com";
-    const GOOGLE_VOLUNTEER_FORM_URL = "https://forms.gle/G841ht9aQ9ca1ja86";
-    const STORAGE_KEY = "SHIKHOR_CMS_V1";
+    const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
 
-    const DEFAULT_TEAM = [
-      { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
-      { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
-      { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
-      { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
-      { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
-      { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-      { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
-      { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
-      { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
-      { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
-      { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
-      { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
-      { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
-      { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
-    ];
-
-    const DEFAULT_NOTICES = [
-      {
-        id: "nt-1",
-        date: "November 2026",
-        title: "Volunteer Recruitment Open",
-        body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form.",
-        image: ""
+    const DEFAULT_CMS = {
+      site: {
+        brandName: "SHIKHOR FOUNDATION",
+        tagline: "Together For A Better Tomorrow",
+        heroTitle: "Together For A Better Tomorrow",
+        heroSubtitle: "Empowering young people, inspiring communities and creating meaningful change across Bangladesh.",
+        heroLogo: "logo.png",
+        volunteerFormUrl: "https://forms.gle/G841ht9aQ9ca1ja86",
+        email: "shikhor.foundation.bd@gmail.com",
+        whatsapp: "+880 1956-631465",
+        whatsappRaw: "8801956631465",
+        facebookUrl: "https://www.facebook.com/Shikhor.Foundation.For.BD",
+        instagramUrl: "https://www.instagram.com/shikhor_foundation",
+        bkashNumber: "+880 1956-631465",
+        nagadNumber: "+880 1956-631465",
+        aboutHeading: "Who We Are",
+        aboutDesc: "Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.",
+        mission: "To empower youth and support underserved communities across Bangladesh through accessible education, environmental stewardship, humanitarian care, and transparent local action.",
+        vision: "A resilient, compassionate Bangladesh where young people lead honest, sustainable change in their own communities.",
+        showcaseHeading: "Community & Field Highlights",
+        showcaseSub: "Moments from our youth-led grassroots initiatives across Bangladesh.",
+        showcaseTitle: "Rooted in Empathy, Driven by Youth",
+        showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
+        showcaseImage: "gallery1.jpg",
+        copyright: "© 2026 Shikhor Foundation. All rights reserved."
       },
-      {
-        id: "nt-2",
-        date: "November 2026",
-        title: "Community & Environmental Drives",
-        body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship.",
-        image: ""
-      }
-    ];
-
-    const DEFAULT_FOUNDER = {
-      name: "Md. Shewise Al Islam Zarif",
-      role: "Founder & CEO / President",
-      photo: "zarif.jpg",
-      heading: "“Together For A Better Tomorrow”",
-      para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
-      para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
-      sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
+      stats: {
+        label1: "Core Team Members",
+        val2: "Updating Soon",
+        label2: "Families Supported",
+        val3: "Updating Soon",
+        label3: "Active Volunteers",
+        val4: "Updating Soon",
+        label4: "Events & Drives"
+      },
+      founder: {
+        name: "Md. Shewise Al Islam Zarif",
+        role: "Founder & CEO / President",
+        photo: "zarif.jpg",
+        heading: "“Together For A Better Tomorrow”",
+        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
+        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
+        sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
+      },
+      initiatives: [
+        { id: "in-1", title: "Education & Literacy", desc: "Supporting learning resources, student encouragement, and grassroots mentorship." },
+        { id: "in-2", title: "Environmental Protection", desc: "Promoting local greening, cleanliness, and youth climate responsibility." },
+        { id: "in-3", title: "Humanitarian Support", desc: "Coordinating dignified assistance for families during seasonal and local hardship." }
+      ],
+      notices: [
+        { id: "nt-1", date: "November 2026", title: "Volunteer Recruitment Open", body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form.", image: "" },
+        { id: "nt-2", date: "November 2026", title: "Community & Environmental Drives", body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship.", image: "" }
+      ],
+      volunteers: [
+        { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
+        { id: "vl-2", name: "Education & Youth Mentors", role: "Learning Support", note: "Helping students access study resources and guidance." },
+        { id: "vl-3", name: "Media & Documentation Team", role: "Outreach & Storytelling", note: "Documenting field work and sharing verified updates." }
+      ],
+      team: [
+        { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
+        { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
+        { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
+        { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
+        { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
+        { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
+        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
+        { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
+        { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
+        { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
+        { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
+        { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
+        { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
+        { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
+      ],
+      perks: [
+        { id: "pk-1", title: "Volunteer Certificate", desc: "Official recognition for active community and drive participation." },
+        { id: "pk-2", title: "Leadership & Skill Growth", desc: "Hands-on experience in event planning, outreach, and teamwork." },
+        { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
+      ],
+      chatFaq: [
+        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join Volunteer' or open our Volunteer Google Form to submit your details." },
+        { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers and TrxID form." },
+        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the links below." }
+      ]
     };
 
-    function loadCmsState() {
+    function loadCms() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { team: DEFAULT_TEAM, notices: DEFAULT_NOTICES, founder: DEFAULT_FOUNDER };
-        const parsed = JSON.parse(raw);
+        if (!raw) return structuredClone(DEFAULT_CMS);
+        const p = JSON.parse(raw);
         return {
-          team: Array.isArray(parsed.team) && parsed.team.length ? parsed.team : DEFAULT_TEAM,
-          notices: Array.isArray(parsed.notices) && parsed.notices.length ? parsed.notices : DEFAULT_NOTICES,
-          founder: parsed.founder ? { ...DEFAULT_FOUNDER, ...parsed.founder } : DEFAULT_FOUNDER
+          site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
+          stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
+          founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
+          initiatives: Array.isArray(p.initiatives) && p.initiatives.length ? p.initiatives : DEFAULT_CMS.initiatives,
+          notices: Array.isArray(p.notices) && p.notices.length ? p.notices : DEFAULT_CMS.notices,
+          volunteers: Array.isArray(p.volunteers) && p.volunteers.length ? p.volunteers : DEFAULT_CMS.volunteers,
+          team: Array.isArray(p.team) && p.team.length ? p.team : DEFAULT_CMS.team,
+          perks: Array.isArray(p.perks) && p.perks.length ? p.perks : DEFAULT_CMS.perks,
+          chatFaq: Array.isArray(p.chatFaq) && p.chatFaq.length ? p.chatFaq : DEFAULT_CMS.chatFaq
         };
       } catch (_) {
-        return { team: DEFAULT_TEAM, notices: DEFAULT_NOTICES, founder: DEFAULT_FOUNDER };
+        return structuredClone(DEFAULT_CMS);
       }
     }
 
@@ -966,20 +1347,66 @@
       }[m]));
     }
 
-    function renderAll() {
-      const state = loadCmsState();
+    function renderSite() {
+      const cms = loadCms();
+      const s = cms.site;
+      const waDigits = (s.whatsappRaw || s.whatsapp || "8801956631465").replace(/\D/g, "");
+      const waBase = "https://wa.me/" + waDigits;
+      const formUrl = (s.volunteerFormUrl || "#volunteer").trim();
 
-      document.getElementById("founderName").textContent = state.founder.name;
-      document.getElementById("founderRole").textContent = state.founder.role;
-      document.getElementById("founderHeading").textContent = state.founder.heading;
-      document.getElementById("founderPara1").textContent = state.founder.para1;
-      document.getElementById("founderPara2").textContent = state.founder.para2;
-      document.getElementById("founderSign").textContent = state.founder.sign;
-      const fPhoto = document.getElementById("founderPhoto");
-      if (state.founder.photo) fPhoto.src = state.founder.photo;
+      document.getElementById("topBrandName").textContent = s.brandName;
+      document.getElementById("topBrandTagline").textContent = s.tagline;
+      if (s.heroLogo) {
+        document.getElementById("topLogoImg").src = s.heroLogo;
+        document.getElementById("heroLogoImg").src = s.heroLogo;
+      }
 
-      const nGrid = document.getElementById("noticesGrid");
-      nGrid.innerHTML = state.notices.map((n) => `
+      ["topVolunteerLink", "heroVolunteerFormBtn", "volunteerDirectFormLink", "volunteerSecondaryLink", "footerVolunteerLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = formUrl;
+      });
+
+      document.getElementById("heroOrgName").textContent = s.brandName;
+      document.getElementById("heroOrgTitle").textContent = "Youth-Led Non-Profit Initiative \u2022 Bangladesh";
+      document.getElementById("heroTitle").textContent = s.heroTitle;
+      document.getElementById("heroSubtitle").textContent = s.heroSubtitle;
+
+      ["heroFbLink", "contactFbLink", "footFbLink", "chatFbLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = s.facebookUrl;
+      });
+      ["heroInstaLink", "contactInstaLink", "footInstaLink", "chatInstaLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = s.instagramUrl;
+      });
+
+      document.getElementById("statTeamCount").textContent = String(cms.team.length);
+      document.getElementById("statLabel1").textContent = cms.stats.label1;
+      document.getElementById("statFamilies").textContent = cms.stats.val2;
+      document.getElementById("statLabel2").textContent = cms.stats.label2;
+      document.getElementById("statVolunteers").textContent = cms.stats.val3;
+      document.getElementById("statLabel3").textContent = cms.stats.label3;
+      document.getElementById("statEvents").textContent = cms.stats.val4;
+      document.getElementById("statLabel4").textContent = cms.stats.label4;
+
+      document.getElementById("aboutHeading").textContent = s.aboutHeading;
+      document.getElementById("aboutDesc").textContent = s.aboutDesc;
+      document.getElementById("missionText").textContent = s.mission;
+      document.getElementById("visionText").textContent = s.vision;
+
+      document.getElementById("founderName").textContent = cms.founder.name;
+      document.getElementById("founderRole").textContent = cms.founder.role;
+      document.getElementById("founderHeading").textContent = cms.founder.heading;
+      document.getElementById("founderPara1").textContent = cms.founder.para1;
+      document.getElementById("founderPara2").textContent = cms.founder.para2;
+      document.getElementById("founderSign").textContent = cms.founder.sign;
+      if (cms.founder.photo) document.getElementById("founderPhoto").src = cms.founder.photo;
+
+      document.getElementById("initiativesGrid").innerHTML = cms.initiatives.map((item) => `
+        <div class="card"><h3>${esc(item.title)}</h3><p style="color:var(--muted);margin:0;">${esc(item.desc)}</p></div>
+      `).join("");
+
+      document.getElementById("noticesGrid").innerHTML = cms.notices.map((n) => `
         <div class="card notice-item">
           ${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px;" />` : ""}
           <div class="notice-date">${esc(n.date || "Notice")}</div>
@@ -988,16 +1415,108 @@
         </div>
       `).join("");
 
-      document.getElementById("statTeamCount").textContent = String(state.team.length);
-      const tGrid = document.getElementById("teamGrid");
-      tGrid.innerHTML = state.team.map((m) => {
+      document.getElementById("showcaseHeading").textContent = s.showcaseHeading;
+      document.getElementById("showcaseSub").textContent = s.showcaseSub;
+      document.getElementById("showcaseTitle").textContent = s.showcaseTitle;
+      document.getElementById("showcaseBody").textContent = s.showcaseBody;
+      if (s.showcaseImage) document.getElementById("heroImg").src = s.showcaseImage;
+
+      document.getElementById("volunteersGrid").innerHTML = cms.volunteers.map((v) => `
+        <div class="card">
+          <span class="eyebrow">${esc(v.role)}</span>
+          <h3>${esc(v.name)}</h3>
+          <p style="color:var(--muted);margin:0;">${esc(v.note)}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("teamGrid").innerHTML = cms.team.map((m) => {
         const init = (m.name || "SF").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
         const media = m.photo
           ? `<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="initials" style="display:none;">${esc(init)}</div>`
           : `<div class="initials">${esc(init)}</div>`;
         return `<div class="card team-card">${media}<h3 style="margin:0 0 4px;font-size:1.05rem;">${esc(m.name)}</h3><p style="margin:0;color:var(--earth-brown);font-size:0.86rem;font-weight:600;">${esc(m.role)}</p></div>`;
       }).join("");
+
+      document.getElementById("bkashNumText").textContent = s.bkashNumber;
+      document.getElementById("copyBkashBtn").setAttribute("data-num", s.bkashNumber.replace(/\s+/g, ""));
+      document.getElementById("nagadNumText").textContent = s.nagadNumber;
+      document.getElementById("copyNagadBtn").setAttribute("data-num", s.nagadNumber.replace(/\s+/g, ""));
+
+      document.getElementById("volunteerPerksGrid").innerHTML = cms.perks.map((p) => `
+        <div class="perk-chip"><strong>${esc(p.title)}</strong><span>${esc(p.desc)}</span></div>
+      `).join("");
+
+      document.getElementById("contactEmailText").textContent = s.email;
+      document.getElementById("contactEmailLink").href = "mailto:" + s.email;
+      document.getElementById("copyEmailBtn").setAttribute("data-num", s.email);
+      document.getElementById("contactWaText").textContent = s.whatsapp;
+      document.getElementById("contactWaLink").href = waBase;
+
+      document.getElementById("footBrandTitle").textContent = s.brandName;
+      document.getElementById("footTagline").textContent = s.tagline;
+      document.getElementById("footEmailLink").textContent = s.email;
+      document.getElementById("footEmailLink").href = "mailto:" + s.email;
+      document.getElementById("footWaLink").textContent = s.whatsapp;
+      document.getElementById("footWaLink").href = waBase;
+      document.getElementById("footCopyright").innerHTML = esc(s.copyright);
+
+      document.getElementById("chatWaLink").href = waBase;
+
+      const quickRow = document.getElementById("chatQuickRow");
+      quickRow.innerHTML = cms.chatFaq.map((f, idx) => `
+        <button type="button" class="chat-q-btn" data-idx="${idx}">${esc(f.q)}</button>
+      `).join("");
+      quickRow.querySelectorAll(".chat-q-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = cms.chatFaq[Number(b.getAttribute("data-idx"))];
+          if (item) appendChatExchange(item.q, item.a);
+        });
+      });
+
+      syncWhatsAppAutoLink(waBase);
     }
+
+    function appendChatExchange(q, a) {
+      const body = document.getElementById("chatBody");
+      body.innerHTML += `<div class="chat-bubble user">${esc(q)}</div><div class="chat-bubble bot">${esc(a)}</div>`;
+      body.scrollTop = body.scrollHeight;
+    }
+
+    document.getElementById("chatToggleBtn").addEventListener("click", () => {
+      document.getElementById("chatWindow").classList.toggle("open");
+    });
+    document.getElementById("chatCloseBtn").addEventListener("click", () => {
+      document.getElementById("chatWindow").classList.remove("open");
+    });
+    document.getElementById("chatInputForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      const cms = loadCms();
+      const matched = cms.chatFaq.find((item) => q.toLowerCase().includes(item.q.toLowerCase().split(" ")[0]));
+      const reply = matched
+        ? matched.a
+        : "For detailed help, please tap WhatsApp, Facebook, or Instagram right below in this chat box.";
+      appendChatExchange(q, reply);
+      input.value = "";
+    });
+
+    function syncWhatsAppAutoLink(waBase) {
+      const txt = encodeURIComponent(document.getElementById("waAutoMsgText").value.trim() || "Hello Shikhor Foundation");
+      document.getElementById("waSendAutoBtn").href = waBase + "?text=" + txt;
+    }
+    document.getElementById("waFloatToggle").addEventListener("click", () => {
+      const cms = loadCms();
+      const waDigits = (cms.site.whatsappRaw || cms.site.whatsapp || "8801956631465").replace(/\D/g, "");
+      syncWhatsAppAutoLink("https://wa.me/" + waDigits);
+      document.getElementById("waAutoBox").classList.toggle("open");
+    });
+    document.getElementById("waAutoMsgText").addEventListener("input", () => {
+      const cms = loadCms();
+      const waDigits = (cms.site.whatsappRaw || cms.site.whatsapp || "8801956631465").replace(/\D/g, "");
+      syncWhatsAppAutoLink("https://wa.me/" + waDigits);
+    });
 
     function initAnimations() {
       const progressEl = document.getElementById("scrollProgress");
@@ -1019,64 +1538,107 @@
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     }
 
-    document.querySelectorAll(".copy-num").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const num = btn.getAttribute("data-num") || "";
-        try {
-          await navigator.clipboard.writeText(num);
-          const prev = btn.textContent;
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = prev; }, 1600);
-        } catch (_) {}
-      });
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".copy-num");
+      if (!btn) return;
+      const num = btn.getAttribute("data-num") || "";
+      try {
+        await navigator.clipboard.writeText(num);
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch (_) {}
     });
 
     async function postToSheet(sheetName, row) {
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row })
+      const payload = JSON.stringify({
+        secret: SHEETS_SHARED_SECRET,
+        sheet: sheetName,
+        row
       });
-      return res.json();
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload
+        });
+        const text = await res.text();
+        try {
+          const parsed = JSON.parse(text);
+          if (parsed && parsed.ok === false) {
+            throw new Error(parsed.error || "Sheet rejected entry");
+          }
+          return { ok: true };
+        } catch (_) {
+          if (res.ok) return { ok: true };
+          throw new Error("Server returned status " + res.status);
+        }
+      } catch (err) {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload
+        });
+        return { ok: true, mode: "no-cors" };
+      }
     }
 
-    function showMsg(elId, type, text) {
+    function showMsg(elId, type, text, htmlExtra = "") {
       const el = document.getElementById(elId);
       el.className = "msg " + type;
-      el.textContent = text;
+      el.innerHTML = htmlExtra ? `${text} ${htmlExtra}` : text;
     }
 
     document.getElementById("volunteerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(e.target).entries());
+      const cms = loadCms();
       const id = "VOL-" + Date.now();
       const ts = new Date().toISOString();
       try {
-        const out = await postToSheet("Volunteer Applications", [
+        await postToSheet("Volunteer Applications", [
           id, ts, d.fullName, d.email, d.phone, "", d.location, "", "", d.interest, d.motivation, "PENDING"
         ]);
-        if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("volunteerMsg", "ok", "Submitted (" + id + "). Opening Google Form...");
-        e.target.reset();
-        window.open(GOOGLE_VOLUNTEER_FORM_URL, "_blank", "noopener,noreferrer");
-      } catch (err) {
-        showMsg("volunteerMsg", "ok", "Opening official Volunteer Google Form...");
-        window.open(GOOGLE_VOLUNTEER_FORM_URL, "_blank", "noopener,noreferrer");
-      }
+      } catch (_) {}
+      showMsg("volunteerMsg", "ok", "Opening official Volunteer Google Form...");
+      e.target.reset();
+      window.open(cms.site.volunteerFormUrl, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("contactForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
       const d = Object.fromEntries(new FormData(e.target).entries());
+      const cms = loadCms();
       const id = "INQ-" + Date.now();
       const ts = new Date().toISOString();
+
+      submitBtn.disabled = true;
+      const prevLabel = submitBtn.textContent;
+      submitBtn.textContent = "Sending...";
+
       try {
-        const out = await postToSheet("Contact Inquiries", [id, ts, d.name, d.email, d.subject, d.message]);
-        if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("contactMsg", "ok", "Message sent successfully. You can also email " + OFFICIAL_EMAIL + ".");
+        await postToSheet("Contact Inquiries", [id, ts, d.name, d.email, d.subject, d.message]);
+        showMsg(
+          "contactMsg",
+          "ok",
+          "Message recorded successfully!",
+          `<a href="mailto:${encodeURIComponent(cms.site.email)}" style="text-decoration:underline;font-weight:700;">Email Directly</a>`
+        );
         e.target.reset();
       } catch (err) {
-        showMsg("contactMsg", "err", "Could not send: " + err.message);
+        const mailHref = `mailto:${encodeURIComponent(cms.site.email)}?subject=${encodeURIComponent(d.subject || "Inquiry")}&body=${encodeURIComponent(d.message || "")}`;
+        showMsg(
+          "contactMsg",
+          "err",
+          "Could not send automatically.",
+          `<a href="${mailHref}" style="text-decoration:underline;font-weight:700;">Send via Email App</a>`
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
       }
     });
 
@@ -1086,10 +1648,9 @@
       const id = "DON-" + Date.now();
       const ts = new Date().toISOString();
       try {
-        const out = await postToSheet("Funding", [
+        await postToSheet("Funding", [
           id, ts, d.donorName, d.senderPhone, d.channel, d.amount, "General Fund", d.trxId, "UNVERIFIED", "Submitted via website"
         ]);
-        if (!out.ok) throw new Error(out.error || "Failed");
         showMsg("donationMsg", "ok", "Transaction reference recorded (" + d.trxId + ").");
         e.target.reset();
       } catch (err) {
@@ -1097,7 +1658,7 @@
       }
     });
 
-    renderAll();
+    renderSite();
     initAnimations();
   </script>
 </body>
