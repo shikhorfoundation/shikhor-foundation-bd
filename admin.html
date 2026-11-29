@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Shikhor Foundation</title>
+  <title>Admin Workspace | Shikhor Foundation</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="shortcut icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -36,13 +34,12 @@
       color: var(--deep-brown);
       margin-top: 0;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px; }
     .card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .form-row { margin-bottom: 14px; }
     .form-row label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--deep-brown); }
@@ -58,21 +55,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
       border: none;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
     .btn-primary { background: var(--earth-brown); color: var(--white); }
     .btn-primary:hover { background: var(--deep-brown); }
+    .btn-danger { background: #9B2C2C; color: var(--white); }
     .btn-outline { background: transparent; border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
+
     .topbar {
       background: var(--deep-brown);
       color: var(--cream);
-      padding: 14px 20px;
+      padding: 14px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -87,20 +89,77 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
+
+    /* Sidebar Folder Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    .sidebar {
+      background: var(--sand-beige);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+    }
+    .folder-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .folder-btn:hover { background: rgba(255, 255, 255, 0.55); }
+    .folder-btn.active {
+      background: var(--deep-brown);
+      color: var(--cream);
+    }
+    .main-pane { padding: 24px; max-width: 1100px; width: 100%; }
+    .folder-panel { display: none; }
+    .folder-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: var(--cream);
+      flex-wrap: wrap;
+    }
     .msg { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
     .msg.ok { display: block; background: #E3EFE8; color: var(--ok); }
     .msg.err { display: block; background: #FDECEC; color: var(--err); }
-    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+      .folder-btn { width: auto; margin-bottom: 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div id="loginBox" class="container" style="max-width:420px;margin-top:60px;">
+  <div id="loginBox" style="max-width:420px;margin:64px auto;padding:0 16px;">
     <div class="card">
       <div style="text-align:center;margin-bottom:16px;">
         <img src="logo.png" alt="Shikhor Foundation" style="height:56px;margin:0 auto 10px;" />
         <h1 style="font-size:1.45rem;margin-bottom:4px;">Admin Sign In</h1>
-        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Shikhor Foundation</p>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Shikhor Foundation Folders</p>
       </div>
       <form id="loginForm">
         <div class="form-row">
@@ -120,74 +179,184 @@
   <div id="dashBox" style="display:none;">
     <header class="topbar">
       <div>
-        <strong style="font-family:'Playfair Display',serif;font-size:1.1rem;">SHIKHOR ADMIN</strong>
+        <strong style="font-family:'Playfair Display',serif;font-size:1.1rem;">SHIKHOR FOLDERS ADMIN</strong>
         <span id="whoAmI" style="margin-left:10px;font-size:0.85rem;color:var(--sand-beige);"></span>
       </div>
       <div style="display:flex;gap:10px;align-items:center;">
         <span id="roleTag" class="badge"></span>
-        <a href="index.html" class="btn btn-outline" style="color:#fff;border-color:#E8DCC8;padding:6px 12px;">View Site</a>
+        <a href="index.html" target="_blank" class="btn btn-outline" style="color:#fff;border-color:#E8DCC8;padding:6px 12px;">Open Live Site</a>
         <button id="logoutBtn" class="btn btn-primary" style="padding:6px 12px;">Logout</button>
       </div>
     </header>
 
-    <div class="container">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Log Content Activity to Google Sheet</h2>
-          <form id="activityForm">
-            <div class="grid-2">
-              <div class="form-row">
-                <label>Action Type</label>
-                <select class="select" name="actionType">
-                  <option value="CREATE">CREATE</option>
-                  <option value="UPDATE">UPDATE</option>
-                  <option value="DELETE">DELETE</option>
-                  <option value="PUBLISH">PUBLISH</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <label>Website Section</label>
-                <input class="input" type="text" name="section" value="Site_Sections" required />
-              </div>
-            </div>
-            <div class="form-row">
-              <label>Content Title / Key</label>
-              <input class="input" type="text" name="title" required />
-            </div>
-            <div class="grid-2">
-              <div class="form-row">
-                <label>Previous Value</label>
-                <input class="input" type="text" name="prevVal" />
-              </div>
-              <div class="form-row">
-                <label>New Value</label>
-                <input class="input" type="text" name="newVal" required />
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary">Record Audit Log</button>
-            <div id="actMsg" class="msg"></div>
-          </form>
-        </div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <button class="folder-btn active" data-folder="folder-team"><span>Folder: Team Members</span><span id="teamBadge">14</span></button>
+        <button class="folder-btn" data-folder="folder-notices"><span>Folder: Notices</span><span id="noticeBadge">2</span></button>
+        <button class="folder-btn" data-folder="folder-founder"><span>Folder: Founder's Note</span><span>✎</span></button>
+        <button class="folder-btn" data-folder="folder-logs"><span>Folder: Sheet Activity Log</span><span>↗</span></button>
+      </aside>
 
-        <div class="card">
-          <h2>Activity &amp; Audit Notes</h2>
-          <p style="color:var(--muted);font-size:0.9rem;">
-            Every action recorded here appends a structured row to <strong>Website Activity Log</strong> inside your Google Sheet.
-          </p>
-          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0;">
-            Configure authorized admin credentials/hashes in the script block before publishing.
-          </p>
-        </div>
-      </div>
+      <main class="main-pane">
+        <!-- Folder 1: Team Members -->
+        <section id="folder-team" class="folder-panel active">
+          <div class="card">
+            <h2>Team Members Folder (Add / Edit / Delete)</h2>
+            <form id="teamForm">
+              <input type="hidden" name="editId" id="teamEditId" />
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Member Name *</label>
+                  <input class="input" type="text" name="name" id="teamNameInput" required />
+                </div>
+                <div class="form-row">
+                  <label>Designation / Role *</label>
+                  <input class="input" type="text" name="role" id="teamRoleInput" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Photo File Name (e.g. zarif.jpg or leave empty)</label>
+                <input class="input" type="text" name="photo" id="teamPhotoInput" placeholder="member.jpg" />
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="teamSaveBtn">Add Member</button>
+                <button type="button" class="btn btn-outline" id="teamResetBtn">Clear Form</button>
+              </div>
+              <div id="teamMsg" class="msg"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Current Team Members</h3>
+            <div id="adminTeamList"></div>
+          </div>
+        </section>
+
+        <!-- Folder 2: Notices -->
+        <section id="folder-notices" class="folder-panel">
+          <div class="card">
+            <h2>Notices Folder (Create / Edit / Delete)</h2>
+            <form id="noticeForm">
+              <input type="hidden" name="editId" id="noticeEditId" />
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Notice Title *</label>
+                  <input class="input" type="text" name="title" id="noticeTitleInput" required />
+                </div>
+                <div class="form-row">
+                  <label>Date / Label *</label>
+                  <input class="input" type="text" name="date" id="noticeDateInput" value="November 2026" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Notice Details *</label>
+                <textarea class="textarea" rows="3" name="body" id="noticeBodyInput" required></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Publish Notice</button>
+                <button type="button" class="btn btn-outline" id="noticeResetBtn">Clear</button>
+              </div>
+              <div id="noticeMsg" class="msg"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Published Notices</h3>
+            <div id="adminNoticeList"></div>
+          </div>
+        </section>
+
+        <!-- Folder 3: Founder's Note -->
+        <section id="folder-founder" class="folder-panel">
+          <div class="card">
+            <h2>Founder's Note Folder</h2>
+            <form id="founderForm">
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Founder Name</label>
+                  <input class="input" type="text" id="fName" required />
+                </div>
+                <div class="form-row">
+                  <label>Role Pill Text</label>
+                  <input class="input" type="text" id="fRole" required />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Photo File (e.g. zarif.jpg)</label>
+                  <input class="input" type="text" id="fPhoto" />
+                </div>
+                <div class="form-row">
+                  <label>Message Heading</label>
+                  <input class="input" type="text" id="fHeading" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Paragraph 1</label>
+                <textarea class="textarea" rows="3" id="fPara1" required></textarea>
+              </div>
+              <div class="form-row">
+                <label>Paragraph 2</label>
+                <textarea class="textarea" rows="3" id="fPara2" required></textarea>
+              </div>
+              <div class="form-row">
+                <label>Signature Line</label>
+                <input class="input" type="text" id="fSign" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Founder's Note</button>
+              <div id="founderMsg" class="msg"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Folder 4: Sheet Activity Log -->
+        <section id="folder-logs" class="folder-panel">
+          <div class="card">
+            <h2>Google Sheet Activity Log</h2>
+            <form id="activityForm">
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Action Type</label>
+                  <select class="select" name="actionType">
+                    <option value="CREATE">CREATE</option>
+                    <option value="UPDATE">UPDATE</option>
+                    <option value="DELETE">DELETE</option>
+                    <option value="PUBLISH">PUBLISH</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Folder / Section</label>
+                  <input class="input" type="text" name="section" value="Team / Notices / Founder" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Title / Item</label>
+                <input class="input" type="text" name="title" required />
+              </div>
+              <div class="grid-2">
+                <div class="form-row">
+                  <label>Previous Value</label>
+                  <input class="input" type="text" name="prevVal" />
+                </div>
+                <div class="form-row">
+                  <label>New Value</label>
+                  <input class="input" type="text" name="newVal" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Log to Google Sheet</button>
+              <div id="actMsg" class="msg"></div>
+            </form>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
+    const STORAGE_KEY = "SHIKHOR_CMS_V1";
 
-    // Map username -> { adminId, role, passSha256 }
-    // Set strong SHA-256 hex hashes in passSha256 before deploying
     const ADMIN_ACCOUNTS = {
       "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
       "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN", passSha256: "" },
@@ -196,7 +365,72 @@
       "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN", passSha256: "" }
     };
 
+    const DEFAULT_TEAM = [
+      { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
+      { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
+      { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
+      { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
+      { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
+      { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
+      { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
+      { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
+      { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
+      { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
+      { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
+      { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
+      { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
+      { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
+    ];
+
+    const DEFAULT_NOTICES = [
+      { id: "nt-1", date: "November 2026", title: "Volunteer Recruitment Open", body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form." },
+      { id: "nt-2", date: "November 2026", title: "Community & Environmental Drives", body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship." }
+    ];
+
+    const DEFAULT_FOUNDER = {
+      name: "Md. Shewise Al Islam Zarif",
+      role: "Founder & CEO / President",
+      photo: "zarif.jpg",
+      heading: "“Together For A Better Tomorrow”",
+      para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
+      para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
+      sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
+    };
+
     let currentAdmin = null;
+    let cmsState = getStoredState();
+
+    function getStoredState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { team: [...DEFAULT_TEAM], notices: [...DEFAULT_NOTICES], founder: { ...DEFAULT_FOUNDER } };
+        const p = JSON.parse(raw);
+        return {
+          team: Array.isArray(p.team) && p.team.length ? p.team : [...DEFAULT_TEAM],
+          notices: Array.isArray(p.notices) && p.notices.length ? p.notices : [...DEFAULT_NOTICES],
+          founder: p.founder ? { ...DEFAULT_FOUNDER, ...p.founder } : { ...DEFAULT_FOUNDER }
+        };
+      } catch (_) {
+        return { team: [...DEFAULT_TEAM], notices: [...DEFAULT_NOTICES], founder: { ...DEFAULT_FOUNDER } };
+      }
+    }
+
+    function saveCmsState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsState));
+      renderAdminLists();
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function showMsg(id, type, text) {
+      const el = document.getElementById(id);
+      el.className = "msg " + type;
+      el.textContent = text;
+    }
 
     async function sha256Hex(text) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -212,6 +446,157 @@
       return r.json();
     }
 
+    // Folder Tabs
+    document.querySelectorAll(".folder-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".folder-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".folder-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.getAttribute("data-folder"));
+        if (target) target.classList.add("active");
+      });
+    });
+
+    function renderAdminLists() {
+      document.getElementById("teamBadge").textContent = String(cmsState.team.length);
+      document.getElementById("noticeBadge").textContent = String(cmsState.notices.length);
+
+      document.getElementById("adminTeamList").innerHTML = cmsState.team.map((m) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(m.name)}</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">${esc(m.role)}${m.photo ? " • " + esc(m.photo) : ""}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editTeamMember('${esc(m.id)}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamMember('${esc(m.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("adminNoticeList").innerHTML = cmsState.notices.map((n) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(n.title)}</strong> <span style="font-size:0.8rem;color:var(--warm-clay);">(${esc(n.date)})</span>
+            <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${esc(n.body)}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editNoticeItem('${esc(n.id)}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteNoticeItem('${esc(n.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("fName").value = cmsState.founder.name || "";
+      document.getElementById("fRole").value = cmsState.founder.role || "";
+      document.getElementById("fPhoto").value = cmsState.founder.photo || "";
+      document.getElementById("fHeading").value = cmsState.founder.heading || "";
+      document.getElementById("fPara1").value = cmsState.founder.para1 || "";
+      document.getElementById("fPara2").value = cmsState.founder.para2 || "";
+      document.getElementById("fSign").value = cmsState.founder.sign || "";
+    }
+
+    window.editTeamMember = function(id) {
+      const m = cmsState.team.find((x) => x.id === id);
+      if (!m) return;
+      document.getElementById("teamEditId").value = m.id;
+      document.getElementById("teamNameInput").value = m.name;
+      document.getElementById("teamRoleInput").value = m.role;
+      document.getElementById("teamPhotoInput").value = m.photo || "";
+      document.getElementById("teamSaveBtn").textContent = "Update Member";
+    };
+
+    window.deleteTeamMember = function(id) {
+      cmsState.team = cmsState.team.filter((x) => x.id !== id);
+      saveCmsState();
+      showMsg("teamMsg", "ok", "Team member removed.");
+    };
+
+    document.getElementById("teamForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("teamEditId").value;
+      const name = document.getElementById("teamNameInput").value.trim();
+      const role = document.getElementById("teamRoleInput").value.trim();
+      const photo = document.getElementById("teamPhotoInput").value.trim();
+      if (!name || !role) return;
+
+      if (editId) {
+        cmsState.team = cmsState.team.map((m) => (m.id === editId ? { ...m, name, role, photo } : m));
+        showMsg("teamMsg", "ok", "Team member updated.");
+      } else {
+        cmsState.team.push({ id: "tm-" + Date.now(), name, role, photo });
+        showMsg("teamMsg", "ok", "New team member added.");
+      }
+      saveCmsState();
+      e.target.reset();
+      document.getElementById("teamEditId").value = "";
+      document.getElementById("teamSaveBtn").textContent = "Add Member";
+    });
+
+    document.getElementById("teamResetBtn").addEventListener("click", () => {
+      document.getElementById("teamForm").reset();
+      document.getElementById("teamEditId").value = "";
+      document.getElementById("teamSaveBtn").textContent = "Add Member";
+    });
+
+    window.editNoticeItem = function(id) {
+      const n = cmsState.notices.find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById("noticeEditId").value = n.id;
+      document.getElementById("noticeTitleInput").value = n.title;
+      document.getElementById("noticeDateInput").value = n.date;
+      document.getElementById("noticeBodyInput").value = n.body;
+      document.getElementById("noticeSaveBtn").textContent = "Update Notice";
+    };
+
+    window.deleteNoticeItem = function(id) {
+      cmsState.notices = cmsState.notices.filter((x) => x.id !== id);
+      saveCmsState();
+      showMsg("noticeMsg", "ok", "Notice deleted.");
+    };
+
+    document.getElementById("noticeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("noticeEditId").value;
+      const title = document.getElementById("noticeTitleInput").value.trim();
+      const date = document.getElementById("noticeDateInput").value.trim();
+      const body = document.getElementById("noticeBodyInput").value.trim();
+      if (!title || !body) return;
+
+      if (editId) {
+        cmsState.notices = cmsState.notices.map((n) => (n.id === editId ? { ...n, title, date, body } : n));
+        showMsg("noticeMsg", "ok", "Notice updated.");
+      } else {
+        cmsState.notices.unshift({ id: "nt-" + Date.now(), title, date, body });
+        showMsg("noticeMsg", "ok", "Notice published.");
+      }
+      saveCmsState();
+      e.target.reset();
+      document.getElementById("noticeEditId").value = "";
+      document.getElementById("noticeSaveBtn").textContent = "Publish Notice";
+    });
+
+    document.getElementById("noticeResetBtn").addEventListener("click", () => {
+      document.getElementById("noticeForm").reset();
+      document.getElementById("noticeEditId").value = "";
+      document.getElementById("noticeSaveBtn").textContent = "Publish Notice";
+    });
+
+    document.getElementById("founderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      cmsState.founder = {
+        name: document.getElementById("fName").value.trim(),
+        role: document.getElementById("fRole").value.trim(),
+        photo: document.getElementById("fPhoto").value.trim(),
+        heading: document.getElementById("fHeading").value.trim(),
+        para1: document.getElementById("fPara1").value.trim(),
+        para2: document.getElementById("fPara2").value.trim(),
+        sign: document.getElementById("fSign").value.trim()
+      };
+      saveCmsState();
+      showMsg("founderMsg", "ok", "Founder's Note saved. Open Live Site to preview.");
+    });
+
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -225,7 +610,6 @@
         msg.textContent = "Invalid username or password.";
         return;
       }
-
       if (acct.passSha256) {
         const digest = await sha256Hex(pass);
         if (digest !== acct.passSha256) {
@@ -238,13 +622,14 @@
       currentAdmin = { adminId: acct.adminId, username, role: acct.role };
       const now = new Date();
       await sendLog("Admin & Security Log", [
-        "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in via Admin Panel", "browser"
+        "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in via Admin Folders", "browser"
       ]);
 
       document.getElementById("loginBox").style.display = "none";
       document.getElementById("dashBox").style.display = "block";
       document.getElementById("whoAmI").textContent = `${acct.adminId} (${username})`;
       document.getElementById("roleTag").textContent = acct.role;
+      renderAdminLists();
     });
 
     document.getElementById("activityForm").addEventListener("submit", async (e) => {
@@ -254,35 +639,18 @@
       const now = new Date();
       const iso = now.toISOString();
       const actId = "ACT-" + now.getTime();
-      const msg = document.getElementById("actMsg");
       try {
         const out = await sendLog("Website Activity Log", [
-          actId,
-          iso,
-          iso.slice(0, 10),
-          iso.slice(11, 19) + " UTC",
-          currentAdmin.adminId,
-          currentAdmin.username,
-          currentAdmin.role,
-          d.actionType,
-          d.section,
-          "Content",
-          actId,
-          d.title,
-          d.title,
-          d.prevVal || "",
-          d.newVal,
-          "LOGGED",
-          "sheet-free-mode",
-          crypto.randomUUID()
+          actId, iso, iso.slice(0, 10), iso.slice(11, 19) + " UTC",
+          currentAdmin.adminId, currentAdmin.username, currentAdmin.role,
+          d.actionType, d.section, "Content", actId, d.title, d.title,
+          d.prevVal || "", d.newVal, "LOGGED", "sheet-free-mode", crypto.randomUUID()
         ]);
         if (!out.ok) throw new Error(out.error || "Failed");
-        msg.className = "msg ok";
-        msg.textContent = "Logged to Google Sheet: " + actId;
+        showMsg("actMsg", "ok", "Logged to Google Sheet: " + actId);
         e.target.reset();
       } catch (err) {
-        msg.className = "msg err";
-        msg.textContent = "Error: " + err.message;
+        showMsg("actMsg", "err", "Error: " + err.message);
       }
     });
 
