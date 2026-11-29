@@ -1,1315 +1,664 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="t7EDaNskJyKALDnrdUL8qp5zsv_YMXHK95xQHiOZQIw" />
-    <title>Shikhor Foundation | Together for a Better Tomorrow</title>
-    <meta name="description" content="Shikhor Foundation is a community-driven humanitarian initiative built on the power of people helping people. Together for a Better Tomorrow.">
-    <meta property="og:site_name" content="Shikhor Foundation">
-    <meta property="og:title" content="Shikhor Foundation | Together for a Better Tomorrow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shikhor Foundation | Rooted in Purpose. Growing for Change.</title>
+  <meta name="description" content="Shikhor Foundation is a youth-led non-profit organization in Bangladesh dedicated to education, environmental stewardship, and grassroots community impact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-brown: #493326;
+      --earth-brown: #76543D;
+      --warm-clay: #A67C52;
+      --sand-beige: #E8DCC8;
+      --cream: #F8F5EF;
+      --white: #FFFFFF;
+      --ink: #30251F;
+      --muted: #5E4E44;
+      --border: #DDD0BC;
+      --ok: #2E6B47;
+      --err: #9B2C2C;
+    }
 
-    <link id="faviconLink" rel="icon" type="image/png" sizes="512x512" href="./logo.png">
-    <link rel="shortcut icon" href="./logo.png">
-    <link rel="apple-touch-icon" href="./logo.png">
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
+      color: var(--deep-brown);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
-    <script id="tailwindCdn" src="https://cdn.tailwindcss.com" onerror="loadTailwindFallback()"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css';">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-    <style>
-        :root {
-            --bg-cream: #F6EFE8;
-            --bg-warm: #FDFBF9;
-            --bg-sand: #EFE5DC;
-            --bg-soft: #F2E8DF;
-            --ink-dark: #231712;
-            --ink-brown: #3B261D;
-            --ink-body: #4F392E;
-            --accent: #8C583A;
-            --accent-dark: #6E432B;
-            --gold: #E6B88A;
-            --border-warm: #D4C3B3;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--ink-dark);
-            line-height: 1.5;
-        }
-        h1, h2, h3, h4, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
-        a { color: inherit; text-decoration: none; }
-        img { max-width: 100%; display: block; }
-        button { cursor: pointer; font-family: inherit; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 245, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 46px;
+      width: auto;
+      border-radius: 6px;
+    }
+    .brand strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      color: var(--deep-brown);
+    }
+    .brand span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--warm-clay);
+      font-weight: 600;
+    }
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    nav.nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav.nav-links a:hover {
+      color: var(--earth-brown);
+    }
 
-        .hidden { display: none !important; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--earth-brown); color: var(--white); }
+    .btn-primary:hover { background: var(--deep-brown); }
+    .btn-accent { background: var(--warm-clay); color: var(--white); }
+    .btn-accent:hover { background: var(--deep-brown); }
+    .btn-outline { border-color: var(--earth-brown); color: var(--earth-brown); background: transparent; }
+    .btn-outline:hover { background: var(--earth-brown); color: var(--white); }
 
-        .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
-        .max-w-4xl { max-width: 56rem; margin-left: auto; margin-right: auto; }
-        .max-w-3xl { max-width: 48rem; margin-left: auto; margin-right: auto; }
-        .max-w-2xl { max-width: 42rem; margin-left: auto; margin-right: auto; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .text-center { text-align: center; }
-        .flex { display: flex; }
-        .flex-1 { flex: 1 1 0%; }
-        .flex-col { flex-direction: column; }
-        .flex-wrap { flex-wrap: wrap; }
-        .items-center { align-items: center; }
-        .justify-between { justify-content: space-between; }
-        .justify-center { justify-content: center; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-3 { gap: 0.75rem; }
-        .gap-4 { gap: 1rem; }
-        .gap-6 { gap: 1.5rem; }
-        .gap-8 { gap: 2rem; }
-        .grid { display: grid; }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        @media (min-width: 640px) {
-            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (min-width: 768px) {
-            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (min-width: 1024px) {
-            .lg\:flex { display: flex; }
-            .lg\:hidden { display: none; }
-            .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
+    .hero {
+      background: linear-gradient(135deg, var(--deep-brown) 0%, #5C3E2C 58%, var(--earth-brown) 100%);
+      color: var(--cream);
+      padding: 76px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--sand-beige);
+      font-size: 1.06rem;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-box {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    }
+    .hero-box img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
 
-        header.sticky {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: rgba(253, 251, 249, 0.96);
-            border-bottom: 1px solid var(--border-warm);
-            padding: 12px 16px;
-        }
-        nav a { font-size: 14px; font-weight: 500; color: #5C3D2E; }
-        nav a:hover { color: var(--ink-dark); }
+    section.sec { padding: 68px 0; }
+    section.sec-beige { background: var(--sand-beige); }
+    section.sec-white { background: var(--white); }
 
-        .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 18px 30px -10px rgba(35, 23, 18, 0.2);
-        }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
+    .eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--warm-clay);
+      margin-bottom: 6px;
+    }
+    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); margin: 0; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
-        @keyframes tickerScroll {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .ticker-track {
-            display: flex;
-            width: max-content;
-            animation: tickerScroll 28s linear infinite;
-        }
-        .ticker-wrapper:hover .ticker-track { animation-play-state: paused; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--deep-brown);
+    }
+    .stat-lbl { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
-        @keyframes cardHighlight {
-            0% { box-shadow: 0 0 0 0 rgba(140, 88, 58, 0.75); border-color: #8C583A; background-color: #FFF6EB; }
-            70% { box-shadow: 0 0 0 12px rgba(140, 88, 58, 0); border-color: #8C583A; background-color: #FFF6EB; }
-            100% { box-shadow: 0 0 0 0 rgba(140, 88, 58, 0); }
-        }
-        .highlight-news-card { animation: cardHighlight 2.2s ease-out; }
+    .team-card { text-align: center; }
+    .avatar, .initials {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 3px solid var(--warm-clay);
+    }
+    .avatar { object-fit: cover; }
+    .initials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--deep-brown);
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
 
-        #lightboxModal, #articleReaderModal {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: rgba(26, 16, 12, 0.88);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        #chatWindow {
-            position: fixed;
-            bottom: 84px;
-            left: 20px;
-            z-index: 60;
-            width: 340px;
-            max-width: calc(100vw - 40px);
-            background: #FDFBF9;
-            border: 1px solid #D4C3B3;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-            overflow: hidden;
-        }
-        .fab-chat { position: fixed; bottom: 20px; left: 20px; z-index: 55; width: 52px; height: 52px; border-radius: 9999px; background: #3B261D; color: #E6B88A; border: 2px solid #8C583A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
-        .fab-top { position: fixed; bottom: 82px; right: 20px; z-index: 55; width: 42px; height: 42px; border-radius: 9999px; background: #3B261D; color: #E6B88A; border: 1px solid #8C583A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .fab-wa { position: fixed; bottom: 20px; right: 20px; z-index: 55; width: 52px; height: 52px; border-radius: 9999px; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
-    </style>
+    .pay-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pay-card img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--cream);
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--deep-brown); }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+    .msg { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
+    .msg.ok { display: block; background: #E3EFE8; color: var(--ok); }
+    .msg.err { display: block; background: #FDECEC; color: var(--err); }
+
+    footer {
+      background: var(--deep-brown);
+      color: var(--sand-beige);
+      padding: 46px 0 24px;
+      font-size: 0.9rem;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    footer h4 { color: var(--white); margin-bottom: 10px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 6px; }
+    .foot-bottom {
+      border-top: 1px solid rgba(232, 220, 200, 0.2);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      nav.nav-links { display: none; }
+    }
+  </style>
 </head>
-<body class="bg-[#F6EFE8] text-[#231712] antialiased selection:bg-[#5C3D2E] selection:text-white">
-
-    <!-- IMAGE LIGHTBOX MODAL -->
-    <div id="lightboxModal" onclick="if(event.target === this) closeLightbox()" class="hidden">
-        <div class="relative max-w-4xl w-full text-center">
-            <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-[#3B261D] text-white text-xs font-bold mb-3">
-                <i class="fa-solid fa-xmark"></i> Close
-            </button>
-            <img id="lightboxImg" src="./gallery1.jpg" alt="Gallery Preview" onerror="handleImgError(this, './logo.png')" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl border-2 border-[#B88655]">
-            <p id="lightboxCaption" class="text-[#EFE5DC] text-sm mt-3 font-medium"></p>
+<body>
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="Shikhor Foundation" />
+        <div>
+          <strong>SHIKHOR FOUNDATION</strong>
+          <span>Rooted in Purpose. Growing for Change.</span>
         </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#team">Our People</a>
+        <a href="#donate">Donate</a>
+        <a href="#volunteer">Volunteer</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="admin.html" class="btn btn-outline">Admin</a>
     </div>
+  </header>
 
-    <!-- FULL NEWS / NOTICE READER MODAL -->
-    <div id="articleReaderModal" onclick="if(event.target === this) closeArticleModal()" class="hidden overflow-y-auto">
-        <div class="bg-[#FDFBF9] text-[#231712] max-w-3xl w-full rounded-3xl border-2 border-[#B88655] shadow-2xl overflow-hidden my-auto animate-fade-in">
-            <div class="bg-[#3B261D] text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#E6B88A]">
-                    <i id="readerCategoryIcon" class="fa-regular fa-newspaper"></i>
-                    <span id="readerCategory">News</span>
-                    <span class="text-white/40">•</span>
-                    <span id="readerDate" class="text-[#EFE5DC]">Live</span>
-                </div>
-                <button type="button" onclick="closeArticleModal()" class="w-9 h-9 rounded-xl bg-[#5C3D2E] hover:bg-[#8C583A] text-white flex items-center justify-center transition" title="Close">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-
-            <div id="readerBannerWrap" class="w-full h-56 sm:h-72 bg-[#EFE5DC] border-b border-[#D4C3B3] overflow-hidden relative">
-                <img id="readerBannerImg" src="./gallery1.jpg" alt="News Banner" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-            </div>
-
-            <div class="p-6 sm:p-8 max-h-[60vh] overflow-y-auto space-y-4">
-                <h2 id="readerTitle" class="text-2xl sm:text-3xl font-extrabold font-heading text-[#231712] leading-snug"></h2>
-                <div id="readerBody" class="text-sm sm:text-base text-[#4F392E] leading-relaxed whitespace-pre-line"></div>
-            </div>
-
-            <div class="bg-[#F2E8DF] px-6 sm:px-8 py-4 border-t border-[#D4C3B3] flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onclick="copyArticleLink()" id="copyArticleBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FDFBF9] hover:bg-[#EFE5DC] text-[#3B261D] border border-[#C4AE99] text-xs font-bold transition">
-                    <i class="fa-solid fa-link text-[#8C583A]"></i> Copy Link
-                </button>
-                <button type="button" onclick="closeArticleModal()" class="px-5 py-2 rounded-xl bg-[#3B261D] hover:bg-[#231712] text-white text-xs font-bold transition">
-                    Back to Website
-                </button>
-            </div>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="heroTitle">Rooted in Purpose. Growing for Change.</h1>
+          <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
+          <div class="hero-actions">
+            <a href="#volunteer" class="btn btn-accent">Become a Volunteer</a>
+            <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
+          </div>
         </div>
-    </div>
-
-    <!-- MAIN WEBSITE CONTAINER -->
-    <div id="mainWebsite">
-
-        <!-- TOP BAR & NAVIGATION -->
-        <header class="sticky top-0 z-40 bg-[#FDFBF9]/95 backdrop-blur-md border-b border-[#D4C3B3] shadow-sm transition-all">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 bg-[#EFE5DC] rounded-2xl flex items-center justify-center shadow-md group-hover:scale-105 transition overflow-hidden border border-[#C4AE99] p-1">
-                        <img id="headerLogoImg" src="./logo.png" alt="Shikhor Foundation Logo" onerror="handleImgError(this, './gallery1.jpg')" class="w-full h-full object-contain">
-                    </div>
-                    <div>
-                        <span class="text-xl font-bold font-heading tracking-tight text-[#231712] block leading-none">SHIKHOR</span>
-                        <span class="text-[10px] tracking-widest text-[#8C583A] font-bold uppercase mt-1 block">FOUNDATION</span>
-                    </div>
-                </a>
-
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#5C3D2E]">
-                    <a href="#notice" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Notice</a>
-                    <a href="#news" class="hover:text-[#231712] hover:underline underline-offset-4 transition">News</a>
-                    <a href="#about" class="hover:text-[#231712] hover:underline underline-offset-4 transition">About</a>
-                    <a href="#mission" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Mission & Vision</a>
-                    <a href="#initiatives" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Group Work</a>
-                    <a href="#team" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Team</a>
-                    <a href="#donation" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Donation</a>
-                    <a href="#gallery" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Gallery</a>
-                    <a href="#contact" class="hover:text-[#231712] hover:underline underline-offset-4 transition">Contact</a>
-                </nav>
-
-                <div class="flex items-center gap-2.5">
-                    <a href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#8C583A] hover:bg-[#6E432B] text-white text-xs font-bold rounded-xl shadow-md transition transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-hands-helping"></i>
-                        <span>Join Volunteer</span>
-                    </a>
-                    <a href="admin.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 bg-[#EFE5DC] hover:bg-[#E2D3C5] text-[#3B261D] border border-[#C4AE99] text-xs font-bold rounded-xl transition">
-                        <i class="fa-solid fa-sliders"></i>
-                        <span>Admin</span>
-                    </a>
-                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-[#EFE5DC] text-[#3B261D] border border-[#D4C3B3]">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="mobileMenu" class="hidden lg:hidden bg-[#FDFBF9] border-b border-[#D4C3B3] px-6 py-4 space-y-3 text-sm font-semibold text-[#3B261D]">
-                <a href="#notice" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Live Notice</a>
-                <a href="#news" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">News</a>
-                <a href="#about" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">About Us</a>
-                <a href="#mission" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Mission & Vision</a>
-                <a href="#initiatives" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Group Work</a>
-                <a href="#team" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Our Team</a>
-                <a href="#donation" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Donation</a>
-                <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Gallery</a>
-                <a href="#contact" onclick="toggleMobileMenu()" class="block py-1 hover:text-[#8C583A]">Contact</a>
-                <a href="admin.html" class="block py-1 text-[#8C583A]">Admin Panel</a>
-                <a href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="block text-center py-2.5 bg-[#8C583A] text-white rounded-xl mt-2">Join as Volunteer</a>
-            </div>
-        </header>
-
-        <!-- TOP BREAKING HEADLINE BAR -->
-        <div class="bg-[#231712] text-[#F6EFE8] border-b border-[#8C583A] shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center gap-3 overflow-hidden">
-                <div class="shrink-0 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#8C583A] text-white text-[11px] font-bold uppercase tracking-wider shadow">
-                    <span class="w-2 h-2 rounded-full bg-[#FFE082] animate-ping"></span>
-                    <span>Latest Headlines</span>
-                </div>
-                <div class="ticker-wrapper relative flex-1 overflow-hidden">
-                    <div id="headlineTickerTrack" class="ticker-track items-center gap-8 text-xs sm:text-sm font-medium">
-                        <button type="button" onclick="jumpToHighlight('notice-default-1')" class="inline-flex items-center gap-2 hover:text-[#E6B88A] transition cursor-pointer whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded bg-[#3B261D] text-[#E6B88A] text-[10px] font-bold uppercase">Notice</span>
-                            <span>Volunteer & Community Drive — Official Announcements</span>
-                        </button>
-                        <span class="text-[#8C583A]">•</span>
-                        <button type="button" onclick="jumpToHighlight('news-default-1')" class="inline-flex items-center gap-2 hover:text-[#E6B88A] transition cursor-pointer whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded bg-[#5C3D2E] text-white text-[10px] font-bold uppercase">News</span>
-                            <span>Standing Together for Communities — Latest Ground Reports</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-box">
+          <img id="heroImg" src="gallery1.jpg" alt="Shikhor Foundation Community Work" />
+          <strong>Shikhor Foundation &bull; Bangladesh</strong>
+          <p style="margin:6px 0 0;font-size:0.88rem;color:var(--muted);">Help &bull; Support &bull; Empower</p>
         </div>
+      </div>
+    </section>
 
-        <!-- HERO SECTION -->
-        <section class="relative bg-gradient-to-b from-[#E8D9CB] via-[#F2E8DF] to-[#F6EFE8] py-20 lg:py-28 overflow-hidden border-b border-[#D4C3B3]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <div class="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-8 rounded-full bg-[#FDFBF9] shadow-2xl border-4 border-[#B88655] flex items-center justify-center overflow-hidden p-2.5 transform transition hover:scale-105">
-                    <img id="heroLogoImg" src="./logo.png" alt="Shikhor Foundation Logo" onerror="handleImgError(this, './gallery1.jpg')" class="w-full h-full object-contain">
-                </div>
+    <section class="sec">
+      <div class="container">
+        <div class="grid-4" id="statsGrid">
+          <div class="stat-card"><div class="stat-val">14</div><div class="stat-lbl">Core Team Members</div></div>
+          <div class="stat-card"><div class="stat-val" id="statFamilies">Updating Soon</div><div class="stat-lbl">Families Supported</div></div>
+          <div class="stat-card"><div class="stat-val" id="statVolunteers">Updating Soon</div><div class="stat-lbl">Active Volunteers</div></div>
+          <div class="stat-card"><div class="stat-val" id="statEvents">Updating Soon</div><div class="stat-lbl">Events &amp; Drives</div></div>
+        </div>
+      </div>
+    </section>
 
-                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#3B261D] text-[#F6EFE8] text-xs font-bold mb-6 tracking-widest shadow-md">
-                    <span>HELP</span> • <span>SUPPORT</span> • <span>EMPOWER</span>
-                </div>
-                <h1 id="liveHeroTitle" class="text-4xl sm:text-6xl font-extrabold font-heading text-[#231712] tracking-tight max-w-4xl mx-auto leading-tight">
-                    A little kindness can grow into a <span class="text-[#8C583A]">better tomorrow.</span>
-                </h1>
-                <p id="liveHeroSubtitle" class="mt-6 text-lg sm:text-xl text-[#4F392E] max-w-2xl mx-auto leading-relaxed">
-                    Rooted in Humanity, Growing with Compassion. We bring people together to support communities, stand beside those facing hardship, and create positive change.
-                </p>
+    <section id="about" class="sec sec-beige">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">About Us</span>
+          <h2>Who We Are</h2>
+          <p id="aboutDesc">Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Our Mission</h3>
+            <p style="margin:0;color:var(--muted);">To empower youth and support underserved communities across Bangladesh through accessible education, environmental stewardship, humanitarian care, and transparent local action.</p>
+          </div>
+          <div class="card">
+            <h3>Our Vision</h3>
+            <p style="margin:0;color:var(--muted);">A resilient, compassionate Bangladesh where young people lead honest, sustainable change in their own communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="mt-6 flex justify-center items-center gap-4">
-                    <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1877F2] hover:bg-[#1464cc] text-white text-xs font-bold rounded-xl shadow-md transition transform hover:-translate-y-0.5">
-                        <i class="fa-brands fa-facebook-f text-sm"></i> Facebook Page
-                    </a>
-                    <a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-md transition transform hover:-translate-y-0.5">
-                        <i class="fa-brands fa-instagram text-sm"></i> Instagram
-                    </a>
-                </div>
+    <section id="initiatives" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Focus Areas</span>
+          <h2>Our Initiatives</h2>
+          <p>Core pillars guiding our youth-led community work.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Education &amp; Literacy</h3><p style="color:var(--muted);margin:0;">Supporting learning resources, student encouragement, and grassroots mentorship.</p></div>
+          <div class="card"><h3>Environmental Protection</h3><p style="color:var(--muted);margin:0;">Promoting local greening, cleanliness, and youth climate responsibility.</p></div>
+          <div class="card"><h3>Humanitarian Support</h3><p style="color:var(--muted);margin:0;">Coordinating dignified assistance for families during seasonal and local hardship.</p></div>
+        </div>
+      </div>
+    </section>
 
-                <div class="mt-10 flex flex-wrap justify-center gap-4">
-                    <a href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="px-8 py-4 bg-[#3B261D] hover:bg-[#231712] text-white font-semibold rounded-xl shadow-xl transition transform hover:-translate-y-1">
-                        Join as Volunteer <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                    <a href="#donation" class="px-8 py-4 bg-[#FDFBF9] hover:bg-[#EFE5DC] text-[#3B261D] font-semibold rounded-xl border-2 border-[#B88655] shadow-md transition transform hover:-translate-y-1">
-                        Support Our Cause <i class="fa-solid fa-hand-holding-heart ml-2 text-[#8C583A]"></i>
-                    </a>
-                </div>
+    <section id="team" class="sec sec-white">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Verified Roster</span>
+          <h2>Our People (14 Members)</h2>
+          <p>Leadership and organizers of Shikhor Foundation.</p>
+        </div>
+        <div class="grid-4" id="teamGrid"></div>
+      </div>
+    </section>
 
-                <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                    <div class="bg-[#FDFBF9] p-6 rounded-2xl border border-[#D4C3B3] shadow-md hover-lift">
-                        <h3 id="liveFamiliesCount" class="text-3xl font-extrabold font-heading text-[#8C583A]">50+</h3>
-                        <p class="text-xs text-[#4F392E] mt-1 uppercase font-bold tracking-wider">Families Supported</p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-6 rounded-2xl border border-[#D4C3B3] shadow-md hover-lift">
-                        <h3 id="liveVolunteersCount" class="text-3xl font-extrabold font-heading text-[#8C583A]">50+</h3>
-                        <p class="text-xs text-[#4F392E] mt-1 uppercase font-bold tracking-wider">Active Volunteers</p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-6 rounded-2xl border border-[#D4C3B3] shadow-md hover-lift">
-                        <h3 id="liveEventsCount" class="text-3xl font-extrabold font-heading text-[#8C583A]">10+</h3>
-                        <p class="text-xs text-[#4F392E] mt-1 uppercase font-bold tracking-wider">Successful Events</p>
-                    </div>
-                </div>
-
-                <p class="mt-8 text-xs font-bold tracking-widest text-[#6E432B] uppercase">
-                    COMPASSION ✳ COMMUNITY ✳ DIGNITY ✳ HOPE ✳ ACTION
-                </p>
-            </div>
-        </section>
-
-        <!-- LIVE NOTICE & NEWS SECTION -->
-        <section id="notice" class="py-16 bg-[#EFE5DC] border-b border-[#D4C3B3]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                        <div>
-                            <span class="inline-flex items-center gap-2 text-[#8C583A] font-bold text-xs uppercase tracking-widest">
-                                <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
-                                LIVE NOTICE BOARD
-                            </span>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-[#231712] mt-1">Latest Notices & Announcements</h2>
-                        </div>
-                        <span class="px-3.5 py-1.5 rounded-full bg-[#3B261D] text-[#E6B88A] text-xs font-bold tracking-wider uppercase shadow-sm">
-                            Live Updates
-                        </span>
-                    </div>
-
-                    <div id="liveNoticeContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div id="notice-default-1" class="scroll-mt-36 bg-[#FDFBF9] rounded-2xl border-l-4 border-[#8C583A] border border-[#D4C3B3] shadow-sm hover-lift overflow-hidden flex flex-col">
-                            <div class="h-44 w-full bg-[#F2E8DF] border-b border-[#D4C3B3] overflow-hidden">
-                                <img src="./gallery1.jpg" alt="Volunteer & Community Drive" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between text-[11px] font-bold text-[#8C583A] uppercase mb-2">
-                                        <span><i class="fa-solid fa-bullhorn mr-1"></i> Notice</span>
-                                        <span>Live</span>
-                                    </div>
-                                    <h3 class="text-lg font-bold font-heading text-[#231712] mb-4 leading-snug">Volunteer & Community Drive</h3>
-                                </div>
-                                <button type="button" onclick="openArticleByKey('notice-default-1')" class="w-full py-2.5 px-4 rounded-xl bg-[#3B261D] hover:bg-[#231712] text-white text-xs font-bold transition flex items-center justify-center gap-2">
-                                    <span>View Notice</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="news" class="scroll-mt-32 pt-4 border-t border-[#D4C3B3]">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                        <div>
-                            <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block">SHIKHOR HIGHLIGHTS</span>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-[#231712] mt-1">Latest News & Updates</h2>
-                        </div>
-                        <span class="px-3.5 py-1.5 rounded-full bg-[#FDFBF9] text-[#3B261D] border border-[#B88655] text-xs font-bold tracking-wider uppercase">
-                            News Desk
-                        </span>
-                    </div>
-
-                    <div id="liveNewsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div id="news-default-1" class="scroll-mt-36 bg-[#FDFBF9] rounded-2xl border border-[#D4C3B3] shadow-sm hover-lift overflow-hidden flex flex-col">
-                            <div class="h-44 w-full bg-[#F2E8DF] border-b border-[#D4C3B3] overflow-hidden">
-                                <img src="./gallery1.jpg" alt="Standing Together for Communities" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between text-[11px] font-bold text-[#8C583A] uppercase mb-2">
-                                        <span><i class="fa-regular fa-newspaper mr-1"></i> News</span>
-                                        <span>Featured</span>
-                                    </div>
-                                    <h3 class="text-lg font-bold font-heading text-[#231712] mb-4 leading-snug">Standing Together for Communities</h3>
-                                </div>
-                                <button type="button" onclick="openArticleByKey('news-default-1')" class="w-full py-2.5 px-4 rounded-xl bg-[#8C583A] hover:bg-[#6E432B] text-white text-xs font-bold transition flex items-center justify-center gap-2">
-                                    <span>View News</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ABOUT US -->
-        <section id="about" class="py-20 bg-[#FDFBF9]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">WHO WE ARE</span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">
-                            We believe in the power of people helping people.
-                        </h2>
-                        <p id="liveAboutText" class="mt-6 text-[#4F392E] leading-relaxed text-base sm:text-lg">
-                            Shikhor Foundation is a community-driven humanitarian initiative built on a simple belief: meaningful change begins when we care for one another. Like the roots of a tree, compassion, unity, and responsibility help communities stand strong.
-                        </p>
-                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                            <div class="p-5 bg-[#F2E8DF] rounded-2xl border border-[#D4C3B3] hover-lift">
-                                <h4 class="font-bold font-heading text-[#3B261D] text-lg mb-1">Humanity</h4>
-                                <p class="text-xs text-[#5C3D2E]">Every person deserves dignity, care, and support.</p>
-                            </div>
-                            <div class="p-5 bg-[#F2E8DF] rounded-2xl border border-[#D4C3B3] hover-lift">
-                                <h4 class="font-bold font-heading text-[#3B261D] text-lg mb-1">Togetherness</h4>
-                                <p class="text-xs text-[#5C3D2E]">Collective effort builds sustainable impact.</p>
-                            </div>
-                            <div class="p-5 bg-[#F2E8DF] rounded-2xl border border-[#D4C3B3] hover-lift">
-                                <h4 class="font-bold font-heading text-[#3B261D] text-lg mb-1">Transparency</h4>
-                                <p class="text-xs text-[#5C3D2E]">Trust grows through honesty and accountability.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-[#3B261D] text-[#F6EFE8] p-8 sm:p-12 rounded-3xl border border-[#5C3D2E] relative shadow-xl">
-                        <div class="w-12 h-12 rounded-2xl bg-[#5C3D2E] text-[#E6B88A] flex items-center justify-center text-xl mb-5">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold font-heading text-white mb-3">Our Core Motto</h3>
-                        <p class="text-xl italic font-medium text-[#E6B88A] mb-6">"Together for a Better Tomorrow."</p>
-                        <p class="text-[#D4C3B3] text-sm leading-relaxed">
-                            We work tirelessly to respond to real needs with empathy, responsibility, and total transparency, ensuring every helping hand reaches the right place.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- MISSION & VISION -->
-        <section id="mission" class="py-20 bg-[#EFE5DC] border-y border-[#D4C3B3]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">OUR DIRECTION</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">Mission & Vision</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="bg-[#FDFBF9] p-8 sm:p-10 rounded-3xl shadow-md border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-[#E6B88A] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
-                            <i class="fa-solid fa-eye"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold font-heading text-[#231712] mb-4">Our Vision</h3>
-                        <p class="text-[#4F392E] leading-relaxed">
-                            A compassionate and inclusive society where every individual has the opportunity to live with dignity, hope, and a secure future.
-                        </p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-8 sm:p-10 rounded-3xl shadow-md border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-[#E6B88A] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
-                            <i class="fa-solid fa-bullseye"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold font-heading text-[#231712] mb-4">Our Mission</h3>
-                        <p class="text-[#4F392E] leading-relaxed">
-                            To mobilize people, resources, and ideas for practical community support, impactful educational initiatives, and meaningful social change.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- INITIATIVES / GROUP WORK -->
-        <section id="initiatives" class="py-20 bg-[#FDFBF9]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">GROUP WORK & INITIATIVES</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">Turning compassion into action.</h2>
-                </div>
-                <div id="liveInitiativesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="p-8 rounded-3xl bg-[#F2E8DF] border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-white rounded-xl flex items-center justify-center text-lg mb-6 shadow-sm">
-                            <i class="fa-solid fa-hands-holding-child"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-[#231712] mb-3">Humanitarian Assistance</h3>
-                        <p class="text-[#4F392E] text-sm leading-relaxed">
-                            Supporting people and families experiencing hardship through thoughtful winter clothing distribution, relief packages, and emergency support.
-                        </p>
-                    </div>
-                    <div class="p-8 rounded-3xl bg-[#F2E8DF] border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-white rounded-xl flex items-center justify-center text-lg mb-6 shadow-sm">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-[#231712] mb-3">Educational Support</h3>
-                        <p class="text-[#4F392E] text-sm leading-relaxed">
-                            Empowering rural and disadvantaged students by providing essential educational materials, books, and learning guidance for a brighter future.
-                        </p>
-                    </div>
-                    <div class="p-8 rounded-3xl bg-[#F2E8DF] border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-white rounded-xl flex items-center justify-center text-lg mb-6 shadow-sm">
-                            <i class="fa-solid fa-people-group"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-[#231712] mb-3">Community Support & Awareness</h3>
-                        <p class="text-[#4F392E] text-sm leading-relaxed">
-                            Bringing people together to identify community needs, foster cooperation, and respond with care, responsibility, and unity.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TEAM DIRECTORY -->
-        <section id="team" class="py-20 bg-[#EFE5DC] border-y border-[#D4C3B3]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">THE PEOPLE BEHIND SHIKHOR</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">Our Leadership & Panel Members</h2>
-                </div>
-
-                <div class="bg-[#FDFBF9] rounded-3xl p-8 sm:p-12 shadow-md border-2 border-[#B88655] max-w-4xl mx-auto mb-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center hover-lift">
-                    <div class="text-center">
-                        <div class="w-40 h-40 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#8C583A] shadow-md mb-4 transform transition hover:scale-105">
-                            <img id="liveFounderImg" src="./zarif.jpg" alt="Md. Shewise Al Islam Zarif" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h3 id="liveFounderName" class="text-xl font-bold font-heading text-[#231712]">Md. Shewise Al Islam Zarif</h3>
-                        <p id="liveFounderRole" class="text-sm font-bold text-[#8C583A] mt-1">Founder & CEO / President</p>
-                    </div>
-                    <div class="md:col-span-2">
-                        <span class="text-xs uppercase font-bold text-[#5C3D2E] tracking-wider block mb-2">Message from the Founder</span>
-                        <blockquote id="liveFounderQuote" class="text-[#3B261D] italic text-base leading-relaxed mb-4">
-                            "Shikhor Foundation was born from a deep desire to stand beside those in need. Like the roots of a tree that nourish the branches above, our community's compassion empowers every individual to look forward with hope and dignity. Together, we are building a better tomorrow."
-                        </blockquote>
-                        <p id="liveFounderSign" class="text-xs font-semibold text-[#6E5649]">— Md. Shewise Al Islam Zarif</p>
-                    </div>
-                </div>
-
-                <div id="livePanelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <div class="bg-[#FDFBF9] p-6 rounded-3xl shadow-sm border border-[#D4C3B3] text-center hover-lift">
-                        <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#B88655] shadow-md mb-4">
-                            <img src="./ahsan.jpg" alt="Ahsan Zaman" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h4 class="font-bold font-heading text-[#231712] text-lg">Ahsan Zaman</h4>
-                        <p class="text-xs font-bold text-[#8C583A] mt-1">Vice President</p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-6 rounded-3xl shadow-sm border border-[#D4C3B3] text-center hover-lift">
-                        <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#B88655] shadow-md mb-4">
-                            <img src="./nafew.jpg" alt="Nafew Khalil" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h4 class="font-bold font-heading text-[#231712] text-lg">Nafew Khalil</h4>
-                        <p class="text-xs font-bold text-[#8C583A] mt-1">Vice President of Program Organisation</p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-6 rounded-3xl shadow-sm border border-[#D4C3B3] text-center hover-lift">
-                        <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#B88655] shadow-md mb-4">
-                            <img src="./shakhawat.jpg" alt="Md. Shakhawat Hossain Sayem" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h4 class="font-bold font-heading text-[#231712] text-lg">Md. Shakhawat Hossain Sayem</h4>
-                        <p class="text-xs font-bold text-[#8C583A] mt-1">Head Of Administration & Marketing</p>
-                    </div>
-                    <div class="bg-[#FDFBF9] p-6 rounded-3xl shadow-sm border border-[#D4C3B3] text-center hover-lift">
-                        <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#B88655] shadow-md mb-4">
-                            <img src="./rikto.png" alt="Rikto Ruddur Lyric" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h4 class="font-bold font-heading text-[#231712] text-lg">Rikto Ruddur Lyric</h4>
-                        <p class="text-xs font-bold text-[#8C583A] mt-1">Asst. Head Of Marketing</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- DEDICATED DONATION SECTION -->
-        <section id="donation" class="py-20 bg-[#FDFBF9]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">SUPPORT OUR CAUSE</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">Make a Donation</h2>
-                    <p class="mt-4 text-[#4F392E] text-sm leading-relaxed">
-                        Your small contribution can bring meaningful changes to helpless lives. Support us securely through bKash or Nagad.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <div class="bg-[#F2E8DF] rounded-3xl p-8 border border-[#D4C3B3] shadow-sm hover-lift text-center">
-                        <div class="h-16 flex items-center justify-center mx-auto mb-4">
-                            <img src="./bkash.png" alt="bKash Logo" onerror="handleImgError(this, './logo.png')" class="h-14 object-contain">
-                        </div>
-                        <h3 class="text-2xl font-bold font-heading text-[#231712] mb-2">bKash Personal</h3>
-                        <p class="text-xs text-[#6E5649] mb-6">Send Money</p>
-                        <div class="bg-[#FDFBF9] py-3 px-6 rounded-xl border border-[#C4AE99] inline-flex items-center gap-3 mb-4 shadow-inner">
-                            <span id="bkashNum" class="text-lg font-bold text-[#3B261D] tracking-wider">+8801956631465</span>
-                            <button type="button" id="bkashCopyBtn" onclick="copyToClipboard(document.getElementById('bkashNum').innerText, this)" class="text-xs bg-[#3B261D] text-white px-3 py-1.5 rounded-lg hover:bg-[#231712] transition">Copy</button>
-                        </div>
-                        <div class="mt-2">
-                            <a id="bkashDialLink" href="tel:*247*#*8801956631465#" class="inline-block px-4 py-2 bg-[#E2136F] text-white text-xs font-bold rounded-xl shadow hover:opacity-90 transition">
-                                <i class="fa-solid fa-mobile-screen-button mr-1"></i> Direct Send Money Dial (*247#)
-                            </a>
-                        </div>
-                        <p class="text-[11px] text-[#6E5649] mt-3">Reference: Shikhor Donation</p>
-                    </div>
-
-                    <div class="bg-[#F2E8DF] rounded-3xl p-8 border border-[#D4C3B3] shadow-sm hover-lift text-center">
-                        <div class="h-16 flex items-center justify-center mx-auto mb-4">
-                            <img src="./nagad.png" alt="Nagad Logo" onerror="handleImgError(this, './logo.png')" class="h-14 object-contain">
-                        </div>
-                        <h3 class="text-2xl font-bold font-heading text-[#231712] mb-2">Nagad Personal</h3>
-                        <p class="text-xs text-[#6E5649] mb-6">Send Money</p>
-                        <div class="bg-[#FDFBF9] py-3 px-6 rounded-xl border border-[#C4AE99] inline-flex items-center gap-3 mb-4 shadow-inner">
-                            <span id="nagadNum" class="text-lg font-bold text-[#3B261D] tracking-wider">+8801956631465</span>
-                            <button type="button" id="nagadCopyBtn" onclick="copyToClipboard(document.getElementById('nagadNum').innerText, this)" class="text-xs bg-[#3B261D] text-white px-3 py-1.5 rounded-lg hover:bg-[#231712] transition">Copy</button>
-                        </div>
-                        <div class="mt-2">
-                            <a id="nagadDialLink" href="tel:*167*#*8801956631465#" class="inline-block px-4 py-2 bg-[#F7941D] text-white text-xs font-bold rounded-xl shadow hover:opacity-90 transition">
-                                <i class="fa-solid fa-mobile-screen-button mr-1"></i> Direct Send Money Dial (*167#)
-                            </a>
-                        </div>
-                        <p class="text-[11px] text-[#6E5649] mt-3">Reference: Shikhor Donation</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- GALLERY -->
-        <section id="gallery" class="py-20 bg-[#EFE5DC] border-y border-[#D4C3B3]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-[#8C583A] font-bold text-xs uppercase tracking-widest block mb-3">OUR GALLERY</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-[#231712] tracking-tight">Moments of Humanity</h2>
-                    <p class="mt-4 text-[#4F392E] text-sm">Click any photo to view full screen. Every picture tells a story of hope.</p>
-                </div>
-                <div id="liveGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div data-src="./gallery1.jpg" data-caption="Community Support Activity" onclick="openLightboxFromEl(this)" class="h-64 rounded-3xl bg-[#FDFBF9] border-2 border-[#D4C3B3] overflow-hidden shadow-md hover-lift cursor-pointer relative group">
-                        <img src="./gallery1.jpg" alt="Community Support Activity" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VOLUNTEER CALLOUT -->
-        <section class="py-16 bg-[#3B261D] text-white text-center border-b border-[#5C3D2E]">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mb-4">Want to Make a Real Difference?</h2>
-                <p class="text-[#E8D9CB] max-w-xl mx-auto mb-8 text-sm sm:text-base">
-                    Join our team of dedicated volunteers and help us spread compassion where it's needed most.
-                </p>
-                <a href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="inline-block px-8 py-4 bg-[#E6B88A] text-[#231712] font-bold rounded-xl shadow-lg hover:bg-white transition transform hover:-translate-y-1">
-                    Apply as a Volunteer Now ↗
-                </a>
-            </div>
-        </section>
-
-        <!-- CONTACT & FOOTER -->
-        <footer id="contact" class="bg-[#231712] text-white py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-[#FDFBF9] rounded-2xl flex items-center justify-center border border-[#8C583A] overflow-hidden p-1">
-                            <img id="footerLogoImg" src="./logo.png" alt="Shikhor Foundation Logo" onerror="handleImgError(this, './gallery1.jpg')" class="w-full h-full object-contain">
-                        </div>
-                        <span class="text-lg font-bold font-heading tracking-tight">SHIKHOR FOUNDATION</span>
-                    </div>
-                    <p class="text-[#D4C3B3] text-xs leading-relaxed mb-4">
-                        Rooted in Humanity, Growing with Compassion. Together for a Better Tomorrow.
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-xs font-bold">Facebook</a>
-                        <a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-[#8C583A] text-white text-xs font-bold">Instagram</a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="font-bold font-heading text-sm uppercase tracking-wider mb-4 text-[#E6B88A]">Quick Links</h4>
-                    <ul class="space-y-2 text-xs text-[#D4C3B3] list-none p-0 m-0">
-                        <li><a href="#notice" class="hover:text-white transition">Live Notice</a></li>
-                        <li><a href="#news" class="hover:text-white transition">News</a></li>
-                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
-                        <li><a href="#mission" class="hover:text-white transition">Mission & Vision</a></li>
-                        <li><a href="#initiatives" class="hover:text-white transition">Group Work</a></li>
-                        <li><a href="#donation" class="hover:text-white transition">Donation</a></li>
-                        <li><a href="#team" class="hover:text-white transition">Our Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold font-heading text-sm uppercase tracking-wider mb-4 text-[#E6B88A]">Contact Us</h4>
-                    <p class="text-xs text-[#D4C3B3] mb-2">Email: shikhor.foundation.bd@gmail.com</p>
-                    <p class="text-xs text-[#D4C3B3] mb-2">Phone / WhatsApp: +8801956631465</p>
-                    <p class="text-xs text-[#D4C3B3]">Location: Bangladesh</p>
-                </div>
-            </div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 pt-8 text-center text-xs text-[#A68F80]">
-                &copy; 2026 Shikhor Foundation. All rights reserved.
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- 24/7 FAQ CHATBOT WIDGET -->
-    <button type="button" onclick="toggleChatbot()" id="chatToggleBtn" class="fab-chat" title="Chat with Us">
-        <i class="fa-solid fa-comments"></i>
-    </button>
-
-    <div id="chatWindow" class="hidden flex-col animate-fade-in">
-        <div class="bg-[#3B261D] text-white p-4 flex items-center justify-between">
+    <section id="donate" class="sec sec-beige">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Support Our Mission</span>
+          <h2>Donate via bKash &amp; Nagad</h2>
+          <p>Manual mobile financial contribution only. Verify the official number before sending.</p>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card pay-card">
+            <img src="bkash.png" alt="bKash" onerror="this.style.display='none'" />
             <div>
-                <h4 class="text-sm font-bold font-heading m-0">Shikhor Assistant</h4>
-                <p class="text-[10px] text-green-300 m-0">Online 24/7</p>
+              <h3 style="margin:0 0 4px;">bKash (Send Money)</h3>
+              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="bkashNum">+880 1956-631465</strong>
             </div>
-            <button type="button" onclick="toggleChatbot()" class="text-white text-lg px-2 bg-transparent border-0">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+          </div>
+          <div class="card pay-card">
+            <img src="nagad.png" alt="Nagad" onerror="this.style.display='none'" />
+            <div>
+              <h3 style="margin:0 0 4px;">Nagad (Send Money)</h3>
+              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="nagadNum">+880 1956-631465</strong>
+            </div>
+          </div>
         </div>
 
-        <div id="chatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#F6EFE8]/50 flex flex-col">
-            <div class="bg-[#EFE5DC] text-[#3B261D] p-3 rounded-2xl border border-[#D4C3B3]">
-                Hello! Welcome to <strong>Shikhor Foundation</strong>. How can I help you today?
+        <div class="card" style="max-width:640px;margin:0 auto;">
+          <h3>Submit Transaction ID (TrxID) Confirmation</h3>
+          <form id="donationForm">
+            <div class="form-row">
+              <label>Sender Name *</label>
+              <input class="input" type="text" name="donorName" required />
             </div>
+            <div class="grid-2">
+              <div class="form-row">
+                <label>Method *</label>
+                <select class="select" name="channel" required>
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Amount (BDT) *</label>
+                <input class="input" type="number" name="amount" min="1" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-row">
+                <label>Transaction ID (TrxID) *</label>
+                <input class="input" type="text" name="trxId" required />
+              </div>
+              <div class="form-row">
+                <label>Sender Number *</label>
+                <input class="input" type="text" name="senderPhone" value="+880 1956-631465" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Record Donation Confirmation</button>
+            <div id="donationMsg" class="msg"></div>
+          </form>
         </div>
+      </div>
+    </section>
 
-        <div class="p-2.5 bg-[#FDFBF9] border-t border-[#D4C3B3] grid grid-cols-1 gap-1.5">
-            <button type="button" onclick="handleFAQClick('volunteer')" class="text-left text-xs bg-[#F2E8DF] hover:bg-[#E2D3C5] text-[#3B261D] p-2 rounded-xl border border-[#D4C3B3] font-medium">
-                How to join as a volunteer?
-            </button>
-            <button type="button" onclick="handleFAQClick('donation')" class="text-left text-xs bg-[#F2E8DF] hover:bg-[#E2D3C5] text-[#3B261D] p-2 rounded-xl border border-[#D4C3B3] font-medium">
-                How to make a donation?
-            </button>
-            <button type="button" onclick="handleFAQClick('contact')" class="text-left text-xs bg-[#F2E8DF] hover:bg-[#E2D3C5] text-[#3B261D] p-2 rounded-xl border border-[#D4C3B3] font-medium">
-                Need custom help? (Social Links)
-            </button>
+    <section id="volunteer" class="sec">
+      <div class="container" style="max-width:720px;">
+        <div class="sec-head">
+          <span class="eyebrow">Join Us</span>
+          <h2>Volunteer Application</h2>
+          <p>Your application is recorded directly in our Google Sheet for coordination.</p>
         </div>
+        <form id="volunteerForm" class="card">
+          <div class="grid-2">
+            <div class="form-row">
+              <label>Full Name *</label>
+              <input class="input" type="text" name="fullName" required />
+            </div>
+            <div class="form-row">
+              <label>Email *</label>
+              <input class="input" type="email" name="email" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-row">
+              <label>Phone / WhatsApp *</label>
+              <input class="input" type="text" name="phone" required />
+            </div>
+            <div class="form-row">
+              <label>Location / District *</label>
+              <input class="input" type="text" name="location" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Area of Interest *</label>
+            <select class="select" name="interest" required>
+              <option value="Education & Literacy">Education &amp; Literacy</option>
+              <option value="Environmental Protection">Environmental Protection</option>
+              <option value="Humanitarian Support">Humanitarian Support</option>
+              <option value="Media & Outreach">Media &amp; Outreach</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Why do you want to join Shikhor Foundation? *</label>
+            <textarea class="textarea" name="motivation" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Volunteer Form</button>
+          <div id="volunteerMsg" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="sec sec-white">
+      <div class="container" style="max-width:720px;">
+        <div class="sec-head">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Contact Us</h2>
+          <p>WhatsApp: <strong>+880 1956-631465</strong> &bull; <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a> &bull; <a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></p>
+        </div>
+        <form id="contactForm" class="card">
+          <div class="grid-2">
+            <div class="form-row">
+              <label>Your Name *</label>
+              <input class="input" type="text" name="name" required />
+            </div>
+            <div class="form-row">
+              <label>Your Email *</label>
+              <input class="input" type="email" name="email" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Subject *</label>
+            <input class="input" type="text" name="subject" required />
+          </div>
+          <div class="form-row">
+            <label>Message *</label>
+            <textarea class="textarea" name="message" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent">Send Message</button>
+          <div id="contactMsg" class="msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Shikhor Foundation</h4>
+          <p style="margin:0;">Rooted in Purpose. Growing for Change.</p>
+          <p style="margin:8px 0 0;">WhatsApp: <a href="https://wa.me/8801956631465" target="_blank">+880 1956-631465</a></p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#initiatives">Initiatives</a></li>
+            <li><a href="#team">Our People</a></li>
+            <li><a href="#donate">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Social &amp; Admin</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a></li>
+            <li><a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="yr">2026</span> Shikhor Foundation. All rights reserved.</span>
+        <span>Dhaka, Bangladesh</span>
+      </div>
     </div>
+  </footer>
 
-    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fab-top" title="Back to Top">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
+    const SHEETS_SHARED_SECRET = "";
 
-    <a href="https://wa.me/8801956631465" target="_blank" rel="noopener" class="fab-wa" title="Chat on WhatsApp">
-        <i class="fa-brands fa-whatsapp text-2xl"></i>
-    </a>
+    const VERIFIED_TEAM = [
+      { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
+      { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
+      { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
+      { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
+      { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
+      { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
+      { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
+      { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
+      { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
+      { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
+      { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
+      { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
+      { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
+      { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
+    ];
 
-    <script>
-        function loadTailwindFallback() {
-            // Custom CSS rules are already inline in <style>, so no external CDN fallback script is needed.
-        }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
-        function handleImgError(imgEl, fallbackSrc) {
-            if (!imgEl || imgEl.dataset.fallbackApplied) return;
-            imgEl.dataset.fallbackApplied = "1";
-            imgEl.src = fallbackSrc || "./logo.png";
-        }
+    function renderTeam() {
+      const grid = document.getElementById("teamGrid");
+      grid.innerHTML = VERIFIED_TEAM.map((m) => {
+        const init = m.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+        const media = m.photo
+          ? `<img class="avatar" src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="initials" style="display:none;">${esc(init)}</div>`
+          : `<div class="initials">${esc(init)}</div>`;
+        return `<div class="card team-card">${media}<h3 style="margin:0 0 4px;font-size:1.05rem;">${esc(m.name)}</h3><p style="margin:0;color:var(--earth-brown);font-size:0.86rem;font-weight:600;">${esc(m.role)}</p></div>`;
+      }).join("");
+    }
 
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
-        const visitorEnterTime = Date.now();
+    async function postToSheet(sheetName, row) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row })
+      });
+      return res.json();
+    }
 
-        const articleStore = {
-            "notice-default-1": {
-                id: "notice-default-1",
-                category: "Notice",
-                date: "Live",
-                title: "Volunteer & Community Drive",
-                banner: "./gallery1.jpg",
-                body: "Official notices and upcoming humanitarian drives of Shikhor Foundation are published here live. Interested volunteers and supporters can stay tuned for schedule updates, field locations, and registration details.",
-                isNews: false
-            },
-            "news-default-1": {
-                id: "news-default-1",
-                category: "News",
-                date: "Featured",
-                title: "Standing Together for Communities",
-                banner: "./gallery1.jpg",
-                body: "Recent news stories, relief updates, and ground reports from Shikhor Foundation are featured here. Every initiative is driven by compassion, community participation, and transparent action to support families in need.",
-                isNews: true
-            }
-        };
+    function showMsg(elId, type, text) {
+      const el = document.getElementById(elId);
+      el.className = "msg " + type;
+      el.textContent = text;
+    }
 
-        let activeArticleId = null;
+    document.getElementById("volunteerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target).entries());
+      const id = "VOL-" + Date.now();
+      const ts = new Date().toISOString();
+      try {
+        const out = await postToSheet("Volunteer Applications", [
+          id, ts, d.fullName, d.email, d.phone, "", d.location, "", "", d.interest, d.motivation, "PENDING"
+        ]);
+        if (!out.ok) throw new Error(out.error || "Failed");
+        showMsg("volunteerMsg", "ok", "Application submitted successfully (" + id + ").");
+        e.target.reset();
+      } catch (err) {
+        showMsg("volunteerMsg", "err", "Could not submit: " + err.message);
+      }
+    });
 
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target).entries());
+      const id = "INQ-" + Date.now();
+      const ts = new Date().toISOString();
+      try {
+        const out = await postToSheet("Contact Inquiries", [id, ts, d.name, d.email, d.subject, d.message]);
+        if (!out.ok) throw new Error(out.error || "Failed");
+        showMsg("contactMsg", "ok", "Message sent successfully.");
+        e.target.reset();
+      } catch (err) {
+        showMsg("contactMsg", "err", "Could not send: " + err.message);
+      }
+    });
 
-        function formatDisplayDate(rawDate, fallback) {
-            const cleaned = String(rawDate || "").replace(/\(বাংলাদেশ মানক সময়\)/g, "").trim();
-            if (!cleaned) return fallback;
-            const parsed = new Date(cleaned);
-            if (!isNaN(parsed.getTime())) {
-                return parsed.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-            }
-            return cleaned;
-        }
+    document.getElementById("donationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target).entries());
+      const id = "DON-" + Date.now();
+      const ts = new Date().toISOString();
+      try {
+        const out = await postToSheet("Funding", [
+          id, ts, d.donorName, d.senderPhone, d.channel, d.amount, "General Fund", d.trxId, "UNVERIFIED", "Submitted via website"
+        ]);
+        if (!out.ok) throw new Error(out.error || "Failed");
+        showMsg("donationMsg", "ok", "Transaction reference recorded (" + d.trxId + ").");
+        e.target.reset();
+      } catch (err) {
+        showMsg("donationMsg", "err", "Could not record: " + err.message);
+      }
+    });
 
-        function sanitizeUrl(url, fallback) {
-            const cleaned = String(url || "").trim();
-            if (!cleaned) return fallback;
-            if (/^(https?:\/\/|data:image\/|\/|\.\/|\.\.\/|[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|gif))/i.test(cleaned)) {
-                return cleaned;
-            }
-            return fallback;
-        }
-
-        function jumpToHighlight(targetId) {
-            const targetEl = document.getElementById(targetId);
-            if (!targetEl) return;
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            targetEl.classList.remove('highlight-news-card');
-            void targetEl.offsetWidth;
-            targetEl.classList.add('highlight-news-card');
-        }
-
-        function openArticleByKey(articleKey) {
-            const item = articleStore[articleKey];
-            if (!item) return;
-
-            activeArticleId = articleKey;
-            document.getElementById('readerCategory').textContent = item.category || (item.isNews ? "News" : "Notice");
-            document.getElementById('readerDate').textContent = item.date || "Live";
-            document.getElementById('readerTitle').textContent = item.title || "Update";
-            document.getElementById('readerBody').textContent = item.body || "";
-
-            const iconEl = document.getElementById('readerCategoryIcon');
-            iconEl.className = item.isNews ? "fa-regular fa-newspaper" : "fa-solid fa-bullhorn";
-
-            const bannerImg = document.getElementById('readerBannerImg');
-            bannerImg.dataset.fallbackApplied = "";
-            bannerImg.src = item.banner || "./gallery1.jpg";
-            bannerImg.alt = item.title || "Article Banner";
-            bannerImg.onerror = () => handleImgError(bannerImg, "./logo.png");
-
-            try {
-                history.replaceState(null, "", `#article=${encodeURIComponent(articleKey)}`);
-            } catch (e) {}
-
-            document.getElementById('articleReaderModal').classList.remove('hidden');
-        }
-
-        function closeArticleModal() {
-            document.getElementById('articleReaderModal').classList.add('hidden');
-            activeArticleId = null;
-            if (window.location.hash.startsWith("#article=")) {
-                try { history.replaceState(null, "", "#news"); } catch (e) {}
-            }
-        }
-
-        function copyArticleLink() {
-            const btn = document.getElementById('copyArticleBtn');
-            const shareUrl = activeArticleId
-                ? `${window.location.origin}${window.location.pathname}#article=${encodeURIComponent(activeArticleId)}`
-                : window.location.href;
-            navigator.clipboard?.writeText(shareUrl).then(() => {
-                const prevHtml = btn.innerHTML;
-                btn.innerHTML = `<i class="fa-solid fa-check text-green-700"></i> Link Copied!`;
-                setTimeout(() => { btn.innerHTML = prevHtml; }, 2000);
-            });
-        }
-
-        function getReadableDeviceInfo() {
-            const ua = navigator.userAgent;
-            let deviceType = "Desktop / PC";
-            let os = "Unknown OS";
-            let browser = "Unknown Browser";
-
-            if (/Android/i.test(ua)) {
-                deviceType = "Android Mobile";
-                const match = ua.match(/Android\s([0-9.]+)/);
-                os = match ? `Android ${match[1]}` : "Android";
-            } else if (/iPhone|iPad|iPod/i.test(ua)) {
-                deviceType = "iOS Device (iPhone/iPad)";
-                os = "iOS";
-            } else if (/Windows/i.test(ua)) {
-                deviceType = "Windows PC";
-                os = "Windows";
-            } else if (/Mac/i.test(ua)) {
-                deviceType = "MacBook / Mac";
-                os = "macOS";
-            } else if (/Linux/i.test(ua)) {
-                deviceType = "Linux PC";
-                os = "Linux";
-            }
-
-            if (/Edg/i.test(ua)) browser = "Microsoft Edge";
-            else if (/Chrome/i.test(ua)) browser = "Google Chrome";
-            else if (/Safari/i.test(ua)) browser = "Apple Safari";
-            else if (/Firefox/i.test(ua)) browser = "Mozilla Firefox";
-
-            return `${deviceType} (${os} - ${browser}) | Screen: ${window.screen.width}x${window.screen.height}`;
-        }
-
-        function sendToGoogleSheet(payload, useBeacon = false) {
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") return;
-            const jsonStr = JSON.stringify(payload);
-            if (useBeacon && navigator.sendBeacon) {
-                const blob = new Blob([jsonStr], { type: "text/plain;charset=UTF-8" });
-                navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob);
-                return;
-            }
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: jsonStr
-            }).catch(() => {});
-        }
-
-        function logPublicVisitorEntry() {
-            if (sessionStorage.getItem('shikhor_public_visitor_entered')) return;
-            sessionStorage.setItem('shikhor_public_visitor_entered', '1');
-            sendToGoogleSheet({
-                action: "logVisitor",
-                type: "visit",
-                status: "Public Visitor Entry",
-                userEmail: "Public Visitor",
-                deviceInfo: getReadableDeviceInfo()
-            });
-        }
-
-        function logPublicVisitorExit() {
-            if (sessionStorage.getItem('shikhor_public_visitor_exited')) return;
-            sessionStorage.setItem('shikhor_public_visitor_exited', '1');
-            const secondsSpent = Math.max(1, Math.round((Date.now() - visitorEnterTime) / 1000));
-            sendToGoogleSheet({
-                action: "logVisitorExit",
-                type: "visitor_exit",
-                status: `Exited after ${secondsSpent}s`,
-                userEmail: "Public Visitor",
-                deviceInfo: `${getReadableDeviceInfo()} | Stayed: ${secondsSpent}s`
-            }, true);
-        }
-
-        function applySiteSections(sec) {
-            if (!sec || typeof sec !== "object") return;
-            if (sec.familiesCount) document.getElementById("liveFamiliesCount").textContent = sec.familiesCount;
-            if (sec.volunteersCount) document.getElementById("liveVolunteersCount").textContent = sec.volunteersCount;
-            if (sec.eventsCount) document.getElementById("liveEventsCount").textContent = sec.eventsCount;
-            if (sec.heroTitle) document.getElementById("liveHeroTitle").textContent = sec.heroTitle;
-            if (sec.heroSubtitle) document.getElementById("liveHeroSubtitle").textContent = sec.heroSubtitle;
-            if (sec.aboutText) document.getElementById("liveAboutText").textContent = sec.aboutText;
-            if (sec.donationNumber) {
-                document.getElementById("bkashNum").textContent = sec.donationNumber;
-                document.getElementById("nagadNum").textContent = sec.donationNumber;
-                document.getElementById("bkashDialLink").href = `tel:*247*#${sec.donationNumber}#`;
-                document.getElementById("nagadDialLink").href = `tel:*167*#${sec.donationNumber}#`;
-            }
-            if (sec.logoUrl) {
-                const logoSrc = sanitizeUrl(sec.logoUrl, "./logo.png");
-                ["headerLogoImg", "heroLogoImg", "footerLogoImg"].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) {
-                        el.dataset.fallbackApplied = "";
-                        el.src = logoSrc;
-                    }
-                });
-                const fav = document.getElementById("faviconLink");
-                if (fav) fav.href = logoSrc;
-            }
-            if (sec.founderName) {
-                document.getElementById("liveFounderName").textContent = sec.founderName;
-                document.getElementById("liveFounderSign").textContent = `— ${sec.founderName}`;
-            }
-            if (sec.founderRole) document.getElementById("liveFounderRole").textContent = sec.founderRole;
-            if (sec.founderQuote) document.getElementById("liveFounderQuote").textContent = `"${sec.founderQuote.replace(/^"+|"+$/g, '')}"`;
-            if (sec.founderPhoto) {
-                const fImg = document.getElementById("liveFounderImg");
-                if (fImg) {
-                    fImg.dataset.fallbackApplied = "";
-                    fImg.src = sanitizeUrl(sec.founderPhoto, "./zarif.jpg");
-                }
-            }
-        }
-
-        function renderLiveGroupWork(list) {
-            const grid = document.getElementById("liveInitiativesGrid");
-            if (!grid || !Array.isArray(list) || list.length === 0) return;
-
-            const activeItems = list.filter(item => {
-                const status = String(item["Status"] || item.status || "Active").trim().toLowerCase();
-                return status !== "inactive" && status !== "archived" && status !== "draft";
-            });
-            if (activeItems.length === 0) return;
-
-            grid.innerHTML = activeItems.map(item => {
-                const rawIcon = String(item["Icon"] || item.icon || "fa-hands-holding-child").replace(/^fa-solid\s+/i, "").trim();
-                const title = item["Title"] || item.title || "Group Work";
-                const desc = item["Description"] || item.description || item["Location"] || item.location || "";
-                return `
-                    <div class="p-8 rounded-3xl bg-[#F2E8DF] border border-[#D4C3B3] hover-lift">
-                        <div class="w-12 h-12 bg-[#3B261D] text-white rounded-xl flex items-center justify-center text-lg mb-6 shadow-sm">
-                            <i class="fa-solid ${escapeHtml(rawIcon)}"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-[#231712] mb-3">${escapeHtml(title)}</h3>
-                        <p class="text-[#4F392E] text-sm leading-relaxed">${escapeHtml(desc)}</p>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function renderLiveGallery(galleryList) {
-            const grid = document.getElementById("liveGalleryGrid");
-            if (!grid || !Array.isArray(galleryList) || galleryList.length === 0) return;
-
-            const activeItems = galleryList.filter(item => {
-                const status = String(item["Status"] || item.status || "Active").trim().toLowerCase();
-                return status !== "inactive" && status !== "archived" && status !== "draft";
-            });
-            if (activeItems.length === 0) return;
-
-            grid.innerHTML = activeItems.map((item, i) => {
-                const rawImg = item["Image URL"] || item.image || item.url || item.src || item.photo || "";
-                const src = sanitizeUrl(rawImg, "./gallery1.jpg");
-                const caption = item["Title / Caption"] || item.caption || item.title || `Moment ${i + 1}`;
-                return `
-                    <div data-src="${escapeHtml(src)}" data-caption="${escapeHtml(caption)}" onclick="openLightboxFromEl(this)" class="h-64 rounded-3xl bg-[#FDFBF9] border-2 border-[#D4C3B3] overflow-hidden shadow-md hover-lift cursor-pointer relative group">
-                        <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function renderLiveTeam(teamList) {
-            const grid = document.getElementById("livePanelGrid");
-            if (!grid || !Array.isArray(teamList) || teamList.length === 0) return;
-
-            const activeMembers = teamList.filter(m => {
-                const status = String(m["Status"] || m.status || "Active").trim().toLowerCase();
-                return status !== "inactive" && status !== "archived";
-            });
-
-            const founderObj = activeMembers.find(m => {
-                const role = String(m["Designation / Role"] || m.role || "").toLowerCase();
-                return role.includes("founder") || role.includes("ceo");
-            });
-            if (founderObj) {
-                const fName = founderObj["Full Name"] || founderObj.name;
-                const fRole = founderObj["Designation / Role"] || founderObj.role;
-                const fPhoto = sanitizeUrl(founderObj["Photo URL"] || founderObj.photo, "./zarif.jpg");
-                if (fName) {
-                    document.getElementById("liveFounderName").textContent = fName;
-                    document.getElementById("liveFounderSign").textContent = `— ${fName}`;
-                }
-                if (fRole) document.getElementById("liveFounderRole").textContent = fRole;
-                const fImg = document.getElementById("liveFounderImg");
-                if (fImg) {
-                    fImg.dataset.fallbackApplied = "";
-                    fImg.src = fPhoto;
-                }
-            }
-
-            const panelMembers = activeMembers.filter(m => {
-                const role = String(m["Designation / Role"] || m.role || "").toLowerCase();
-                return !role.includes("founder") && !role.includes("ceo");
-            });
-
-            if (panelMembers.length === 0) return;
-
-            grid.innerHTML = panelMembers.map(m => {
-                const name = m["Full Name"] || m.name || "Member";
-                const role = m["Designation / Role"] || m.role || "Panel Member";
-                const photo = sanitizeUrl(m["Photo URL"] || m.photo, "./logo.png");
-                return `
-                    <div class="bg-[#FDFBF9] p-6 rounded-3xl shadow-sm border border-[#D4C3B3] text-center hover-lift">
-                        <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden bg-[#F2E8DF] border-2 border-[#B88655] shadow-md mb-4">
-                            <img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <h4 class="font-bold font-heading text-[#231712] text-lg">${escapeHtml(name)}</h4>
-                        <p class="text-xs font-bold text-[#8C583A] mt-1">${escapeHtml(role)}</p>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function renderLiveNoticeAndNews(items) {
-            const noticeContainer = document.getElementById('liveNoticeContainer');
-            const newsContainer = document.getElementById('liveNewsContainer');
-            const tickerTrack = document.getElementById('headlineTickerTrack');
-            if (!Array.isArray(items) || items.length === 0) return;
-
-            const publishedItems = items.filter(row => {
-                const status = String(row["Status"] || row.status || "Published").trim().toLowerCase();
-                return status !== "draft" && status !== "archived";
-            });
-
-            const taggedItems = publishedItems.map((row, idx) => {
-                const catVal = row["Category"] || row.category || "Notice";
-                const cat = String(catVal).trim().toLowerCase();
-                const isNews = cat === "news" || cat === "press release";
-                const domId = `${isNews ? 'news' : 'notice'}-item-${idx}`;
-                const title = String(row["Headline / Title"] || row.title || row["Notice ID"] || (isNews ? "News" : "Notice")).trim();
-                const summary = String(row["Summary"] || row.summary || "").trim();
-                const fullDetails = String(row["Full Content"] || row.fullContent || row["Details"] || row["Content"] || "").trim();
-                const body = fullDetails && summary && fullDetails !== summary
-                    ? `${summary}\n\n${fullDetails}`
-                    : (fullDetails || summary || title);
-                const rawBanner = row["Image URL"] || row.banner || row["Banner"] || row["Image"] || row["Photo"] || "";
-                const banner = sanitizeUrl(rawBanner, "./gallery1.jpg");
-                const dateLabel = formatDisplayDate(row["Publish Date"] || row.date, isNews ? "Recent" : "Live");
-
-                const record = {
-                    id: domId,
-                    category: catVal,
-                    date: dateLabel,
-                    title,
-                    banner,
-                    body,
-                    isNews
-                };
-                articleStore[domId] = record;
-                return record;
-            });
-
-            const noticeItems = taggedItems.filter(item => !item.isNews);
-            const newsItems = taggedItems.filter(item => item.isNews);
-
-            if (noticeItems.length > 0 && noticeContainer) {
-                noticeContainer.innerHTML = noticeItems.map(n => `
-                    <div id="${escapeHtml(n.id)}" class="scroll-mt-36 bg-[#FDFBF9] rounded-2xl border-l-4 border-[#8C583A] border border-[#D4C3B3] shadow-sm hover-lift overflow-hidden flex flex-col">
-                        <div class="h-44 w-full bg-[#F2E8DF] border-b border-[#D4C3B3] overflow-hidden">
-                            <img src="${escapeHtml(n.banner)}" alt="${escapeHtml(n.title)}" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-[11px] font-bold text-[#8C583A] uppercase mb-2">
-                                    <span><i class="fa-solid fa-bullhorn mr-1"></i> ${escapeHtml(n.category)}</span>
-                                    <span>${escapeHtml(n.date)}</span>
-                                </div>
-                                <h3 class="text-lg font-bold font-heading text-[#231712] mb-4 leading-snug">${escapeHtml(n.title)}</h3>
-                            </div>
-                            <button type="button" onclick="openArticleByKey('${escapeHtml(n.id)}')" class="w-full py-2.5 px-4 rounded-xl bg-[#3B261D] hover:bg-[#231712] text-white text-xs font-bold transition flex items-center justify-center gap-2">
-                                <span>View Notice</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            if (newsItems.length > 0 && newsContainer) {
-                newsContainer.innerHTML = newsItems.map(item => `
-                    <div id="${escapeHtml(item.id)}" class="scroll-mt-36 bg-[#FDFBF9] rounded-2xl border border-[#D4C3B3] shadow-sm hover-lift overflow-hidden flex flex-col">
-                        <div class="h-44 w-full bg-[#F2E8DF] border-b border-[#D4C3B3] overflow-hidden">
-                            <img src="${escapeHtml(item.banner)}" alt="${escapeHtml(item.title)}" onerror="handleImgError(this, './logo.png')" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-[11px] font-bold text-[#8C583A] uppercase mb-2">
-                                    <span><i class="fa-regular fa-newspaper mr-1"></i> ${escapeHtml(item.category)}</span>
-                                    <span>${escapeHtml(item.date)}</span>
-                                </div>
-                                <h3 class="text-lg font-bold font-heading text-[#231712] mb-4 leading-snug">${escapeHtml(item.title)}</h3>
-                            </div>
-                            <button type="button" onclick="openArticleByKey('${escapeHtml(item.id)}')" class="w-full py-2.5 px-4 rounded-xl bg-[#8C583A] hover:bg-[#6E432B] text-white text-xs font-bold transition flex items-center justify-center gap-2">
-                                <span>View News</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            if (taggedItems.length > 0 && tickerTrack) {
-                const buildTickerButtons = () => taggedItems.map(item => {
-                    const badgeClass = item.isNews ? "bg-[#5C3D2E] text-white" : "bg-[#3B261D] text-[#E6B88A]";
-                    return `
-                        <button type="button" onclick="jumpToHighlight('${escapeHtml(item.id)}')" class="inline-flex items-center gap-2 hover:text-[#E6B88A] transition cursor-pointer whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded ${badgeClass} text-[10px] font-bold uppercase">${escapeHtml(item.category)}</span>
-                            <span>${escapeHtml(item.title)}</span>
-                        </button>
-                    `;
-                }).join('<span class="text-[#8C583A]">•</span>');
-
-                const singlePass = buildTickerButtons();
-                tickerTrack.innerHTML = `${singlePass}<span class="text-[#8C583A]">•</span>${singlePass}`;
-            }
-
-            checkHashForArticle();
-        }
-
-        function checkHashForArticle() {
-            const hash = window.location.hash || "";
-            if (hash.startsWith("#article=")) {
-                const key = decodeURIComponent(hash.replace("#article=", ""));
-                if (articleStore[key]) openArticleByKey(key);
-            }
-        }
-
-        function loadLocalFallbackFromAdmin() {
-            try {
-                const localItems = localStorage.getItem("shikhor_admin_notice_news_v1");
-                if (localItems) {
-                    const parsed = JSON.parse(localItems);
-                    if (Array.isArray(parsed) && parsed.length > 0) renderLiveNoticeAndNews(parsed);
-                }
-                const localSections = localStorage.getItem("shikhor_admin_site_sections_v1");
-                if (localSections) applySiteSections(JSON.parse(localSections));
-
-                const localTeam = localStorage.getItem("shikhor_admin_team_v1");
-                if (localTeam) renderLiveTeam(JSON.parse(localTeam));
-
-                const localGallery = localStorage.getItem("shikhor_admin_gallery_v1");
-                if (localGallery) renderLiveGallery(JSON.parse(localGallery));
-
-                const localGroupWork = localStorage.getItem("shikhor_admin_group_work_v1");
-                if (localGroupWork) renderLiveGroupWork(JSON.parse(localGroupWork));
-            } catch (e) {}
-        }
-
-        async function loadLiveNoticeAndNews() {
-            loadLocalFallbackFromAdmin();
-            if (!GOOGLE_SCRIPT_URL) return;
-            try {
-                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getPublicData&t=${Date.now()}`);
-                const data = await res.json();
-                if (data && data.success) {
-                    if (Array.isArray(data.notice) && data.notice.length > 0) {
-                        renderLiveNoticeAndNews(data.notice);
-                    }
-                    if (data.sections) {
-                        applySiteSections(data.sections);
-                    }
-                    if (Array.isArray(data.team) && data.team.length > 0) {
-                        renderLiveTeam(data.team);
-                    }
-                    if (Array.isArray(data.gallery) && data.gallery.length > 0) {
-                        renderLiveGallery(data.gallery);
-                    }
-                    if (Array.isArray(data.groupWork) && data.groupWork.length > 0) {
-                        renderLiveGroupWork(data.groupWork);
-                    }
-                }
-            } catch (err) {}
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            logPublicVisitorEntry();
-            loadLiveNoticeAndNews();
-            checkHashForArticle();
-        });
-
-        window.addEventListener('storage', (e) => {
-            if (
-                e.key === "shikhor_admin_notice_news_v1" ||
-                e.key === "shikhor_admin_site_sections_v1" ||
-                e.key === "shikhor_admin_team_v1" ||
-                e.key === "shikhor_admin_gallery_v1" ||
-                e.key === "shikhor_admin_group_work_v1"
-            ) {
-                loadLocalFallbackFromAdmin();
-            }
-        });
-
-        window.addEventListener('hashchange', checkHashForArticle);
-        window.addEventListener('keydown', (e) => {
-            if (e.key === "Escape") {
-                closeArticleModal();
-                closeLightbox();
-            }
-        });
-        window.addEventListener('pagehide', () => { logPublicVisitorExit(); });
-
-        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
-        function openLightboxFromEl(el) {
-            if (!el) return;
-            openLightbox(el.dataset.src || "./gallery1.jpg", el.dataset.caption || "Gallery Photo");
-        }
-        function openLightbox(src, caption) {
-            const img = document.getElementById('lightboxImg');
-            img.dataset.fallbackApplied = "";
-            img.src = src;
-            document.getElementById('lightboxCaption').innerText = caption;
-            document.getElementById('lightboxModal').classList.remove('hidden');
-        }
-        function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
-        function copyToClipboard(text, btn) {
-            navigator.clipboard?.writeText(text).then(() => {
-                const originalText = btn.innerText;
-                btn.innerText = "Copied!";
-                setTimeout(() => { btn.innerText = originalText; }, 2000);
-            });
-        }
-        function toggleChatbot() { document.getElementById('chatWindow').classList.toggle('hidden'); }
-        function handleFAQClick(type) {
-            const chatMessages = document.getElementById('chatMessages');
-            let userQ = "";
-            let botA = "";
-            if (type === 'volunteer') {
-                userQ = "How to join as a volunteer?";
-                botA = `Click <strong>"Join Volunteer"</strong> in the menu or <a href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" style="color:#8C583A;font-weight:700;text-decoration:underline;">Fill Volunteer Form</a>.`;
-            } else if (type === 'donation') {
-                userQ = "How to make a donation?";
-                botA = `Donate via bKash or Nagad Personal: <strong>+8801956631465</strong> (Send Money).`;
-            } else {
-                userQ = "Need custom help? (Social Links)";
-                botA = `Reach us on <a href="https://wa.me/8801956631465" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">WhatsApp</a>, <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Facebook</a>, or <a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Instagram</a>.`;
-            }
-            chatMessages.innerHTML += `
-                <div style="background:#3B261D;color:#fff;padding:10px;border-radius:14px;align-self:flex-end;max-width:85%;">${userQ}</div>
-                <div style="background:#EFE5DC;color:#3B261D;padding:10px;border-radius:14px;border:1px solid #D4C3B3;max-width:85%;">${botA}</div>
-            `;
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-    </script>
+    renderTeam();
+  </script>
 </body>
 </html>
