@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shikhor Foundation | Rooted in Purpose. Growing for Change.</title>
+  <title>Shikhor Foundation | Together For A Better Tomorrow</title>
   <meta name="description" content="Shikhor Foundation is a youth-led non-profit organization in Bangladesh dedicated to education, environmental stewardship, and grassroots community impact." />
+
+  <!-- Logo in browser tab, bookmarks, and link/search previews -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shikhor Foundation" />
+  <meta property="og:title" content="Shikhor Foundation | Together For A Better Tomorrow" />
+  <meta property="og:description" content="Empowering young people, inspiring communities and creating meaningful change across Bangladesh." />
+  <meta property="og:image" content="logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -112,6 +125,7 @@
       cursor: pointer;
       transition: 0.2s ease;
     }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
     .btn-primary { background: var(--earth-brown); color: var(--white); }
     .btn-primary:hover { background: var(--deep-brown); }
     .btn-accent { background: var(--warm-clay); color: var(--white); }
@@ -119,16 +133,81 @@
     .btn-outline { border-color: var(--earth-brown); color: var(--earth-brown); background: transparent; }
     .btn-outline:hover { background: var(--earth-brown); color: var(--white); }
 
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: rgba(248, 245, 239, 0.14);
+      border: 1px solid rgba(232, 220, 200, 0.45);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+    .social-btn:hover {
+      background: var(--cream);
+      color: var(--deep-brown);
+    }
+    .social-btn img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
     .hero {
       background: linear-gradient(135deg, var(--deep-brown) 0%, #5C3E2C 58%, var(--earth-brown) 100%);
       color: var(--cream);
-      padding: 76px 0;
+      padding: 64px 0 78px;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 36px;
       align-items: center;
+    }
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(248, 245, 239, 0.08);
+      border: 1px solid rgba(232, 220, 200, 0.25);
+    }
+    .hero-identity img.hero-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--cream);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .hero-org-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+    }
+    .hero-org-title {
+      color: var(--sand-beige);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 3px 0 10px;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-headline-block {
+      margin-top: 22px;
     }
     .hero h1 {
       color: var(--white);
@@ -160,7 +239,7 @@
     section.sec-beige { background: var(--sand-beige); }
     section.sec-white { background: var(--white); }
 
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
     .eyebrow {
       display: block;
       font-size: 0.76rem;
@@ -221,6 +300,13 @@
     .pay-card {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pay-left {
+      display: flex;
+      align-items: center;
       gap: 16px;
     }
     .pay-card img {
@@ -232,6 +318,18 @@
       padding: 6px;
       border: 1px solid var(--border);
     }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 10px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .contact-strip a { text-decoration: underline; }
 
     .form-row { margin-bottom: 14px; }
     .form-row label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--deep-brown); }
@@ -247,6 +345,19 @@
     .msg { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
     .msg.ok { display: block; background: #E3EFE8; color: var(--ok); }
     .msg.err { display: block; background: #FDECEC; color: var(--err); }
+
+    .form-banner {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
     footer {
       background: var(--deep-brown);
@@ -281,6 +392,8 @@
     @media (max-width: 640px) {
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       nav.nav-links { display: none; }
+      .hero-identity { flex-direction: column; text-align: center; }
+      .social-row { justify-content: center; }
     }
   </style>
 </head>
@@ -288,10 +401,10 @@
   <header class="topbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="logo.png" alt="Shikhor Foundation" />
+        <img src="logo.png" alt="Shikhor Foundation Logo" />
         <div>
           <strong>SHIKHOR FOUNDATION</strong>
-          <span>Rooted in Purpose. Growing for Change.</span>
+          <span>Together For A Better Tomorrow</span>
         </div>
       </a>
       <nav class="nav-links">
@@ -299,10 +412,9 @@
         <a href="#initiatives">Initiatives</a>
         <a href="#team">Our People</a>
         <a href="#donate">Donate</a>
-        <a href="#volunteer">Volunteer</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="admin.html" class="btn btn-outline">Admin</a>
+      <a id="topVolunteerLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Volunteer</a>
     </div>
   </header>
 
@@ -310,13 +422,34 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <h1 id="heroTitle">Rooted in Purpose. Growing for Change.</h1>
-          <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
-          <div class="hero-actions">
-            <a href="#volunteer" class="btn btn-accent">Become a Volunteer</a>
-            <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
+          <div class="hero-identity">
+            <img class="hero-logo" src="logo.png" alt="Shikhor Foundation" />
+            <div>
+              <p class="hero-org-name">SHIKHOR FOUNDATION</p>
+              <p class="hero-org-title">Youth-Led Non-Profit Initiative &bull; Bangladesh</p>
+              <div class="social-row">
+                <a class="social-btn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">
+                  <img src="fb.png" alt="Facebook" onerror="this.style.display='none'" />
+                  <span>Facebook</span>
+                </a>
+                <a class="social-btn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">
+                  <img src="insta.png" alt="Instagram" onerror="this.style.display='none'" />
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-headline-block">
+            <h1 id="heroTitle">Together For A Better Tomorrow</h1>
+            <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
+            <div class="hero-actions">
+              <a id="heroVolunteerFormBtn" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Join Volunteer (Google Form)</a>
+              <a href="#donate" class="btn btn-outline" style="border-color:#E8DCC8;color:#E8DCC8;">Donate via bKash / Nagad</a>
+            </div>
           </div>
         </div>
+
         <div class="hero-box">
           <img id="heroImg" src="gallery1.jpg" alt="Shikhor Foundation Community Work" />
           <strong>Shikhor Foundation &bull; Bangladesh</strong>
@@ -391,18 +524,24 @@
         </div>
         <div class="grid-2" style="margin-bottom:24px;">
           <div class="card pay-card">
-            <img src="bkash.png" alt="bKash" onerror="this.style.display='none'" />
-            <div>
-              <h3 style="margin:0 0 4px;">bKash (Send Money)</h3>
-              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="bkashNum">+880 1956-631465</strong>
+            <div class="pay-left">
+              <img src="bkash.png" alt="bKash" onerror="this.style.display='none'" />
+              <div>
+                <h3 style="margin:0 0 4px;">bKash (Send Money)</h3>
+                <strong style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
+              </div>
             </div>
+            <button type="button" class="btn btn-outline copy-num" data-num="+8801956631465">Copy Number</button>
           </div>
           <div class="card pay-card">
-            <img src="nagad.png" alt="Nagad" onerror="this.style.display='none'" />
-            <div>
-              <h3 style="margin:0 0 4px;">Nagad (Send Money)</h3>
-              <strong style="font-size:1.15rem;color:var(--deep-brown);" id="nagadNum">+880 1956-631465</strong>
+            <div class="pay-left">
+              <img src="nagad.png" alt="Nagad" onerror="this.style.display='none'" />
+              <div>
+                <h3 style="margin:0 0 4px;">Nagad (Send Money)</h3>
+                <strong style="font-size:1.15rem;color:var(--deep-brown);">+880 1956-631465</strong>
+              </div>
             </div>
+            <button type="button" class="btn btn-outline copy-num" data-num="+8801956631465">Copy Number</button>
           </div>
         </div>
 
@@ -444,12 +583,21 @@
     </section>
 
     <section id="volunteer" class="sec">
-      <div class="container" style="max-width:720px;">
+      <div class="container" style="max-width:740px;">
         <div class="sec-head">
           <span class="eyebrow">Join Us</span>
-          <h2>Volunteer Application</h2>
-          <p>Your application is recorded directly in our Google Sheet for coordination.</p>
+          <h2>Join Volunteer</h2>
+          <p>Open the official Volunteer Google Form directly or fill out the form below and continue to the Google Form.</p>
         </div>
+
+        <div class="form-banner">
+          <div>
+            <strong style="color:var(--deep-brown);">Official Volunteer Google Form</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">Click to open the Google Form directly in a new tab.</div>
+          </div>
+          <a id="volunteerDirectFormLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Open Google Form</a>
+        </div>
+
         <form id="volunteerForm" class="card">
           <div class="grid-2">
             <div class="form-row">
@@ -484,18 +632,27 @@
             <label>Why do you want to join Shikhor Foundation? *</label>
             <textarea class="textarea" name="motivation" rows="3" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Submit Volunteer Form</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button type="submit" class="btn btn-primary">Submit &amp; Open Google Form</button>
+            <a id="volunteerSecondaryLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Go Straight to Google Form</a>
+          </div>
           <div id="volunteerMsg" class="msg"></div>
         </form>
       </div>
     </section>
 
     <section id="contact" class="sec sec-white">
-      <div class="container" style="max-width:720px;">
+      <div class="container" style="max-width:740px;">
         <div class="sec-head">
           <span class="eyebrow">Get In Touch</span>
           <h2>Contact Us</h2>
-          <p>WhatsApp: <strong>+880 1956-631465</strong> &bull; <a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a> &bull; <a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></p>
+          <div class="contact-strip">
+            <span>Email: <a href="mailto:shikhor.foundation.bd@gmail.com"><strong>shikhor.foundation.bd@gmail.com</strong></a></span>
+            <button type="button" class="btn btn-outline btn-sm copy-num" data-num="shikhor.foundation.bd@gmail.com">Copy Email</button>
+            <span>WhatsApp: <strong>+880 1956-631465</strong></span>
+            <span><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook</a></span>
+            <span><a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram</a></span>
+          </div>
         </div>
         <form id="contactForm" class="card">
           <div class="grid-2">
@@ -528,8 +685,9 @@
       <div class="foot-grid">
         <div>
           <h4>Shikhor Foundation</h4>
-          <p style="margin:0;">Rooted in Purpose. Growing for Change.</p>
-          <p style="margin:8px 0 0;">WhatsApp: <a href="https://wa.me/8801956631465" target="_blank">+880 1956-631465</a></p>
+          <p style="margin:0;">Together For A Better Tomorrow</p>
+          <p style="margin:8px 0 0;">Email: <a href="mailto:shikhor.foundation.bd@gmail.com">shikhor.foundation.bd@gmail.com</a></p>
+          <p style="margin:6px 0 0;">WhatsApp: <a href="https://wa.me/8801956631465" target="_blank" rel="noopener noreferrer">+880 1956-631465</a></p>
         </div>
         <div>
           <h4>Quick Links</h4>
@@ -538,20 +696,20 @@
             <li><a href="#initiatives">Initiatives</a></li>
             <li><a href="#team">Our People</a></li>
             <li><a href="#donate">Donate</a></li>
+            <li><a id="footerVolunteerLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener noreferrer">Join Volunteer</a></li>
           </ul>
         </div>
         <div>
-          <h4>Social &amp; Admin</h4>
+          <h4>Social Connect</h4>
           <ul>
-            <li><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook</a></li>
-            <li><a href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram</a></li>
-            <li><a href="admin.html">Admin Panel</a></li>
+            <li><a href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+            <li><a href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener noreferrer">Instagram Page</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <span>&copy; <span id="yr">2026</span> Shikhor Foundation. All rights reserved.</span>
-        <span>Dhaka, Bangladesh</span>
+        <a href="#top">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -559,6 +717,23 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
     const SHEETS_SHARED_SECRET = "";
+    const OFFICIAL_EMAIL = "shikhor.foundation.bd@gmail.com";
+    const GOOGLE_VOLUNTEER_FORM_URL = "https://forms.gle/G841ht9aQ9ca1ja86";
+
+    function applyVolunteerLinks() {
+      const targetUrl = GOOGLE_VOLUNTEER_FORM_URL.trim() || "#volunteer";
+      ["topVolunteerLink", "heroVolunteerFormBtn", "volunteerDirectFormLink", "volunteerSecondaryLink", "footerVolunteerLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = targetUrl;
+        if (GOOGLE_VOLUNTEER_FORM_URL.trim()) {
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        } else {
+          el.removeAttribute("target");
+        }
+      });
+    }
 
     const VERIFIED_TEAM = [
       { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
@@ -594,6 +769,18 @@
       }).join("");
     }
 
+    document.querySelectorAll(".copy-num").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.getAttribute("data-num") || "";
+        try {
+          await navigator.clipboard.writeText(num);
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch (_) {}
+      });
+    });
+
     async function postToSheet(sheetName, row) {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
@@ -619,10 +806,12 @@
           id, ts, d.fullName, d.email, d.phone, "", d.location, "", "", d.interest, d.motivation, "PENDING"
         ]);
         if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("volunteerMsg", "ok", "Application submitted successfully (" + id + ").");
+        showMsg("volunteerMsg", "ok", "Submitted (" + id + "). Opening Google Form...");
         e.target.reset();
+        window.open(GOOGLE_VOLUNTEER_FORM_URL, "_blank", "noopener,noreferrer");
       } catch (err) {
-        showMsg("volunteerMsg", "err", "Could not submit: " + err.message);
+        showMsg("volunteerMsg", "ok", "Opening official Volunteer Google Form...");
+        window.open(GOOGLE_VOLUNTEER_FORM_URL, "_blank", "noopener,noreferrer");
       }
     });
 
@@ -634,7 +823,7 @@
       try {
         const out = await postToSheet("Contact Inquiries", [id, ts, d.name, d.email, d.subject, d.message]);
         if (!out.ok) throw new Error(out.error || "Failed");
-        showMsg("contactMsg", "ok", "Message sent successfully.");
+        showMsg("contactMsg", "ok", "Message sent successfully. You can also email " + OFFICIAL_EMAIL + ".");
         e.target.reset();
       } catch (err) {
         showMsg("contactMsg", "err", "Could not send: " + err.message);
@@ -658,6 +847,7 @@
       }
     });
 
+    applyVolunteerLinks();
     renderTeam();
   </script>
 </body>
