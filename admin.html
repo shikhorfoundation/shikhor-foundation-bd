@@ -175,7 +175,7 @@
       margin-bottom: 6px;
     }
 
-    .main-pane { padding: 26px; max-width: 1160px; width: 100%; }
+    .main-pane { padding: 26px; max-width: 1180px; width: 100%; }
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -473,11 +473,11 @@
         <button type="button" class="folder-btn" data-folder="f-team"><span>10. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
         <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Funding</span><span class="f-pill" id="badgeFund">0</span></button>
         <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
-        <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Sheet &amp; Live Tables</span><span class="f-pill">LOG</span></button>
+        <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Live Sheet Tables</span><span class="f-pill">LIVE</span></button>
 
         <div class="sidebar-cloud-box">
           <div class="cloud-tag">INDEXEDDB + SHEET SYNC</div>
-          <div>Uses <code>IndexedDB</code> + <code>localStorage</code> for large local backups and syncs clean URLs/data to Google Sheets.</div>
+          <div id="storageQuotaDisp">Checking local storage capacity...</div>
         </div>
       </aside>
 
@@ -609,7 +609,7 @@
                     Notice Number / Serial No. (নোটিশ নং) *
                     <span class="private-badge">PRIVATE — NOT SHOWN ON WEBSITE</span>
                   </label>
-                  <input class="input" id="noticeNo" placeholder="e.g. SF/MKD/16/Nov/2026/01" required />
+                  <input class="input" id="noticeNo" placeholder="e.g. SF/MKD/30/Nov/2026/01" required />
                 </div>
                 <small style="color:var(--muted);">
                   এই নোটিশ নম্বরটি ওয়েবসাইটে পাবলিক হবে না; সেভ করলে নোটিশটি <strong>Notice_News</strong> ও <strong>Audit_Logs</strong> শিটে সিঙ্ক হবে।
@@ -696,7 +696,7 @@
               <div class="grid-3">
                 <div class="form-row"><label>Title / Caption *</label><input class="input" id="galTitle" required /></div>
                 <div class="form-row"><label>Category</label><input class="input" id="galCategory" value="Event" required /></div>
-                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 29 Nov 2026" /></div>
+                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 30 Nov 2026" /></div>
               </div>
               <div class="form-row">
                 <label>Image URL / Path or Upload *</label>
@@ -728,7 +728,7 @@
               <div class="grid-3">
                 <div class="form-row"><label>Target Beneficiaries</label><input class="input" id="projBen" placeholder="e.g. 50+ Families" /></div>
                 <div class="form-row"><label>Location</label><input class="input" id="projLoc" placeholder="e.g. Dhaka, Bangladesh" /></div>
-                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 29 Nov 2026" /></div>
+                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 30 Nov 2026" /></div>
               </div>
               <div class="form-row"><label>Image URL / Path</label><input class="input" id="projImg" placeholder="e.g. project1.jpg" /></div>
               <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="projDesc" required></textarea></div>
@@ -874,7 +874,7 @@
           <div class="card">
             <div class="card-head-row">
               <h2 style="margin:0;">13. Manual Log &amp; Live Sheet Tables</h2>
-              <button type="button" id="refreshLiveTablesBtn" class="btn btn-accent btn-sm">Refresh Live Audit &amp; Funding Tables</button>
+              <button type="button" id="refreshLiveTablesBtn" class="btn btn-accent btn-sm">Refresh All Live Tables</button>
             </div>
             <form id="activityForm">
               <div class="grid-2">
@@ -894,14 +894,28 @@
           <div class="card">
             <h3>Live Google Sheet: <code>Audit_Logs</code></h3>
             <div id="liveAuditTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh Live Audit &amp; Funding Tables" to load latest rows from Google Sheet.</div>
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest rows from Google Sheet.</div>
             </div>
           </div>
 
           <div class="card">
             <h3>Live Google Sheet: <code>Funding</code></h3>
             <div id="liveFundingTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh Live Audit &amp; Funding Tables" to load latest funding rows from Google Sheet.</div>
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest funding rows from Google Sheet.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Google Sheet: <code>Volunteer Applications</code></h3>
+            <div id="liveVolunteerTableWrap" class="table-wrap">
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load volunteer applications.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Google Sheet: <code>Contact Inquiries</code></h3>
+            <div id="liveContactTableWrap" class="table-wrap">
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load contact messages.</div>
             </div>
           </div>
         </section>
@@ -1029,7 +1043,7 @@
         { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
         { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
         { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
+        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "logo.png" },
         { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
         { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
         { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
@@ -1044,7 +1058,7 @@
         { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
       ],
       chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join as Volunteer' or open our Volunteer Google Form to submit your details." },
+        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on the website or click 'Join via Google Form'." },
         { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
         { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
       ]
@@ -1097,6 +1111,21 @@
       } catch (_) { return null; }
     }
 
+    async function updateStorageEstimate() {
+      const box = document.getElementById("storageQuotaDisp");
+      if (!box) return;
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          const quotaGb = ((est.quota || 0) / (1024 ** 3)).toFixed(1);
+          const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
+          box.innerHTML = `IndexedDB Active: <strong>${usedMb} MB</strong> used of <strong>${quotaGb} GB</strong> browser disk quota.`;
+          return;
+        } catch (_) {}
+      }
+      box.textContent = "IndexedDB + Google Sheets sync active.";
+    }
+
     let currentAdmin = null;
     let cmsData = structuredClone(DEFAULT_CMS);
 
@@ -1106,15 +1135,15 @@
         site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
-        initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
+        initiatives: Array.isArray(p.initiatives) && p.initiatives.length ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
+        notices: Array.isArray(p.notices) && p.notices.length ? p.notices : structuredClone(DEFAULT_CMS.notices),
         gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
         projects: Array.isArray(p.projects) ? p.projects : [],
         funding: Array.isArray(p.funding) ? p.funding : [],
-        volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
-        team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
-        perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
-        chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
+        volunteers: Array.isArray(p.volunteers) && p.volunteers.length ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
+        team: Array.isArray(p.team) && p.team.length ? p.team : structuredClone(DEFAULT_CMS.team),
+        perks: Array.isArray(p.perks) && p.perks.length ? p.perks : structuredClone(DEFAULT_CMS.perks),
+        chatFaq: Array.isArray(p.chatFaq) && p.chatFaq.length ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
       };
       merged.notices = merged.notices.map((n, idx) => ({
         ...n,
@@ -1175,7 +1204,8 @@
 
     async function saveCms(opts = {}) {
       cmsData = mergeCms(cmsData);
-      saveIdbCms(cmsData);
+      await saveIdbCms(cmsData);
+      updateStorageEstimate();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
       } catch (_) {
@@ -1279,6 +1309,7 @@
       document.getElementById("dashBox").style.display = "block";
       document.getElementById("whoAmI").textContent = `${session.username} (${session.adminId})`;
       document.getElementById("roleTag").textContent = session.role;
+      updateStorageEstimate();
       refreshAll();
     }
 
@@ -1290,12 +1321,44 @@
       if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
       const hash = await sha256Hex(p);
       if (acct.passSha256 && acct.passSha256 !== hash) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
-      const session = { username: u, adminId: acct.adminId, role: acct.role, loginAt: nowStamp() };
+      const loginTime = nowStamp();
+      const session = { username: u, adminId: acct.adminId, role: acct.role, loginAt: loginTime, loginTs: Date.now() };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      postToSheet({
+        action: "ADMIN_SESSION",
+        data: {
+          adminId: acct.adminId,
+          username: u,
+          role: acct.role,
+          loginTime,
+          status: "Active",
+          eventType: "LOGIN",
+          details: "Admin logged into Studio",
+          device: navigator.platform || "Web"
+        }
+      });
       openDashboard(session);
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (currentAdmin) {
+        const sec = currentAdmin.loginTs ? Math.max(1, Math.round((Date.now() - currentAdmin.loginTs) / 1000)) + "s" : "";
+        await postToSheet({
+          action: "ADMIN_SESSION",
+          data: {
+            adminId: currentAdmin.adminId,
+            username: currentAdmin.username,
+            role: currentAdmin.role,
+            loginTime: currentAdmin.loginAt || "",
+            logoutTime: nowStamp(),
+            duration: sec,
+            status: "Logged Out",
+            eventType: "LOGOUT",
+            details: "Admin logged out",
+            device: navigator.platform || "Web"
+          }
+        });
+      }
       sessionStorage.removeItem(SESSION_KEY);
       location.reload();
     });
@@ -1549,7 +1612,7 @@
         const n = cmsData.notices.find((x) => x.id === editId);
         if (n) { n.noticeNo = noticeNo; n.title = title; n.category = category; n.date = date; n.body = body; n.image = image; }
       } else {
-        cmsData.notices.unshift({ id: "nt-" + Date.now(), noticeNo, title, category, date, body, image });
+        cmsData.notices.unshift({ id: "nt-" + Date.now(), noticeNo, title, category, date, body, image, status: "Published" });
       }
       document.getElementById("noticeEditId").value = "";
       document.getElementById("prevNoticeImg").src = "logo.png";
@@ -1749,13 +1812,13 @@
       const editId = document.getElementById("teamEditId").value;
       const name = document.getElementById("teamName").value.trim();
       const role = document.getElementById("teamRole").value.trim();
-      const photo = document.getElementById("teamPhotoData").value.trim();
+      const photo = document.getElementById("teamPhotoData").value.trim() || "logo.png";
       if (!isValidImageRef(photo)) { showMsg("msgTeam", "Invalid photo URL/path.", "err"); return; }
 
       if (editId) {
         const m = cmsData.team.find((x) => x.id === editId);
         if (m) { m.name = name; m.role = role; m.photo = photo; }
-      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo });
+      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo, status: "Active" });
       document.getElementById("teamEditId").value = "";
       document.getElementById("prevTeamPhoto").src = "logo.png";
       e.target.reset();
@@ -1898,7 +1961,9 @@
         if (json && json.ok) {
           renderSheetTable("liveAuditTableWrap", json.auditLogs || []);
           renderSheetTable("liveFundingTableWrap", json.fundingRows || []);
-          showToast("Live Audit & Funding tables updated!");
+          renderSheetTable("liveVolunteerTableWrap", json.volunteerRows || []);
+          renderSheetTable("liveContactTableWrap", json.contactRows || []);
+          showToast("All live tables updated!");
         } else {
           showToast("Could not read live tables");
         }
