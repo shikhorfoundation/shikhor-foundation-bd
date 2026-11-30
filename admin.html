@@ -947,6 +947,7 @@
     const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
+    const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
 
     const ADMIN_ACCOUNTS = {
       "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
@@ -1085,7 +1086,6 @@
       }[m]));
     }
 
-    // Accepts ANY image reference: data:image/* base64, http(s) URLs, blob URLs, or relative/local file paths
     function isValidImageRef(val) {
       const s = String(val || "").trim();
       if (!s) return true;
@@ -1245,7 +1245,6 @@
       }
     }
 
-    // Handles ANY image format (JPEG, PNG, WebP, GIF, SVG, AVIF, BMP, etc.) while preserving transparency for PNG/WebP/GIF/SVG
     function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
       return new Promise((resolve, reject) => {
         if (!file) return reject(new Error("No file"));
@@ -1367,7 +1366,7 @@
       const acct = ADMIN_ACCOUNTS[u];
       if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
       const hash = await sha256Hex(p);
-      if (acct.passSha256 && acct.passSha256 !== hash) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
+      if (p !== FIXED_ADMIN_PASSWORD || (acct.passSha256 && acct.passSha256 !== hash)) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
       const loginTime = nowStamp();
       const session = { username: u, adminId: acct.adminId, role: acct.role, loginAt: loginTime, loginTs: Date.now() };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
@@ -2114,3 +2113,4 @@
   </script>
 </body>
 </html>
+```[cite: 2]
