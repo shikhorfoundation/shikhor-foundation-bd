@@ -275,6 +275,7 @@
       cursor: pointer;
       font-size: 0.87rem;
       text-decoration: none;
+      transition: transform 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
@@ -294,9 +295,9 @@
       background: var(--cream);
     }
     .thumb-preview {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
       object-fit: cover;
       border: 2px solid var(--warm-clay);
       background: var(--white);
@@ -335,9 +336,9 @@
     }
     .row-left { display: flex; align-items: center; gap: 12px; }
     .row-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
       object-fit: cover;
       border: 2px solid var(--warm-clay);
       background: var(--white);
@@ -416,7 +417,7 @@
   <div id="loginBox" class="login-shell">
     <div class="login-card">
       <div style="text-align:center;margin-bottom:20px;">
-        <div class="login-brand-ring"><img src="logo.png" alt="Shikhor Foundation" /></div>
+        <div class="login-brand-ring"><img src="logo.png" alt="Shikhor Foundation" onerror="this.style.display='none'" /></div>
         <h1 style="font-size:1.55rem;margin-bottom:4px;">Shikhor Admin Studio</h1>
         <p style="margin:0;color:var(--muted);font-size:0.86rem;">Enter your Admin Username &amp; Password manually</p>
       </div>
@@ -438,7 +439,7 @@
   <div id="dashBox" style="display:none;">
     <header class="topbar">
       <div class="topbar-left">
-        <img class="topbar-logo" src="logo.png" alt="Logo" />
+        <img class="topbar-logo" src="logo.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
           <strong style="font-family:'Playfair Display',serif;font-size:1.08rem;">SHIKHOR ADMIN STUDIO</strong>
           <div id="whoAmI" style="font-size:0.8rem;color:var(--gold-soft);"></div>
@@ -476,7 +477,7 @@
         <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Live Sheet Tables</span><span class="f-pill">LIVE</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">INDEXEDDB + SHEET SYNC</div>
+          <div class="cloud-tag">ALL IMAGES + SHEET SYNC</div>
           <div id="storageQuotaDisp">Checking local storage capacity...</div>
         </div>
       </aside>
@@ -504,13 +505,14 @@
               </div>
               <div class="form-row"><label>Hero Subtitle</label><textarea class="textarea" rows="2" id="sHeroSubtitle" required></textarea></div>
               <div class="form-row">
-                <label>Foundation Logo (URL / Path or Compressed Upload)</label>
+                <label>Foundation Logo (Any Image File, URL, or Path)</label>
                 <input type="file" id="pickHeroLogo" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevHeroLogo" class="thumb-preview" src="logo.png" alt="Logo" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="sHeroLogo" placeholder="e.g. logo.png or https://..." />
+                  <img id="prevHeroLogo" class="thumb-preview" src="logo.png" alt="Logo" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="sHeroLogo" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnHeroLogo">Upload Image</button>
-                  <span class="upload-meta" id="lblHeroLogo">Ready</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearHeroLogo">Clear</button>
+                  <span class="upload-meta" id="lblHeroLogo">All image types supported</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Hero &amp; Brand</button>
@@ -565,13 +567,14 @@
                 <div class="form-row"><label>Role Pill Text</label><input class="input" id="fRole" required /></div>
               </div>
               <div class="form-row">
-                <label>Founder Photo (URL / Path or Compressed Upload)</label>
+                <label>Founder Photo (Any Image File, URL, or Path)</label>
                 <input type="file" id="pickFounderPhoto" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevFounderPhoto" class="thumb-preview" src="zarif.jpg" alt="Founder" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="fPhoto" placeholder="e.g. zarif.jpg or https://..." />
+                  <img id="prevFounderPhoto" class="thumb-preview" src="zarif.jpg" alt="Founder" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="fPhoto" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnFounderPhoto">Upload Image</button>
-                  <span class="upload-meta" id="lblFounderPhoto">Ready</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearFounderPhoto">Clear</button>
+                  <span class="upload-meta" id="lblFounderPhoto">All image types supported</span>
                 </div>
               </div>
               <div class="form-row"><label>Speech Heading</label><input class="input" id="fHeading" required /></div>
@@ -631,11 +634,11 @@
               </div>
               <div class="form-row"><label>Body / Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
               <div class="form-row">
-                <label>Notice Image (Optional URL / Path or Upload)</label>
+                <label>Notice Image (Any Image File — JPG, PNG, WebP, GIF, SVG, etc. or URL/Path)</label>
                 <input type="file" id="pickNoticeImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="noticeImageData" placeholder="e.g. notice1.jpg or https://..." />
+                  <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="noticeImageData" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnNoticeImg">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearNoticeImg">Clear</button>
                   <span class="upload-meta" id="lblNoticeImg">No image</span>
@@ -675,13 +678,14 @@
               <div class="form-row"><label>Featured Card Title</label><input class="input" id="shTitle" required /></div>
               <div class="form-row"><label>Featured Card Description</label><textarea class="textarea" rows="3" id="shBody" required></textarea></div>
               <div class="form-row">
-                <label>Featured Showcase Photo (URL / Path or Upload)</label>
+                <label>Featured Showcase Photo (Any Image File, URL, or Path)</label>
                 <input type="file" id="pickShowcaseImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevShowcaseImg" class="thumb-preview" src="gallery1.jpg" alt="Showcase" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="shImgData" placeholder="e.g. gallery1.jpg or https://..." />
+                  <img id="prevShowcaseImg" class="thumb-preview" src="gallery1.jpg" alt="Showcase" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="shImgData" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnShowcaseImg">Upload Image</button>
-                  <span class="upload-meta" id="lblShowcaseImg">Ready</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearShowcaseImg">Clear</button>
+                  <span class="upload-meta" id="lblShowcaseImg">All image types supported</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Showcase</button>
@@ -699,13 +703,14 @@
                 <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 30 Nov 2026" /></div>
               </div>
               <div class="form-row">
-                <label>Image URL / Path or Upload *</label>
+                <label>Gallery Image (Any Image File, URL, or Path) *</label>
                 <input type="file" id="pickGalleryImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevGalleryImg" class="thumb-preview" src="gallery1.jpg" alt="Gallery" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="galImage" placeholder="e.g. gallery1.jpg or https://..." required />
+                  <img id="prevGalleryImg" class="thumb-preview" src="gallery1.jpg" alt="Gallery" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="galImage" placeholder="Upload any image or enter URL / file path" required />
                   <button type="button" class="btn btn-accent btn-sm" id="btnGalleryImg">Upload Image</button>
-                  <span class="upload-meta" id="lblGalleryImg">Lightweight image helper</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearGalleryImg">Clear</button>
+                  <span class="upload-meta" id="lblGalleryImg">All image types supported</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Gallery Item</button>
@@ -730,7 +735,17 @@
                 <div class="form-row"><label>Location</label><input class="input" id="projLoc" placeholder="e.g. Dhaka, Bangladesh" /></div>
                 <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 30 Nov 2026" /></div>
               </div>
-              <div class="form-row"><label>Image URL / Path</label><input class="input" id="projImg" placeholder="e.g. project1.jpg" /></div>
+              <div class="form-row">
+                <label>Project Image (Any Image File, URL, or Path)</label>
+                <input type="file" id="pickProjImg" accept="image/*" style="display:none;" />
+                <div class="upload-box">
+                  <img id="prevProjImg" class="thumb-preview" src="logo.png" alt="Project" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="projImg" placeholder="Upload any image or enter URL / file path" />
+                  <button type="button" class="btn btn-accent btn-sm" id="btnProjImg">Upload Image</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearProjImg">Clear</button>
+                  <span class="upload-meta" id="lblProjImg">All image types supported</span>
+                </div>
+              </div>
               <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="projDesc" required></textarea></div>
               <button type="submit" class="btn btn-primary">Save Group Work</button>
               <div id="msgProj" class="msg"></div>
@@ -766,14 +781,14 @@
                 <div class="form-row"><label>Designation *</label><input class="input" id="teamRole" required /></div>
               </div>
               <div class="form-row">
-                <label>Member Photo (URL / Path or Compressed Upload)</label>
+                <label>Member Photo (Any Image File, URL, or Path)</label>
                 <input type="file" id="pickTeamPhoto" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevTeamPhoto" class="thumb-preview" src="logo.png" alt="Member" onerror="this.src='logo.png'" />
-                  <input type="text" class="url-inline-input" id="teamPhotoData" placeholder="e.g. zarif.jpg or https://..." />
+                  <img id="prevTeamPhoto" class="thumb-preview" src="logo.png" alt="Member" onerror="this.style.opacity='0.35'" />
+                  <input type="text" class="url-inline-input" id="teamPhotoData" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnTeamPhoto">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearTeamPhoto">Clear</button>
-                  <span class="upload-meta" id="lblTeamPhoto">Lightweight image helper</span>
+                  <span class="upload-meta" id="lblTeamPhoto">All image types supported</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary" id="teamSaveBtn">Save Member</button>
@@ -965,7 +980,7 @@
         showcaseTitle: "Rooted in Empathy, Driven by Youth",
         showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
         showcaseImage: "gallery1.jpg",
-        copyright: "© 2026 Shikhor Foundation. All rights reserved."
+        copyright: "© 2026 Shikhor Foundation — Together For A Better Tomorrow"
       },
       stats: {
         label1: "Core Team Members",
@@ -1070,10 +1085,15 @@
       }[m]));
     }
 
+    // Accepts ANY image reference: data:image/* base64, http(s) URLs, blob URLs, or relative/local file paths
     function isValidImageRef(val) {
       const s = String(val || "").trim();
       if (!s) return true;
-      return /^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,|\.?\/?[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif|svg))$/i.test(s);
+      if (/^data:image\/[a-zA-Z0-9.+-]+;base64,/i.test(s)) return true;
+      if (/^(https?:\/\/|blob:)/i.test(s)) return true;
+      if (/^[a-zA-Z0-9_./\\-]+\.(png|jpe?g|webp|gif|svg|bmp|ico|avif|heic|heif)$/i.test(s)) return true;
+      if (/^[a-zA-Z0-9_.-]+$/i.test(s) && s.length < 180) return true;
+      return false;
     }
 
     function openIdb() {
@@ -1209,7 +1229,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
       } catch (_) {
-        showToast("Saved in IndexedDB (localStorage quota full — use image URLs).");
+        showToast("Saved in IndexedDB (large images stored safely in IndexedDB).");
       }
       refreshAll();
       if (opts.syncSheet) {
@@ -1225,32 +1245,48 @@
       }
     }
 
-    function compressImageFile(file, maxSize = 420, quality = 0.68) {
+    // Handles ANY image format (JPEG, PNG, WebP, GIF, SVG, AVIF, BMP, etc.) while preserving transparency for PNG/WebP/GIF/SVG
+    function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
       return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("No file"));
+        const mime = String(file.type || "").toLowerCase();
+        const isVectorOrAnimated = /svg|gif/.test(mime) || /\.(svg|gif)$/i.test(file.name || "");
+
         const reader = new FileReader();
         reader.onload = () => {
+          const rawDataUrl = String(reader.result || "");
+          if (isVectorOrAnimated) {
+            resolve(rawDataUrl);
+            return;
+          }
+
           const img = new Image();
           img.onload = () => {
             let { width: w, height: h } = img;
             if (w > maxSize || h > maxSize) {
-              if (w >= h) { h = Math.round((h * maxSize) / w); w = maxSize; }
-              else { w = Math.round((w * maxSize) / h); h = maxSize; }
+              if (w >= h) { h = Math.max(1, Math.round((h * maxSize) / w)); w = maxSize; }
+              else { w = Math.max(1, Math.round((w * maxSize) / h)); h = maxSize; }
             }
             const canvas = document.createElement("canvas");
             canvas.width = w;
             canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const hasAlpha = /png|webp|avif/.test(mime);
+            const outMime = hasAlpha ? "image/webp" : "image/jpeg";
+            const outUrl = canvas.toDataURL(outMime, quality);
+            resolve(outUrl.startsWith("data:image/") ? outUrl : rawDataUrl);
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = () => resolve(rawDataUrl);
+          img.src = rawDataUrl;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, maxSize = 420 }) {
+    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, maxSize = 600 }) {
       const fileEl = document.getElementById(fileInputId);
       const btnEl = document.getElementById(btnId);
       const clearEl = clearBtnId ? document.getElementById(clearBtnId) : null;
@@ -1261,12 +1297,18 @@
       btnEl.addEventListener("click", () => fileEl.click());
       urlEl.addEventListener("input", () => {
         const v = urlEl.value.trim();
-        prevEl.src = v || "logo.png";
+        if (v) {
+          prevEl.style.opacity = "1";
+          prevEl.src = v;
+        } else {
+          prevEl.style.opacity = "0.35";
+          prevEl.src = "logo.png";
+        }
         if (!isValidImageRef(v)) {
-          lblEl.textContent = "Invalid URL/path format";
+          lblEl.textContent = "Check image URL/path";
           lblEl.style.color = "#9B2C2C";
         } else {
-          lblEl.textContent = v ? "Image ref ready" : "Empty";
+          lblEl.textContent = v ? "Image ready" : "Empty";
           lblEl.style.color = "";
         }
       });
@@ -1274,16 +1316,20 @@
       fileEl.addEventListener("change", async () => {
         const file = fileEl.files && fileEl.files[0];
         if (!file) return;
-        lblEl.textContent = "Compressing...";
+        lblEl.textContent = "Processing image...";
+        lblEl.style.color = "#76543D";
         try {
-          const dataUrl = await compressImageFile(file, maxSize, 0.68);
+          const dataUrl = await processUploadedImageFile(file, maxSize, 0.78);
           urlEl.value = dataUrl;
+          prevEl.style.opacity = "1";
           prevEl.src = dataUrl;
-          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
-          lblEl.textContent = `Compressed (~${kb} KB)${kb > 80 ? " — URL recommended for Sheet" : ""}`;
-          lblEl.style.color = kb > 80 ? "#9B2C2C" : "#256341";
+          const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+          lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB)`;
+          lblEl.style.color = "#256341";
+          showToast(`Image attached (${file.name || "uploaded"})`);
         } catch (_) {
-          lblEl.textContent = "Compression failed";
+          lblEl.textContent = "Could not read image file";
+          lblEl.style.color = "#9B2C2C";
         }
         fileEl.value = "";
       });
@@ -1291,6 +1337,7 @@
       if (clearEl) {
         clearEl.addEventListener("click", () => {
           urlEl.value = "";
+          prevEl.style.opacity = "0.35";
           prevEl.src = "logo.png";
           lblEl.textContent = "Cleared";
           lblEl.style.color = "";
@@ -1444,21 +1491,24 @@
       renderFaq();
     }
 
-    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 300 });
-    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 420 });
-    setupImageHelper({ fileInputId: "pickNoticeImg", btnId: "btnNoticeImg", clearBtnId: "btnClearNoticeImg", urlInputId: "noticeImageData", previewId: "prevNoticeImg", labelId: "lblNoticeImg", maxSize: 480 });
-    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 520 });
-    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 480 });
-    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", maxSize: 360 });
+    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", clearBtnId: "btnClearHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 400 });
+    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", clearBtnId: "btnClearFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 550 });
+    setupImageHelper({ fileInputId: "pickNoticeImg", btnId: "btnNoticeImg", clearBtnId: "btnClearNoticeImg", urlInputId: "noticeImageData", previewId: "prevNoticeImg", labelId: "lblNoticeImg", maxSize: 640 });
+    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", clearBtnId: "btnClearShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 700 });
+    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", clearBtnId: "btnClearGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 700 });
+    setupImageHelper({ fileInputId: "pickProjImg", btnId: "btnProjImg", clearBtnId: "btnClearProjImg", urlInputId: "projImg", previewId: "prevProjImg", labelId: "lblProjImg", maxSize: 640 });
+    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", maxSize: 480 });
 
     document.getElementById("heroForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const logoVal = document.getElementById("sHeroLogo").value.trim() || "logo.png";
+      if (!isValidImageRef(logoVal)) { showMsg("msgHero", "Please provide a valid logo image or URL.", "err"); return; }
       cmsData.site.brandName = document.getElementById("sBrandName").value.trim();
       cmsData.site.tagline = document.getElementById("sTagline").value.trim();
       cmsData.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
       cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
       cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
-      cmsData.site.heroLogo = document.getElementById("sHeroLogo").value.trim() || "logo.png";
+      cmsData.site.heroLogo = logoVal;
       await saveCms({ syncSheet: true, sector: "Hero & Brand", changeType: "UPDATED", details: "Updated Hero & Brand" });
       showMsg("msgHero", "Saved Hero & Brand and synced to Google Sheet.");
     });
@@ -1488,9 +1538,11 @@
 
     document.getElementById("founderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const photoVal = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
+      if (!isValidImageRef(photoVal)) { showMsg("msgFounder", "Please provide a valid photo or URL.", "err"); return; }
       cmsData.founder.name = document.getElementById("fName").value.trim();
       cmsData.founder.role = document.getElementById("fRole").value.trim();
-      cmsData.founder.photo = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
+      cmsData.founder.photo = photoVal;
       cmsData.founder.heading = document.getElementById("fHeading").value.trim();
       cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
       cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
@@ -1591,6 +1643,7 @@
       document.getElementById("noticeBody").value = n.body;
       document.getElementById("noticeImageData").value = n.image || "";
       document.getElementById("prevNoticeImg").src = n.image || "logo.png";
+      document.getElementById("prevNoticeImg").style.opacity = n.image ? "1" : "0.35";
     };
     window.delNotice = async (id) => {
       const target = cmsData.notices.find((x) => x.id === id);
@@ -1606,7 +1659,7 @@
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
       const image = document.getElementById("noticeImageData").value.trim();
-      if (!isValidImageRef(image)) { showMsg("msgNotice", "Invalid image URL/path.", "err"); return; }
+      if (!isValidImageRef(image)) { showMsg("msgNotice", "Please provide a valid image or URL/path.", "err"); return; }
 
       if (editId) {
         const n = cmsData.notices.find((x) => x.id === editId);
@@ -1616,6 +1669,8 @@
       }
       document.getElementById("noticeEditId").value = "";
       document.getElementById("prevNoticeImg").src = "logo.png";
+      document.getElementById("prevNoticeImg").style.opacity = "0.35";
+      document.getElementById("lblNoticeImg").textContent = "No image";
       e.target.reset();
       await saveCms({ syncSheet: true, sector: "Notice_News", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Published"} [${category}] notice "${title}" (Ref: ${noticeNo})` });
       showMsg("msgNotice", "Notice saved and synced to Notice_News & Audit_Logs.");
@@ -1623,11 +1678,13 @@
 
     document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const imgVal = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
+      if (!isValidImageRef(imgVal)) { showMsg("msgShowcase", "Please provide a valid image or URL/path.", "err"); return; }
       cmsData.site.showcaseHeading = document.getElementById("shHeading").value.trim();
       cmsData.site.showcaseSub = document.getElementById("shSub").value.trim();
       cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
       cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
-      cmsData.site.showcaseImage = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
+      cmsData.site.showcaseImage = imgVal;
       await saveCms({ syncSheet: true, sector: "Field Showcase", changeType: "UPDATED", details: "Updated Field Showcase" });
       showMsg("msgShowcase", "Saved Field Showcase.");
     });
@@ -1655,6 +1712,7 @@
       document.getElementById("galDate").value = g.date || "";
       document.getElementById("galImage").value = g.image || "";
       document.getElementById("prevGalleryImg").src = g.image || "logo.png";
+      document.getElementById("prevGalleryImg").style.opacity = g.image ? "1" : "0.35";
     };
     window.delGallery = async (id) => {
       cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
@@ -1667,7 +1725,7 @@
       const category = document.getElementById("galCategory").value.trim() || "Event";
       const date = document.getElementById("galDate").value.trim() || nowStamp();
       const image = document.getElementById("galImage").value.trim();
-      if (!isValidImageRef(image)) { showMsg("msgGallery", "Invalid image URL/path.", "err"); return; }
+      if (!isValidImageRef(image)) { showMsg("msgGallery", "Please provide a valid image or URL/path.", "err"); return; }
 
       if (editId) {
         const g = cmsData.gallery.find((x) => x.id === editId);
@@ -1676,6 +1734,8 @@
         cmsData.gallery.push({ id: "GAL-" + Date.now(), title, category, date, image, status: "Active" });
       }
       document.getElementById("galEditId").value = "";
+      document.getElementById("prevGalleryImg").src = "logo.png";
+      document.getElementById("prevGalleryImg").style.opacity = "0.35";
       e.target.reset();
       await saveCms({ syncSheet: true, sector: "Gallery", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} gallery item: ${title}` });
       showMsg("msgGallery", "Saved gallery item & synced to Gallery sheet.");
@@ -1684,10 +1744,13 @@
     function renderProjects() {
       document.getElementById("listProj").innerHTML = cmsData.projects.map((p) => `
         <div class="list-row">
-          <div>
-            <strong>${esc(p.title)}</strong> <span class="cat-pill">${esc(p.status || "Active")}</span>
-            <div style="font-size:0.82rem;color:var(--muted);">${esc(p.category || "")} • ${esc(p.location || "")} • ${esc(p.beneficiaries || "")}</div>
-            <div style="font-size:0.85rem;margin-top:4px;">${esc(p.desc)}</div>
+          <div class="row-left">
+            ${p.image ? `<img class="row-avatar" src="${esc(p.image)}" alt="" onerror="this.style.display='none'" />` : ""}
+            <div>
+              <strong>${esc(p.title)}</strong> <span class="cat-pill">${esc(p.status || "Active")}</span>
+              <div style="font-size:0.82rem;color:var(--muted);">${esc(p.category || "")} • ${esc(p.location || "")} • ${esc(p.beneficiaries || "")}</div>
+              <div style="font-size:0.85rem;margin-top:4px;">${esc(p.desc)}</div>
+            </div>
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="editProj('${p.id}')">Edit</button>
@@ -1707,6 +1770,8 @@
       document.getElementById("projLoc").value = p.location || "";
       document.getElementById("projDate").value = p.date || "";
       document.getElementById("projImg").value = p.image || "";
+      document.getElementById("prevProjImg").src = p.image || "logo.png";
+      document.getElementById("prevProjImg").style.opacity = p.image ? "1" : "0.35";
       document.getElementById("projDesc").value = p.desc;
     };
     window.delProj = async (id) => {
@@ -1715,6 +1780,8 @@
     };
     document.getElementById("projectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const image = document.getElementById("projImg").value.trim();
+      if (!isValidImageRef(image)) { showMsg("msgProj", "Please provide a valid image or URL/path.", "err"); return; }
       const editId = document.getElementById("projEditId").value;
       const obj = {
         id: editId || ("prj-" + Date.now()),
@@ -1724,7 +1791,7 @@
         beneficiaries: document.getElementById("projBen").value.trim(),
         location: document.getElementById("projLoc").value.trim(),
         date: document.getElementById("projDate").value.trim() || nowStamp(),
-        image: document.getElementById("projImg").value.trim(),
+        image,
         desc: document.getElementById("projDesc").value.trim()
       };
       if (editId) {
@@ -1732,6 +1799,8 @@
         if (idx >= 0) cmsData.projects[idx] = obj;
       } else cmsData.projects.push(obj);
       document.getElementById("projEditId").value = "";
+      document.getElementById("prevProjImg").src = "logo.png";
+      document.getElementById("prevProjImg").style.opacity = "0.35";
       e.target.reset();
       await saveCms({ syncSheet: true, sector: "Group_Work", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} project: ${obj.title}` });
       showMsg("msgProj", "Saved project & synced to Group_Work sheet.");
@@ -1782,7 +1851,7 @@
       document.getElementById("listTeam").innerHTML = list.map((m) => `
         <div class="list-row">
           <div class="row-left">
-            <img class="row-avatar" src="${esc(m.photo || "logo.png")}" alt="" onerror="this.src='logo.png'" />
+            <img class="row-avatar" src="${esc(m.photo || "logo.png")}" alt="" onerror="this.style.opacity='0.35'" />
             <div><strong>${esc(m.name)}</strong><div style="font-size:0.83rem;color:var(--muted);">${esc(m.role)}</div></div>
           </div>
           <div style="display:flex;gap:6px;">
@@ -1801,6 +1870,7 @@
       document.getElementById("teamRole").value = m.role;
       document.getElementById("teamPhotoData").value = m.photo || "";
       document.getElementById("prevTeamPhoto").src = m.photo || "logo.png";
+      document.getElementById("prevTeamPhoto").style.opacity = m.photo ? "1" : "0.35";
     };
     window.delTeam = async (id) => {
       const m = cmsData.team.find((x) => x.id === id);
@@ -1813,7 +1883,7 @@
       const name = document.getElementById("teamName").value.trim();
       const role = document.getElementById("teamRole").value.trim();
       const photo = document.getElementById("teamPhotoData").value.trim() || "logo.png";
-      if (!isValidImageRef(photo)) { showMsg("msgTeam", "Invalid photo URL/path.", "err"); return; }
+      if (!isValidImageRef(photo)) { showMsg("msgTeam", "Please provide a valid photo or URL/path.", "err"); return; }
 
       if (editId) {
         const m = cmsData.team.find((x) => x.id === editId);
@@ -1821,6 +1891,7 @@
       } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo, status: "Active" });
       document.getElementById("teamEditId").value = "";
       document.getElementById("prevTeamPhoto").src = "logo.png";
+      document.getElementById("prevTeamPhoto").style.opacity = "0.35";
       e.target.reset();
       await saveCms({ syncSheet: true, sector: "Team_Panel", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} team member: ${name}` });
       showMsg("msgTeam", "Saved team member & synced to Team_Panel.");
