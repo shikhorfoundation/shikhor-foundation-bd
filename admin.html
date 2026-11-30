@@ -72,13 +72,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(59, 39, 28, 0.12);
     }
-    .login-brand-ring img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-    }
+    .login-brand-ring img { width: 52px; height: 52px; object-fit: contain; }
 
     .topbar {
       position: sticky;
@@ -93,13 +88,8 @@
       flex-wrap: wrap;
       gap: 12px;
       border-bottom: 1px solid rgba(229, 194, 149, 0.25);
-      box-shadow: 0 8px 24px rgba(24, 14, 9, 0.18);
     }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
     .topbar-logo {
       width: 38px;
       height: 38px;
@@ -115,7 +105,6 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
     }
 
     .workspace {
@@ -143,87 +132,72 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 13px;
-      margin-bottom: 6px;
+      padding: 9px 12px;
+      margin-bottom: 5px;
       border-radius: 11px;
       border: 1px solid transparent;
       background: rgba(255, 255, 255, 0.03);
       color: var(--sand-beige);
       font-weight: 600;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .folder-btn:hover {
-      background: rgba(229, 194, 149, 0.12);
-      color: var(--white);
-      transform: translateX(2px);
-    }
+    .folder-btn:hover { background: rgba(229, 194, 149, 0.12); color: var(--white); }
     .folder-btn.active {
       background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown));
       color: var(--white);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
     .f-pill {
       background: rgba(0, 0, 0, 0.24);
       color: var(--gold-soft);
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
-
-    .sidebar-foot {
-      margin-top: 20px;
-      padding: 14px 12px;
+    .sidebar-cloud-box {
+      margin-top: 16px;
+      padding: 13px 12px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(229, 194, 149, 0.16);
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(229, 194, 149, 0.2);
       font-size: 0.78rem;
+      line-height: 1.45;
     }
-    .meter-track {
-      height: 6px;
+    .cloud-tag {
+      display: inline-block;
+      background: rgba(229, 194, 149, 0.18);
+      color: var(--gold-soft);
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      margin: 7px 0 4px;
-    }
-    .meter-fill {
-      height: 100%;
-      width: 15%;
-      background: linear-gradient(90deg, var(--gold-soft), var(--warm-clay));
-      transition: width 0.3s ease;
+      font-size: 0.69rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .main-pane {
-      padding: 26px;
-      max-width: 1160px;
-      width: 100%;
-    }
+    .main-pane { padding: 26px; max-width: 1160px; width: 100%; }
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       margin-bottom: 20px;
     }
     .mini-stat {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 0 6px 18px rgba(59, 39, 28, 0.05);
+      padding: 13px 14px;
     }
     .mini-stat span {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
     .mini-stat strong {
       font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       color: var(--deep-brown);
     }
 
@@ -239,27 +213,39 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .search-box {
-      max-width: 240px;
+    .filter-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .search-box, .filter-select {
       padding: 8px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--cream);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+    }
+
+    .private-notice-box {
+      background: #FAF5EC;
+      border: 1.5px solid var(--warm-clay);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .private-badge {
+      display: inline-block;
+      background: var(--deep-brown);
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
     }
 
     .form-row { margin-bottom: 14px; }
-    .form-row label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.86rem;
-      margin-bottom: 6px;
-      color: var(--deep-brown);
-    }
+    .form-row label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 6px; color: var(--deep-brown); }
     .input, .select, .textarea {
       width: 100%;
       padding: 10px 13px;
@@ -269,7 +255,6 @@
       font-size: 0.93rem;
       background: #FCFBF8;
       color: var(--ink);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
@@ -290,15 +275,13 @@
       cursor: pointer;
       font-size: 0.87rem;
       text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(59, 39, 28, 0.14); }
+    .btn:hover { transform: translateY(-1px); }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
     .btn-accent { background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown)); color: var(--white); }
     .btn-danger { background: #9B2C2C; color: var(--white); }
     .btn-outline { background: var(--white); border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
-    .btn-outline:hover { background: var(--cream); }
 
     .upload-box {
       display: flex;
@@ -317,9 +300,17 @@
       object-fit: cover;
       border: 2px solid var(--warm-clay);
       background: var(--white);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     }
-    .upload-meta { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .upload-meta { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .url-inline-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.84rem;
+    }
 
     .folder-panel { display: none; }
     .folder-panel.active { display: block; animation: panelIn 0.24s ease; }
@@ -329,6 +320,7 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .list-row {
       display: flex;
       align-items: center;
@@ -340,9 +332,7 @@
       margin-bottom: 10px;
       background: #FCFBF8;
       flex-wrap: wrap;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .list-row:hover { border-color: var(--warm-clay); transform: translateX(2px); }
     .row-left { display: flex; align-items: center; gap: 12px; }
     .row-avatar {
       width: 44px;
@@ -352,6 +342,27 @@
       border: 2px solid var(--warm-clay);
       background: var(--white);
     }
+    .cat-pill {
+      display: inline-block;
+      background: var(--sand-beige);
+      color: var(--deep-brown);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table.live-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: var(--white); }
+    table.live-tbl th, table.live-tbl td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.live-tbl th { background: var(--cream); color: var(--deep-brown); font-weight: 700; }
+
     .msg {
       margin-top: 12px;
       padding: 10px 14px;
@@ -375,7 +386,6 @@
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -383,8 +393,9 @@
     }
     .toast-bar.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1050px) {
       .summary-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .workspace { grid-template-columns: 1fr; }
@@ -395,7 +406,7 @@
         flex-wrap: wrap;
         gap: 6px;
       }
-      .sidebar-title, .sidebar-foot { display: none; }
+      .sidebar-title, .sidebar-cloud-box { display: none; }
       .folder-btn { width: auto; margin-bottom: 0; }
       .grid-2, .summary-strip { grid-template-columns: 1fr; }
     }
@@ -405,9 +416,7 @@
   <div id="loginBox" class="login-shell">
     <div class="login-card">
       <div style="text-align:center;margin-bottom:20px;">
-        <div class="login-brand-ring">
-          <img src="logo.png" alt="Shikhor Foundation" />
-        </div>
+        <div class="login-brand-ring"><img src="logo.png" alt="Shikhor Foundation" /></div>
         <h1 style="font-size:1.55rem;margin-bottom:4px;">Shikhor Admin Studio</h1>
         <p style="margin:0;color:var(--muted);font-size:0.86rem;">Enter your Admin Username &amp; Password manually</p>
       </div>
@@ -431,7 +440,7 @@
       <div class="topbar-left">
         <img class="topbar-logo" src="logo.png" alt="Logo" />
         <div>
-          <strong style="font-family:'Playfair Display',serif;font-size:1.08rem;letter-spacing:0.02em;">SHIKHOR ADMIN STUDIO</strong>
+          <strong style="font-family:'Playfair Display',serif;font-size:1.08rem;">SHIKHOR ADMIN STUDIO</strong>
           <div id="whoAmI" style="font-size:0.8rem;color:var(--gold-soft);"></div>
         </div>
       </div>
@@ -439,6 +448,8 @@
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <span id="roleTag" class="badge"></span>
         <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Preview Live Site</a>
+        <button type="button" id="syncToSheetBtn" class="btn btn-accent btn-sm">Sync All to Sheet</button>
+        <button type="button" id="loadFromSheetBtn" class="btn btn-outline btn-sm">Load from Sheet</button>
         <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export JSON</button>
         <button type="button" id="importJsonBtn" class="btn btn-outline btn-sm">Import JSON</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
@@ -449,40 +460,40 @@
 
     <div class="workspace">
       <aside class="sidebar">
-        <div class="sidebar-title">Website Folders</div>
+        <div class="sidebar-title">Website &amp; Sheet Folders</div>
         <button type="button" class="folder-btn active" data-folder="f-hero"><span>1. Hero &amp; Brand</span><span class="f-pill">UI</span></button>
         <button type="button" class="folder-btn" data-folder="f-stats"><span>2. Stats Counters</span><span class="f-pill">4</span></button>
         <button type="button" class="folder-btn" data-folder="f-about"><span>3. About &amp; Mission</span><span class="f-pill">TXT</span></button>
         <button type="button" class="folder-btn" data-folder="f-founder"><span>4. Founder's Note</span><span class="f-pill">NOTE</span></button>
         <button type="button" class="folder-btn" data-folder="f-initiatives"><span>5. Initiatives</span><span class="f-pill" id="badgeInit">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices</span><span class="f-pill" id="badgeNotice">2</span></button>
-        <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field Showcase</span><span class="f-pill">IMG</span></button>
-        <button type="button" class="folder-btn" data-folder="f-volunteers"><span>8. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-team"><span>9. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
-        <button type="button" class="folder-btn" data-folder="f-donate"><span>10. Donate &amp; Perks</span><span class="f-pill">৳</span></button>
-        <button type="button" class="folder-btn" data-folder="f-contact"><span>11. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
-        <button type="button" class="folder-btn" data-folder="f-logs"><span>12. Sheet Activity Log</span><span class="f-pill">LOG</span></button>
+        <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices</span><span class="f-pill" id="badgeNotice">3</span></button>
+        <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field &amp; Gallery</span><span class="f-pill" id="badgeGallery">1</span></button>
+        <button type="button" class="folder-btn" data-folder="f-projects"><span>8. Group Work</span><span class="f-pill" id="badgeProj">0</span></button>
+        <button type="button" class="folder-btn" data-folder="f-volunteers"><span>9. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
+        <button type="button" class="folder-btn" data-folder="f-team"><span>10. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
+        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Funding</span><span class="f-pill" id="badgeFund">0</span></button>
+        <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
+        <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Sheet &amp; Live Tables</span><span class="f-pill">LOG</span></button>
 
-        <div class="sidebar-foot">
-          <div><strong>Browser Storage</strong></div>
-          <div class="meter-track"><div class="meter-fill" id="storageMeterFill"></div></div>
-          <div id="storageMeterText" style="color:var(--sand-beige);">Calculating...</div>
+        <div class="sidebar-cloud-box">
+          <div class="cloud-tag">INDEXEDDB + SHEET SYNC</div>
+          <div>Uses <code>IndexedDB</code> + <code>localStorage</code> for large local backups and syncs clean URLs/data to Google Sheets.</div>
         </div>
       </aside>
 
       <main class="main-pane">
         <div class="summary-strip">
           <div class="mini-stat"><span>Team Roster</span><strong id="sumTeam">14</strong></div>
-          <div class="mini-stat"><span>Active Notices</span><strong id="sumNotices">2</strong></div>
+          <div class="mini-stat"><span>Notices</span><strong id="sumNotices">3</strong></div>
           <div class="mini-stat"><span>Initiatives</span><strong id="sumInit">3</strong></div>
-          <div class="mini-stat"><span>Chat FAQs</span><strong id="sumFaq">3</strong></div>
+          <div class="mini-stat"><span>Gallery Items</span><strong id="sumGallery">1</strong></div>
+          <div class="mini-stat"><span>Funding Entries</span><strong id="sumFund">0</strong></div>
         </div>
 
         <section id="f-hero" class="folder-panel active">
           <div class="card">
             <h2>1. Hero, Brand &amp; Form Links</h2>
             <form id="heroForm">
-              <input type="hidden" id="sHeroLogo" />
               <div class="grid-2">
                 <div class="form-row"><label>Organization Name</label><input class="input" id="sBrandName" required /></div>
                 <div class="form-row"><label>Tagline</label><input class="input" id="sTagline" required /></div>
@@ -493,12 +504,13 @@
               </div>
               <div class="form-row"><label>Hero Subtitle</label><textarea class="textarea" rows="2" id="sHeroSubtitle" required></textarea></div>
               <div class="form-row">
-                <label>Foundation Logo (Any file name)</label>
+                <label>Foundation Logo (URL / Path or Compressed Upload)</label>
                 <input type="file" id="pickHeroLogo" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevHeroLogo" class="thumb-preview" src="logo.png" alt="Logo" />
+                  <img id="prevHeroLogo" class="thumb-preview" src="logo.png" alt="Logo" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="sHeroLogo" placeholder="e.g. logo.png or https://..." />
                   <button type="button" class="btn btn-accent btn-sm" id="btnHeroLogo">Upload Image</button>
-                  <span class="upload-meta" id="lblHeroLogo">Default logo.png active</span>
+                  <span class="upload-meta" id="lblHeroLogo">Ready</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Hero &amp; Brand</button>
@@ -548,18 +560,18 @@
           <div class="card">
             <h2>4. Founder's Note</h2>
             <form id="founderForm">
-              <input type="hidden" id="fPhoto" />
               <div class="grid-2">
                 <div class="form-row"><label>Founder Name</label><input class="input" id="fName" required /></div>
                 <div class="form-row"><label>Role Pill Text</label><input class="input" id="fRole" required /></div>
               </div>
               <div class="form-row">
-                <label>Founder Photo (Any file name)</label>
+                <label>Founder Photo (URL / Path or Compressed Upload)</label>
                 <input type="file" id="pickFounderPhoto" accept="image/*" style="display:none;" />
                 <div class="upload-box">
                   <img id="prevFounderPhoto" class="thumb-preview" src="zarif.jpg" alt="Founder" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="fPhoto" placeholder="e.g. zarif.jpg or https://..." />
                   <button type="button" class="btn btn-accent btn-sm" id="btnFounderPhoto">Upload Image</button>
-                  <span class="upload-meta" id="lblFounderPhoto">Photo ready</span>
+                  <span class="upload-meta" id="lblFounderPhoto">Ready</span>
                 </div>
               </div>
               <div class="form-row"><label>Speech Heading</label><input class="input" id="fHeading" required /></div>
@@ -588,33 +600,65 @@
 
         <section id="f-notices" class="folder-panel">
           <div class="card">
-            <h2>6. Notices (Create / Edit / Reorder / Delete)</h2>
+            <h2>6. Notices (Category, Create / Edit / Reorder / Delete)</h2>
             <form id="noticeForm">
               <input type="hidden" id="noticeEditId" />
-              <input type="hidden" id="noticeImageData" />
-              <div class="grid-2">
-                <div class="form-row"><label>Title *</label><input class="input" id="noticeTitle" required /></div>
-                <div class="form-row"><label>Date *</label><input class="input" id="noticeDate" required /></div>
+              <div class="private-notice-box">
+                <div class="form-row" style="margin-bottom:4px;">
+                  <label for="noticeNo">
+                    Notice Number / Serial No. (নোটিশ নং) *
+                    <span class="private-badge">PRIVATE — NOT SHOWN ON WEBSITE</span>
+                  </label>
+                  <input class="input" id="noticeNo" placeholder="e.g. SF/MKD/16/Nov/2026/01" required />
+                </div>
+                <small style="color:var(--muted);">
+                  এই নোটিশ নম্বরটি ওয়েবসাইটে পাবলিক হবে না; সেভ করলে নোটিশটি <strong>Notice_News</strong> ও <strong>Audit_Logs</strong> শিটে সিঙ্ক হবে।
+                </small>
               </div>
-              <div class="form-row"><label>Body *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
+              <div class="grid-3">
+                <div class="form-row"><label>Title / Subject *</label><input class="input" id="noticeTitle" required /></div>
+                <div class="form-row">
+                  <label>Category *</label>
+                  <select class="select" id="noticeCategory">
+                    <option value="Notice">Notice</option>
+                    <option value="Event">Event</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Appointment">Appointment</option>
+                    <option value="Order">Order</option>
+                  </select>
+                </div>
+                <div class="form-row"><label>Issued Date *</label><input class="input" id="noticeDate" required /></div>
+              </div>
+              <div class="form-row"><label>Body / Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
               <div class="form-row">
-                <label>Notice Image (Optional, any file name)</label>
+                <label>Notice Image (Optional URL / Path or Upload)</label>
                 <input type="file" id="pickNoticeImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" />
+                  <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="noticeImageData" placeholder="e.g. notice1.jpg or https://..." />
                   <button type="button" class="btn btn-accent btn-sm" id="btnNoticeImg">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearNoticeImg">Clear</button>
                   <span class="upload-meta" id="lblNoticeImg">No image</span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save Notice</button>
+              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Record Notice</button>
               <div id="msgNotice" class="msg"></div>
             </form>
           </div>
           <div class="card">
             <div class="card-head-row">
               <h3 style="margin:0;">All Notices</h3>
-              <input type="text" class="search-box" id="searchNoticeInput" placeholder="Search notices..." />
+              <div class="filter-controls">
+                <select class="filter-select" id="filterNoticeCategory">
+                  <option value="">All Categories</option>
+                  <option value="Notice">Notice</option>
+                  <option value="Event">Event</option>
+                  <option value="Urgent">Urgent</option>
+                  <option value="Appointment">Appointment</option>
+                  <option value="Order">Order</option>
+                </select>
+                <input type="text" class="search-box" id="searchNoticeInput" placeholder="Search notices..." />
+              </div>
             </div>
             <div id="listNotice"></div>
           </div>
@@ -622,33 +666,82 @@
 
         <section id="f-showcase" class="folder-panel">
           <div class="card">
-            <h2>7. Field Showcase Section</h2>
+            <h2>7. Field Showcase &amp; Gallery</h2>
             <form id="showcaseForm">
-              <input type="hidden" id="shImgData" />
               <div class="grid-2">
                 <div class="form-row"><label>Section Heading</label><input class="input" id="shHeading" required /></div>
                 <div class="form-row"><label>Section Subtitle</label><input class="input" id="shSub" required /></div>
               </div>
-              <div class="form-row"><label>Card Title</label><input class="input" id="shTitle" required /></div>
-              <div class="form-row"><label>Card Description</label><textarea class="textarea" rows="3" id="shBody" required></textarea></div>
+              <div class="form-row"><label>Featured Card Title</label><input class="input" id="shTitle" required /></div>
+              <div class="form-row"><label>Featured Card Description</label><textarea class="textarea" rows="3" id="shBody" required></textarea></div>
               <div class="form-row">
-                <label>Showcase Photo (Any file name)</label>
+                <label>Featured Showcase Photo (URL / Path or Upload)</label>
                 <input type="file" id="pickShowcaseImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
                   <img id="prevShowcaseImg" class="thumb-preview" src="gallery1.jpg" alt="Showcase" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="shImgData" placeholder="e.g. gallery1.jpg or https://..." />
                   <button type="button" class="btn btn-accent btn-sm" id="btnShowcaseImg">Upload Image</button>
-                  <span class="upload-meta" id="lblShowcaseImg">Photo ready</span>
+                  <span class="upload-meta" id="lblShowcaseImg">Ready</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Showcase</button>
               <div id="msgShowcase" class="msg"></div>
             </form>
           </div>
+
+          <div class="card">
+            <h3>Gallery Items (Syncs to <code>Gallery</code> Sheet)</h3>
+            <form id="galleryForm">
+              <input type="hidden" id="galEditId" />
+              <div class="grid-3">
+                <div class="form-row"><label>Title / Caption *</label><input class="input" id="galTitle" required /></div>
+                <div class="form-row"><label>Category</label><input class="input" id="galCategory" value="Event" required /></div>
+                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 29 Nov 2026" /></div>
+              </div>
+              <div class="form-row">
+                <label>Image URL / Path or Upload *</label>
+                <input type="file" id="pickGalleryImg" accept="image/*" style="display:none;" />
+                <div class="upload-box">
+                  <img id="prevGalleryImg" class="thumb-preview" src="gallery1.jpg" alt="Gallery" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="galImage" placeholder="e.g. gallery1.jpg or https://..." required />
+                  <button type="button" class="btn btn-accent btn-sm" id="btnGalleryImg">Upload Image</button>
+                  <span class="upload-meta" id="lblGalleryImg">Lightweight image helper</span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Gallery Item</button>
+              <div id="msgGallery" class="msg"></div>
+            </form>
+            <div id="listGallery" style="margin-top:16px;"></div>
+          </div>
+        </section>
+
+        <section id="f-projects" class="folder-panel">
+          <div class="card">
+            <h2>8. Group Work / Projects (Syncs to <code>Group_Work</code> Sheet)</h2>
+            <form id="projectForm">
+              <input type="hidden" id="projEditId" />
+              <div class="grid-3">
+                <div class="form-row"><label>Project Title *</label><input class="input" id="projTitle" required /></div>
+                <div class="form-row"><label>Category</label><input class="input" id="projCategory" value="Relief & Care" required /></div>
+                <div class="form-row"><label>Status</label><input class="input" id="projStatus" value="Active" required /></div>
+              </div>
+              <div class="grid-3">
+                <div class="form-row"><label>Target Beneficiaries</label><input class="input" id="projBen" placeholder="e.g. 50+ Families" /></div>
+                <div class="form-row"><label>Location</label><input class="input" id="projLoc" placeholder="e.g. Dhaka, Bangladesh" /></div>
+                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 29 Nov 2026" /></div>
+              </div>
+              <div class="form-row"><label>Image URL / Path</label><input class="input" id="projImg" placeholder="e.g. project1.jpg" /></div>
+              <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="projDesc" required></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Group Work</button>
+              <div id="msgProj" class="msg"></div>
+            </form>
+          </div>
+          <div class="card"><h3>All Group Work Projects</h3><div id="listProj"></div></div>
         </section>
 
         <section id="f-volunteers" class="folder-panel">
           <div class="card">
-            <h2>8. Our Volunteers (Add / Edit / Delete)</h2>
+            <h2>9. Our Volunteers (Add / Edit / Delete)</h2>
             <form id="volListForm">
               <input type="hidden" id="volEditId" />
               <div class="grid-2">
@@ -665,25 +758,25 @@
 
         <section id="f-team" class="folder-panel">
           <div class="card">
-            <h2>9. Our People / Team (Add / Edit / Reorder / Delete)</h2>
+            <h2>10. Our People / Team (Syncs to <code>Team_Panel</code> Sheet)</h2>
             <form id="teamForm">
               <input type="hidden" id="teamEditId" />
-              <input type="hidden" id="teamPhotoData" />
               <div class="grid-2">
                 <div class="form-row"><label>Name *</label><input class="input" id="teamName" required /></div>
                 <div class="form-row"><label>Designation *</label><input class="input" id="teamRole" required /></div>
               </div>
               <div class="form-row">
-                <label>Member Photo (Pick any file from File Explorer)</label>
+                <label>Member Photo (URL / Path or Compressed Upload)</label>
                 <input type="file" id="pickTeamPhoto" accept="image/*" style="display:none;" />
                 <div class="upload-box">
-                  <img id="prevTeamPhoto" class="thumb-preview" src="logo.png" alt="Member" />
+                  <img id="prevTeamPhoto" class="thumb-preview" src="logo.png" alt="Member" onerror="this.src='logo.png'" />
+                  <input type="text" class="url-inline-input" id="teamPhotoData" placeholder="e.g. zarif.jpg or https://..." />
                   <button type="button" class="btn btn-accent btn-sm" id="btnTeamPhoto">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearTeamPhoto">Clear</button>
-                  <span class="upload-meta" id="lblTeamPhoto">No file picked</span>
+                  <span class="upload-meta" id="lblTeamPhoto">Lightweight image helper</span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="teamSaveBtn">Add Member</button>
+              <button type="submit" class="btn btn-primary" id="teamSaveBtn">Save Member</button>
               <div id="msgTeam" class="msg"></div>
             </form>
           </div>
@@ -698,7 +791,7 @@
 
         <section id="f-donate" class="folder-panel">
           <div class="card">
-            <h2>10. bKash &amp; Nagad Numbers</h2>
+            <h2>11. bKash, Nagad &amp; Funding Ledger (<code>Funding</code> Sheet)</h2>
             <form id="donateNumForm">
               <div class="grid-2">
                 <div class="form-row"><label>bKash Number</label><input class="input" id="setBkash" required /></div>
@@ -710,7 +803,31 @@
           </div>
 
           <div class="card">
-            <h2>Volunteer Facilities / Perks</h2>
+            <h3>Add Funding / Donation Record</h3>
+            <form id="fundingForm">
+              <input type="hidden" id="fundEditId" />
+              <div class="grid-3">
+                <div class="form-row"><label>Donor Name *</label><input class="input" id="fundDonor" required /></div>
+                <div class="form-row"><label>Donor Contact</label><input class="input" id="fundContact" /></div>
+                <div class="form-row"><label>Amount (BDT) *</label><input class="input" id="fundAmount" required /></div>
+              </div>
+              <div class="grid-3">
+                <div class="form-row"><label>Payment Method</label><input class="input" id="fundMethod" value="bKash" required /></div>
+                <div class="form-row"><label>Reference / TrxID</label><input class="input" id="fundTrx" /></div>
+                <div class="form-row"><label>Status</label><input class="input" id="fundStatus" value="Verified" required /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-row"><label>Purpose / Fund Category</label><input class="input" id="fundPurpose" value="General Relief" /></div>
+                <div class="form-row"><label>Remarks</label><input class="input" id="fundRemarks" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Funding Entry</button>
+              <div id="msgFund" class="msg"></div>
+            </form>
+            <div id="listFund" style="margin-top:16px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Volunteer Facilities / Perks</h3>
             <form id="perkForm">
               <input type="hidden" id="perkEditId" />
               <div class="form-row"><label>Facility Title *</label><input class="input" id="perkTitle" required /></div>
@@ -724,7 +841,7 @@
 
         <section id="f-contact" class="folder-panel">
           <div class="card">
-            <h2>11. Contact, Social &amp; Footer</h2>
+            <h2>12. Contact, Social &amp; Footer</h2>
             <form id="contactSetForm">
               <div class="grid-2">
                 <div class="form-row"><label>Official Email</label><input class="input" id="setEmail" required /></div>
@@ -741,7 +858,7 @@
           </div>
 
           <div class="card">
-            <h2>Left Chatbox Auto-Reply FAQs</h2>
+            <h3>Left Chatbox Auto-Reply FAQs</h3>
             <form id="faqForm">
               <input type="hidden" id="faqEditId" />
               <div class="form-row"><label>Question *</label><input class="input" id="faqQ" required /></div>
@@ -755,7 +872,10 @@
 
         <section id="f-logs" class="folder-panel">
           <div class="card">
-            <h2>12. Google Sheet Activity Log</h2>
+            <div class="card-head-row">
+              <h2 style="margin:0;">13. Manual Log &amp; Live Sheet Tables</h2>
+              <button type="button" id="refreshLiveTablesBtn" class="btn btn-accent btn-sm">Refresh Live Audit &amp; Funding Tables</button>
+            </div>
             <form id="activityForm">
               <div class="grid-2">
                 <div class="form-row"><label>Action Type</label><select class="select" name="actionType"><option>CREATE</option><option>UPDATE</option><option>DELETE</option><option>PUBLISH</option></select></div>
@@ -770,6 +890,20 @@
               <div id="msgAct" class="msg"></div>
             </form>
           </div>
+
+          <div class="card">
+            <h3>Live Google Sheet: <code>Audit_Logs</code></h3>
+            <div id="liveAuditTableWrap" class="table-wrap">
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh Live Audit &amp; Funding Tables" to load latest rows from Google Sheet.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Google Sheet: <code>Funding</code></h3>
+            <div id="liveFundingTableWrap" class="table-wrap">
+              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh Live Audit &amp; Funding Tables" to load latest funding rows from Google Sheet.</div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -782,6 +916,8 @@
     const SHEETS_SHARED_SECRET = "";
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
+    const IDB_NAME = "ShikhorStudioDB";
+    const IDB_STORE = "cmsStore";
 
     const ADMIN_ACCOUNTS = {
       "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
@@ -841,9 +977,46 @@
         { id: "in-3", title: "Humanitarian Support", desc: "Coordinating dignified assistance for families during seasonal and local hardship." }
       ],
       notices: [
-        { id: "nt-1", date: "November 2026", title: "Volunteer Recruitment Open", body: "Youth across Bangladesh are invited to apply as volunteers through our official registration form.", image: "" },
-        { id: "nt-2", date: "November 2026", title: "Community & Environmental Drives", body: "Upcoming grassroots initiatives focus on education support, local cleanliness, and green stewardship.", image: "" }
+        {
+          id: "nt-11nov-vp",
+          noticeNo: "SF/AMD/11/Nov/2026/01",
+          category: "Appointment",
+          date: "11/11/2026",
+          title: "New V.P. Appointment",
+          body: "Official notice regarding the appointment of a new Vice President. Issued by Administration Dept. to All Dept.",
+          image: ""
+        },
+        {
+          id: "nt-13nov-launch",
+          noticeNo: "SF/MKD/13/Nov/2026/01",
+          category: "Event",
+          date: "13/11/2026",
+          title: "Launch of the Shikhor Foundation Website",
+          body: "Official launch announcement of the Shikhor Foundation website. Issued by Marketing Dept. to All Dept.",
+          image: ""
+        },
+        {
+          id: "nt-16nov-signin",
+          noticeNo: "SF/MKD/16/Nov/2026/01",
+          category: "Order",
+          date: "16/11/2026",
+          title: "Mandatory Website Sign-In or Sign-Up",
+          body: "Order for all members to complete mandatory website Sign-In or Sign-Up. Issued by Marketing Dept. to All Member.",
+          image: ""
+        }
       ],
+      gallery: [
+        {
+          id: "GAL-001",
+          title: "Winter Relief Blanket Distribution Drive",
+          category: "Event",
+          date: "26 Nov 2026, 18:45:16",
+          image: "gallery1.jpg",
+          status: "Active"
+        }
+      ],
+      projects: [],
+      funding: [],
       volunteers: [
         { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
         { id: "vl-2", name: "Education & Youth Mentors", role: "Learning Support", note: "Helping students access study resources and guidance." },
@@ -859,7 +1032,7 @@
         { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
         { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
         { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
-        { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head of Marketing", photo: "rikto.png" },
+        { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
         { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
         { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
         { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
@@ -871,154 +1044,11 @@
         { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
       ],
       chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join Volunteer' or open our Volunteer Google Form to submit your details." },
-        { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers and TrxID form." },
-        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the links below." }
+        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join as Volunteer' or open our Volunteer Google Form to submit your details." },
+        { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
+        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
       ]
     };
-
-    let currentAdmin = null;
-    let cms = loadCms();
-
-    function loadCms() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_CMS);
-        const p = JSON.parse(raw);
-        return {
-          site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
-          stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
-          founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
-          initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-          notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
-          volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
-          team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
-          perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
-          chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
-        };
-      } catch (_) {
-        return structuredClone(DEFAULT_CMS);
-      }
-    }
-
-    function triggerToast(text) {
-      const t = document.getElementById("toastBar");
-      t.textContent = text;
-      t.classList.add("show");
-      clearTimeout(triggerToast._timer);
-      triggerToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    function updateStorageMeter() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || "";
-        const kb = (new Blob([raw]).size / 1024).toFixed(1);
-        const pct = Math.min(100, Math.max(4, Math.round((Number(kb) / 5120) * 100)));
-        document.getElementById("storageMeterFill").style.width = pct + "%";
-        document.getElementById("storageMeterText").textContent = `${kb} KB / ~5 MB used`;
-      } catch (_) {}
-    }
-
-    async function sendLog(sheetName, row, useBeacon = false) {
-      const body = JSON.stringify({ secret: SHEETS_SHARED_SECRET, sheet: sheetName, row });
-      if (useBeacon && navigator.sendBeacon) {
-        const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
-        navigator.sendBeacon(APPS_SCRIPT_URL, blob);
-        return { ok: true };
-      }
-      try {
-        const r = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body
-        });
-        const txt = await r.text();
-        try {
-          return JSON.parse(txt);
-        } catch (_) {
-          return { ok: r.ok };
-        }
-      } catch (_) {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body
-        });
-        return { ok: true };
-      }
-    }
-
-    async function recordSheetActivity(actionType, section, itemType, itemTitle, prevVal, newVal) {
-      if (!currentAdmin) return;
-      const now = new Date();
-      const iso = now.toISOString();
-      const actId = "ACT-" + now.getTime();
-      const row = [
-        actId,
-        iso,
-        iso.slice(0, 10),
-        iso.slice(11, 19) + " UTC",
-        currentAdmin.adminId,
-        currentAdmin.username,
-        currentAdmin.role,
-        actionType,
-        section,
-        itemType,
-        actId,
-        itemTitle,
-        itemTitle,
-        String(prevVal ?? "").slice(0, 300),
-        String(newVal ?? "").slice(0, 300),
-        "AUTO_LOGGED",
-        "studio-cms",
-        crypto.randomUUID ? crypto.randomUUID() : ("uid-" + now.getTime())
-      ];
-      await sendLog("Website Activity Log", row);
-    }
-
-    function persist(toastText = "Saved to live site", logMeta = null) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cms));
-        populateAllFolders();
-        updateStorageMeter();
-        triggerToast(toastText);
-        if (logMeta) {
-          recordSheetActivity(
-            logMeta.actionType,
-            logMeta.section,
-            logMeta.itemType,
-            logMeta.itemTitle,
-            logMeta.prevVal,
-            logMeta.newVal
-          );
-        }
-        return true;
-      } catch (_) {
-        alert("Browser storage limit reached. Try smaller image files.");
-        return false;
-      }
-    }
-
-    function moveItem(arr, idx, dir, label) {
-      const next = idx + dir;
-      if (next < 0 || next >= arr.length) return;
-      const moving = arr[idx];
-      const temp = arr[idx];
-      arr[idx] = arr[next];
-      arr[next] = temp;
-      persist("Order updated", {
-        actionType: "UPDATE",
-        section: label,
-        itemType: "Reorder",
-        itemTitle: moving.title || moving.name || label,
-        prevVal: "Pos #" + (idx + 1),
-        newVal: "Pos #" + (next + 1)
-      });
-    }
-
-    window.moveTeam = (idx, dir) => moveItem(cms.team, idx, dir, "Team");
-    window.moveNotice = (idx, dir) => moveItem(cms.notices, idx, dir, "Notices");
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -1026,123 +1056,248 @@
       }[m]));
     }
 
-    function showMsg(id, type, text) {
-      const el = document.getElementById(id);
-      el.className = "msg " + type;
-      el.textContent = text;
+    function isValidImageRef(val) {
+      const s = String(val || "").trim();
+      if (!s) return true;
+      return /^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,|\.?\/?[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif|svg))$/i.test(s);
     }
 
-    function openDashboard(adminObj) {
-      currentAdmin = adminObj;
-      document.getElementById("loginBox").style.display = "none";
-      document.getElementById("dashBox").style.display = "block";
-      document.getElementById("whoAmI").textContent = `${adminObj.adminId} • ${adminObj.username}`;
-      document.getElementById("roleTag").textContent = adminObj.role;
-      populateAllFolders();
-      updateStorageMeter();
+    function openIdb() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
     }
 
-    // Restore session on page refresh (persists across reload, cleared when tab/window closes)
-    (function restoreTabSession() {
+    async function saveIdbCms(cmsObj) {
       try {
-        const raw = sessionStorage.getItem(SESSION_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.username && ADMIN_ACCOUNTS[parsed.username]) {
-          openDashboard(parsed);
-        }
+        const db = await openIdb();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(cmsObj, "latest");
       } catch (_) {}
-    })();
+    }
 
-    // Auto logout only when the tab or browser window is actually closed
-    window.addEventListener("pagehide", (e) => {
-      if (e.persisted) return; // Page is entering bfcache (e.g. reload/back), keep session
-      if (!currentAdmin) return;
-      const now = new Date();
-      sendLog("Admin & Security Log", [
-        "SEC-" + now.getTime(),
-        now.toISOString(),
-        currentAdmin.adminId,
-        currentAdmin.username,
-        "TAB_CLOSED_LOGOUT",
-        "Tab/window closed",
-        "browser"
-      ], true);
-      sessionStorage.removeItem(SESSION_KEY);
-    });
+    async function loadIdbCms() {
+      try {
+        const db = await openIdb();
+        if (!db) return null;
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get("latest");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) { return null; }
+    }
 
-    function processPickedFile(file, maxSize = 550, quality = 0.82) {
+    let currentAdmin = null;
+    let cmsData = structuredClone(DEFAULT_CMS);
+
+    function mergeCms(raw) {
+      const p = raw && typeof raw === "object" ? raw : {};
+      const merged = {
+        site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
+        stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
+        founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
+        initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
+        notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
+        gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
+        projects: Array.isArray(p.projects) ? p.projects : [],
+        funding: Array.isArray(p.funding) ? p.funding : [],
+        volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
+        team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
+        perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
+        chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
+      };
+      merged.notices = merged.notices.map((n, idx) => ({
+        ...n,
+        category: n.category || "Notice",
+        noticeNo: n.noticeNo || `SF/GEN/2026/0${idx + 1}`
+      }));
+      return merged;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toastBar");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function showMsg(id, text, type = "ok") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = "msg " + type;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " + d.toTimeString().slice(0, 8);
+    }
+
+    function buildChangeRow({ changeType, itemType, title, prevVal, newVal, details }) {
+      const actorName = currentAdmin ? currentAdmin.username : "Unknown";
+      const actorRole = currentAdmin ? currentAdmin.role : "Admin";
+      const actorId = currentAdmin ? currentAdmin.adminId : "ADMIN-000";
+      return [
+        "CHG-" + Date.now(), nowStamp(), itemType, title,
+        changeType, actorName, actorRole, "Published", "Admin Control Panel",
+        actorId, prevVal || "", newVal || "", details || `${changeType} ${itemType}: ${title}`,
+        "Studio Session", details || `${changeType} ${itemType}: ${title}`
+      ];
+    }
+
+    async function postToSheet(payload) {
+      if (!APPS_SCRIPT_URL) return false;
+      const body = SHEETS_SHARED_SECRET ? { ...payload, secret: SHEETS_SHARED_SECRET } : payload;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(body)
+        });
+        return true;
+      } catch (_) { return false; }
+    }
+
+    async function saveCms(opts = {}) {
+      cmsData = mergeCms(cmsData);
+      saveIdbCms(cmsData);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
+      } catch (_) {
+        showToast("Saved in IndexedDB (localStorage quota full — use image URLs).");
+      }
+      refreshAll();
+      if (opts.syncSheet) {
+        const ok = await postToSheet({
+          action: "SAVE_CMS_SNAPSHOT",
+          cms: cmsData,
+          adminUser: currentAdmin ? currentAdmin.username : "shikhor@bd",
+          sector: opts.sector || "Admin Control Panel",
+          changeType: opts.changeType || "UPDATED",
+          details: opts.details || "Synced CMS sections"
+        });
+        showToast(ok ? "Synced to Google Sheet & IndexedDB!" : "Saved locally (check Apps Script URL)");
+      }
+    }
+
+    function compressImageFile(file, maxSize = 420, quality = 0.68) {
       return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith("image/")) {
-          reject(new Error("Please pick a valid image."));
-          return;
-        }
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxSize || height > maxSize) {
-              if (width > height) {
-                height = Math.round((height * maxSize) / width);
-                width = maxSize;
-              } else {
-                width = Math.round((width * maxSize) / height);
-                height = maxSize;
-              }
+            let { width: w, height: h } = img;
+            if (w > maxSize || h > maxSize) {
+              if (w >= h) { h = Math.round((h * maxSize) / w); w = maxSize; }
+              else { w = Math.round((w * maxSize) / h); h = maxSize; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = () => resolve(reader.result);
+          img.onerror = reject;
           img.src = reader.result;
         };
-        reader.onerror = () => reject(new Error("Read error."));
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function bindUploader({ btnId, inputId, previewId, labelId, hiddenId, maxSize = 550 }) {
-      const btn = document.getElementById(btnId);
-      const input = document.getElementById(inputId);
-      const preview = document.getElementById(previewId);
-      const label = document.getElementById(labelId);
-      const hidden = document.getElementById(hiddenId);
+    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, maxSize = 420 }) {
+      const fileEl = document.getElementById(fileInputId);
+      const btnEl = document.getElementById(btnId);
+      const clearEl = clearBtnId ? document.getElementById(clearBtnId) : null;
+      const urlEl = document.getElementById(urlInputId);
+      const prevEl = document.getElementById(previewId);
+      const lblEl = document.getElementById(labelId);
 
-      btn.addEventListener("click", () => { input.value = ""; input.click(); });
-      input.addEventListener("change", async () => {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        label.textContent = "Uploading " + file.name + "...";
-        try {
-          const dataUrl = await processPickedFile(file, maxSize, 0.82);
-          hidden.value = dataUrl;
-          preview.src = dataUrl;
-          label.textContent = "Loaded: " + file.name;
-        } catch (err) {
-          label.textContent = err.message;
+      btnEl.addEventListener("click", () => fileEl.click());
+      urlEl.addEventListener("input", () => {
+        const v = urlEl.value.trim();
+        prevEl.src = v || "logo.png";
+        if (!isValidImageRef(v)) {
+          lblEl.textContent = "Invalid URL/path format";
+          lblEl.style.color = "#9B2C2C";
+        } else {
+          lblEl.textContent = v ? "Image ref ready" : "Empty";
+          lblEl.style.color = "";
         }
       });
+
+      fileEl.addEventListener("change", async () => {
+        const file = fileEl.files && fileEl.files[0];
+        if (!file) return;
+        lblEl.textContent = "Compressing...";
+        try {
+          const dataUrl = await compressImageFile(file, maxSize, 0.68);
+          urlEl.value = dataUrl;
+          prevEl.src = dataUrl;
+          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          lblEl.textContent = `Compressed (~${kb} KB)${kb > 80 ? " — URL recommended for Sheet" : ""}`;
+          lblEl.style.color = kb > 80 ? "#9B2C2C" : "#256341";
+        } catch (_) {
+          lblEl.textContent = "Compression failed";
+        }
+        fileEl.value = "";
+      });
+
+      if (clearEl) {
+        clearEl.addEventListener("click", () => {
+          urlEl.value = "";
+          prevEl.src = "logo.png";
+          lblEl.textContent = "Cleared";
+          lblEl.style.color = "";
+        });
+      }
     }
 
-    bindUploader({ btnId: "btnHeroLogo", inputId: "pickHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", hiddenId: "sHeroLogo", maxSize: 400 });
-    bindUploader({ btnId: "btnFounderPhoto", inputId: "pickFounderPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", hiddenId: "fPhoto", maxSize: 520 });
-    bindUploader({ btnId: "btnNoticeImg", inputId: "pickNoticeImg", previewId: "prevNoticeImg", labelId: "lblNoticeImg", hiddenId: "noticeImageData", maxSize: 700 });
-    bindUploader({ btnId: "btnShowcaseImg", inputId: "pickShowcaseImg", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", hiddenId: "shImgData", maxSize: 760 });
-    bindUploader({ btnId: "btnTeamPhoto", inputId: "pickTeamPhoto", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", hiddenId: "teamPhotoData", maxSize: 480 });
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
 
-    document.getElementById("btnClearNoticeImg").addEventListener("click", () => {
-      document.getElementById("noticeImageData").value = "";
-      document.getElementById("prevNoticeImg").src = "logo.png";
-      document.getElementById("lblNoticeImg").textContent = "Cleared";
+    function openDashboard(session) {
+      currentAdmin = session;
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashBox").style.display = "block";
+      document.getElementById("whoAmI").textContent = `${session.username} (${session.adminId})`;
+      document.getElementById("roleTag").textContent = session.role;
+      refreshAll();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const u = document.getElementById("usernameInput").value.trim();
+      const p = document.getElementById("passwordInput").value;
+      const acct = ADMIN_ACCOUNTS[u];
+      if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
+      const hash = await sha256Hex(p);
+      if (acct.passSha256 && acct.passSha256 !== hash) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
+      const session = { username: u, adminId: acct.adminId, role: acct.role, loginAt: nowStamp() };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      openDashboard(session);
     });
-    document.getElementById("btnClearTeamPhoto").addEventListener("click", () => {
-      document.getElementById("teamPhotoData").value = "";
-      document.getElementById("prevTeamPhoto").src = "logo.png";
-      document.getElementById("lblTeamPhoto").textContent = "Cleared";
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
     });
 
     document.querySelectorAll(".folder-btn").forEach((btn) => {
@@ -1154,666 +1309,672 @@
       });
     });
 
-    function populateAllFolders() {
-      document.getElementById("badgeInit").textContent = String(cms.initiatives.length);
-      document.getElementById("badgeNotice").textContent = String(cms.notices.length);
-      document.getElementById("badgeVol").textContent = String(cms.volunteers.length);
-      document.getElementById("badgeTeam").textContent = String(cms.team.length);
+    function refreshAll() {
+      const { site, stats, founder } = cmsData;
+      document.getElementById("badgeInit").textContent = cmsData.initiatives.length;
+      document.getElementById("badgeNotice").textContent = cmsData.notices.length;
+      document.getElementById("badgeGallery").textContent = cmsData.gallery.length;
+      document.getElementById("badgeProj").textContent = cmsData.projects.length;
+      document.getElementById("badgeVol").textContent = cmsData.volunteers.length;
+      document.getElementById("badgeTeam").textContent = cmsData.team.length;
+      document.getElementById("badgeFund").textContent = cmsData.funding.length;
 
-      document.getElementById("sumTeam").textContent = String(cms.team.length);
-      document.getElementById("sumNotices").textContent = String(cms.notices.length);
-      document.getElementById("sumInit").textContent = String(cms.initiatives.length);
-      document.getElementById("sumFaq").textContent = String(cms.chatFaq.length);
+      document.getElementById("sumTeam").textContent = cmsData.team.length;
+      document.getElementById("sumNotices").textContent = cmsData.notices.length;
+      document.getElementById("sumInit").textContent = cmsData.initiatives.length;
+      document.getElementById("sumGallery").textContent = cmsData.gallery.length;
+      document.getElementById("sumFund").textContent = cmsData.funding.length;
 
-      document.getElementById("sBrandName").value = cms.site.brandName;
-      document.getElementById("sTagline").value = cms.site.tagline;
-      document.getElementById("sHeroTitle").value = cms.site.heroTitle;
-      document.getElementById("sHeroSubtitle").value = cms.site.heroSubtitle;
-      document.getElementById("sVolunteerFormUrl").value = cms.site.volunteerFormUrl;
-      document.getElementById("sHeroLogo").value = cms.site.heroLogo || "logo.png";
-      document.getElementById("prevHeroLogo").src = cms.site.heroLogo || "logo.png";
+      document.getElementById("sBrandName").value = site.brandName;
+      document.getElementById("sTagline").value = site.tagline;
+      document.getElementById("sHeroTitle").value = site.heroTitle;
+      document.getElementById("sVolunteerFormUrl").value = site.volunteerFormUrl;
+      document.getElementById("sHeroSubtitle").value = site.heroSubtitle;
+      document.getElementById("sHeroLogo").value = site.heroLogo || "logo.png";
+      document.getElementById("prevHeroLogo").src = site.heroLogo || "logo.png";
 
-      document.getElementById("stLabel1").value = cms.stats.label1;
-      document.getElementById("stVal2").value = cms.stats.val2;
-      document.getElementById("stLabel2").value = cms.stats.label2;
-      document.getElementById("stVal3").value = cms.stats.val3;
-      document.getElementById("stLabel3").value = cms.stats.label3;
-      document.getElementById("stVal4").value = cms.stats.val4;
-      document.getElementById("stLabel4").value = cms.stats.label4;
+      document.getElementById("stLabel1").value = stats.label1;
+      document.getElementById("stVal2").value = stats.val2;
+      document.getElementById("stLabel2").value = stats.label2;
+      document.getElementById("stVal3").value = stats.val3;
+      document.getElementById("stLabel3").value = stats.label3;
+      document.getElementById("stVal4").value = stats.val4;
+      document.getElementById("stLabel4").value = stats.label4;
 
-      document.getElementById("abHeading").value = cms.site.aboutHeading;
-      document.getElementById("abDesc").value = cms.site.aboutDesc;
-      document.getElementById("abMission").value = cms.site.mission;
-      document.getElementById("abVision").value = cms.site.vision;
+      document.getElementById("abHeading").value = site.aboutHeading;
+      document.getElementById("abDesc").value = site.aboutDesc;
+      document.getElementById("abMission").value = site.mission;
+      document.getElementById("abVision").value = site.vision;
 
-      document.getElementById("fName").value = cms.founder.name;
-      document.getElementById("fRole").value = cms.founder.role;
-      document.getElementById("fPhoto").value = cms.founder.photo || "";
-      document.getElementById("prevFounderPhoto").src = cms.founder.photo || "zarif.jpg";
-      document.getElementById("fHeading").value = cms.founder.heading;
-      document.getElementById("fPara1").value = cms.founder.para1;
-      document.getElementById("fPara2").value = cms.founder.para2;
-      document.getElementById("fSign").value = cms.founder.sign;
+      document.getElementById("fName").value = founder.name;
+      document.getElementById("fRole").value = founder.role;
+      document.getElementById("fPhoto").value = founder.photo || "zarif.jpg";
+      document.getElementById("prevFounderPhoto").src = founder.photo || "zarif.jpg";
+      document.getElementById("fHeading").value = founder.heading;
+      document.getElementById("fPara1").value = founder.para1;
+      document.getElementById("fPara2").value = founder.para2;
+      document.getElementById("fSign").value = founder.sign;
 
-      document.getElementById("listInit").innerHTML = cms.initiatives.map((i) => `
-        <div class="list-row">
-          <div><strong>${esc(i.title)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(i.desc)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editInit('${esc(i.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delInit('${esc(i.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
+      document.getElementById("shHeading").value = site.showcaseHeading;
+      document.getElementById("shSub").value = site.showcaseSub;
+      document.getElementById("shTitle").value = site.showcaseTitle;
+      document.getElementById("shBody").value = site.showcaseBody;
+      document.getElementById("shImgData").value = site.showcaseImage || "gallery1.jpg";
+      document.getElementById("prevShowcaseImg").src = site.showcaseImage || "gallery1.jpg";
 
-      const qNotice = (document.getElementById("searchNoticeInput").value || "").trim().toLowerCase();
-      const filteredNotices = cms.notices
-        .map((n, idx) => ({ n, idx }))
-        .filter(({ n }) => !qNotice || n.title.toLowerCase().includes(qNotice) || n.body.toLowerCase().includes(qNotice));
+      document.getElementById("setBkash").value = site.bkashNumber;
+      document.getElementById("setNagad").value = site.nagadNumber;
+      document.getElementById("setEmail").value = site.email;
+      document.getElementById("setWa").value = site.whatsapp;
+      document.getElementById("setFb").value = site.facebookUrl;
+      document.getElementById("setInsta").value = site.instagramUrl;
+      document.getElementById("setCopy").value = site.copyright;
 
-      document.getElementById("listNotice").innerHTML = filteredNotices.map(({ n, idx }) => `
-        <div class="list-row">
-          <div class="row-left">
-            ${n.image ? `<img class="row-avatar" src="${esc(n.image)}" alt="" />` : ""}
-            <div><strong>${esc(n.title)}</strong> <small>(${esc(n.date)})</small><div style="font-size:0.84rem;color:var(--muted);">${esc(n.body)}</div></div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${idx}, -1)">↑</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${idx}, 1)">↓</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('${esc(n.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delNotice('${esc(n.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("shHeading").value = cms.site.showcaseHeading;
-      document.getElementById("shSub").value = cms.site.showcaseSub;
-      document.getElementById("shTitle").value = cms.site.showcaseTitle;
-      document.getElementById("shBody").value = cms.site.showcaseBody;
-      document.getElementById("shImgData").value = cms.site.showcaseImage || "gallery1.jpg";
-      document.getElementById("prevShowcaseImg").src = cms.site.showcaseImage || "gallery1.jpg";
-
-      document.getElementById("listVol").innerHTML = cms.volunteers.map((v) => `
-        <div class="list-row">
-          <div><strong>${esc(v.name)}</strong> <small>(${esc(v.role)})</small><div style="font-size:0.84rem;color:var(--muted);">${esc(v.note)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editVol('${esc(v.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delVol('${esc(v.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-
-      const qTeam = (document.getElementById("searchTeamInput").value || "").trim().toLowerCase();
-      const filteredTeam = cms.team
-        .map((m, idx) => ({ m, idx }))
-        .filter(({ m }) => !qTeam || m.name.toLowerCase().includes(qTeam) || m.role.toLowerCase().includes(qTeam));
-
-      document.getElementById("listTeam").innerHTML = filteredTeam.map(({ m, idx }) => `
-        <div class="list-row">
-          <div class="row-left">
-            <img class="row-avatar" src="${esc(m.photo || "logo.png")}" alt="" onerror="this.src='logo.png'" />
-            <div><strong>${esc(m.name)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(m.role)}</div></div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveTeam(${idx}, -1)">↑</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="moveTeam(${idx}, 1)">↓</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editTeam('${esc(m.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delTeam('${esc(m.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("setBkash").value = cms.site.bkashNumber;
-      document.getElementById("setNagad").value = cms.site.nagadNumber;
-      document.getElementById("listPerk").innerHTML = cms.perks.map((p) => `
-        <div class="list-row">
-          <div><strong>${esc(p.title)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(p.desc)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editPerk('${esc(p.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delPerk('${esc(p.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("setEmail").value = cms.site.email;
-      document.getElementById("setWa").value = cms.site.whatsapp;
-      document.getElementById("setFb").value = cms.site.facebookUrl;
-      document.getElementById("setInsta").value = cms.site.instagramUrl;
-      document.getElementById("setCopy").value = cms.site.copyright;
-      document.getElementById("listFaq").innerHTML = cms.chatFaq.map((f) => `
-        <div class="list-row">
-          <div><strong>${esc(f.q)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(f.a)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editFaq('${esc(f.id)}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delFaq('${esc(f.id)}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
+      renderInitiatives();
+      renderNotices();
+      renderGallery();
+      renderProjects();
+      renderVolunteers();
+      renderTeam();
+      renderFunding();
+      renderPerks();
+      renderFaq();
     }
 
-    document.getElementById("searchTeamInput").addEventListener("input", populateAllFolders);
-    document.getElementById("searchNoticeInput").addEventListener("input", populateAllFolders);
+    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 300 });
+    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 420 });
+    setupImageHelper({ fileInputId: "pickNoticeImg", btnId: "btnNoticeImg", clearBtnId: "btnClearNoticeImg", urlInputId: "noticeImageData", previewId: "prevNoticeImg", labelId: "lblNoticeImg", maxSize: 480 });
+    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 520 });
+    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 480 });
+    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", maxSize: 360 });
 
-    document.getElementById("heroForm").addEventListener("submit", (e) => {
+    document.getElementById("heroForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prevTitle = cms.site.heroTitle;
-      cms.site.brandName = document.getElementById("sBrandName").value.trim();
-      cms.site.tagline = document.getElementById("sTagline").value.trim();
-      cms.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
-      cms.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
-      cms.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
-      cms.site.heroLogo = document.getElementById("sHeroLogo").value || "logo.png";
-      if (persist("Hero & brand saved", {
-        actionType: "UPDATE",
-        section: "Hero & Brand",
-        itemType: "Hero",
-        itemTitle: cms.site.brandName,
-        prevVal: prevTitle,
-        newVal: cms.site.heroTitle
-      })) {
-        showMsg("msgHero", "ok", "Hero & Brand updated and logged to Sheet.");
-      }
+      cmsData.site.brandName = document.getElementById("sBrandName").value.trim();
+      cmsData.site.tagline = document.getElementById("sTagline").value.trim();
+      cmsData.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
+      cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
+      cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
+      cmsData.site.heroLogo = document.getElementById("sHeroLogo").value.trim() || "logo.png";
+      await saveCms({ syncSheet: true, sector: "Hero & Brand", changeType: "UPDATED", details: "Updated Hero & Brand" });
+      showMsg("msgHero", "Saved Hero & Brand and synced to Google Sheet.");
     });
 
-    document.getElementById("statsForm").addEventListener("submit", (e) => {
+    document.getElementById("statsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prev = `${cms.stats.val2}/${cms.stats.val3}/${cms.stats.val4}`;
-      cms.stats.label1 = document.getElementById("stLabel1").value.trim();
-      cms.stats.val2 = document.getElementById("stVal2").value.trim();
-      cms.stats.label2 = document.getElementById("stLabel2").value.trim();
-      cms.stats.val3 = document.getElementById("stVal3").value.trim();
-      cms.stats.label3 = document.getElementById("stLabel3").value.trim();
-      cms.stats.val4 = document.getElementById("stVal4").value.trim();
-      cms.stats.label4 = document.getElementById("stLabel4").value.trim();
-      if (persist("Stats saved", {
-        actionType: "UPDATE",
-        section: "Stats",
-        itemType: "Counters",
-        itemTitle: "Stats Counters",
-        prevVal: prev,
-        newVal: `${cms.stats.val2}/${cms.stats.val3}/${cms.stats.val4}`
-      })) {
-        showMsg("msgStats", "ok", "Stats updated and logged to Sheet.");
-      }
+      cmsData.stats.label1 = document.getElementById("stLabel1").value.trim();
+      cmsData.stats.val2 = document.getElementById("stVal2").value.trim();
+      cmsData.stats.label2 = document.getElementById("stLabel2").value.trim();
+      cmsData.stats.val3 = document.getElementById("stVal3").value.trim();
+      cmsData.stats.label3 = document.getElementById("stLabel3").value.trim();
+      cmsData.stats.val4 = document.getElementById("stVal4").value.trim();
+      cmsData.stats.label4 = document.getElementById("stLabel4").value.trim();
+      await saveCms({ syncSheet: true, sector: "Stats Counters", changeType: "UPDATED", details: "Updated Stats Counters" });
+      showMsg("msgStats", "Saved Stats Counters.");
     });
 
-    document.getElementById("aboutForm").addEventListener("submit", (e) => {
+    document.getElementById("aboutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prev = cms.site.aboutHeading;
-      cms.site.aboutHeading = document.getElementById("abHeading").value.trim();
-      cms.site.aboutDesc = document.getElementById("abDesc").value.trim();
-      cms.site.mission = document.getElementById("abMission").value.trim();
-      cms.site.vision = document.getElementById("abVision").value.trim();
-      if (persist("About section saved", {
-        actionType: "UPDATE",
-        section: "About",
-        itemType: "About & Mission",
-        itemTitle: cms.site.aboutHeading,
-        prevVal: prev,
-        newVal: cms.site.mission
-      })) {
-        showMsg("msgAbout", "ok", "About section updated and logged to Sheet.");
-      }
+      cmsData.site.aboutHeading = document.getElementById("abHeading").value.trim();
+      cmsData.site.aboutDesc = document.getElementById("abDesc").value.trim();
+      cmsData.site.mission = document.getElementById("abMission").value.trim();
+      cmsData.site.vision = document.getElementById("abVision").value.trim();
+      await saveCms({ syncSheet: true, sector: "About & Mission", changeType: "UPDATED", details: "Updated About, Mission & Vision" });
+      showMsg("msgAbout", "Saved About section.");
     });
 
-    document.getElementById("founderForm").addEventListener("submit", (e) => {
+    document.getElementById("founderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prev = cms.founder.name;
-      cms.founder = {
-        name: document.getElementById("fName").value.trim(),
-        role: document.getElementById("fRole").value.trim(),
-        photo: document.getElementById("fPhoto").value,
-        heading: document.getElementById("fHeading").value.trim(),
-        para1: document.getElementById("fPara1").value.trim(),
-        para2: document.getElementById("fPara2").value.trim(),
-        sign: document.getElementById("fSign").value.trim()
-      };
-      if (persist("Founder's Note saved", {
-        actionType: "UPDATE",
-        section: "Founder's Note",
-        itemType: "Founder",
-        itemTitle: cms.founder.name,
-        prevVal: prev,
-        newVal: cms.founder.heading
-      })) {
-        showMsg("msgFounder", "ok", "Founder's Note saved and logged to Sheet.");
-      }
+      cmsData.founder.name = document.getElementById("fName").value.trim();
+      cmsData.founder.role = document.getElementById("fRole").value.trim();
+      cmsData.founder.photo = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
+      cmsData.founder.heading = document.getElementById("fHeading").value.trim();
+      cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
+      cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
+      cmsData.founder.sign = document.getElementById("fSign").value.trim();
+      await saveCms({ syncSheet: true, sector: "Founder's Note", changeType: "UPDATED", details: "Updated Founder's Note" });
+      showMsg("msgFounder", "Saved Founder's Note.");
     });
 
+    function renderInitiatives() {
+      document.getElementById("listInit").innerHTML = cmsData.initiatives.map((item) => `
+        <div class="list-row">
+          <div><strong>${esc(item.title)}</strong><div style="font-size:0.85rem;color:var(--muted);">${esc(item.desc)}</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editInit('${item.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delInit('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">No initiatives yet.</p>`;
+    }
     window.editInit = (id) => {
-      const x = cms.initiatives.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("initEditId").value = x.id;
-      document.getElementById("initTitle").value = x.title;
-      document.getElementById("initDesc").value = x.desc;
+      const it = cmsData.initiatives.find((x) => x.id === id);
+      if (!it) return;
+      document.getElementById("initEditId").value = it.id;
+      document.getElementById("initTitle").value = it.title;
+      document.getElementById("initDesc").value = it.desc;
     };
-    window.delInit = (id) => {
-      const target = cms.initiatives.find((k) => k.id === id);
-      cms.initiatives = cms.initiatives.filter((k) => k.id !== id);
-      persist("Initiative deleted", {
-        actionType: "DELETE",
-        section: "Initiatives",
-        itemType: "Initiative",
-        itemTitle: target ? target.title : id,
-        prevVal: target ? target.desc : "",
-        newVal: "DELETED"
-      });
+    window.delInit = async (id) => {
+      cmsData.initiatives = cmsData.initiatives.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Initiatives", changeType: "DELETED", details: "Deleted initiative " + id });
     };
-    document.getElementById("initForm").addEventListener("submit", (e) => {
+    document.getElementById("initForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("initEditId").value;
       const title = document.getElementById("initTitle").value.trim();
       const desc = document.getElementById("initDesc").value.trim();
-      const prevObj = editId ? cms.initiatives.find((x) => x.id === editId) : null;
-      if (editId) cms.initiatives = cms.initiatives.map((x) => (x.id === editId ? { ...x, title, desc } : x));
-      else cms.initiatives.push({ id: "in-" + Date.now(), title, desc });
-      e.target.reset(); document.getElementById("initEditId").value = "";
-      if (persist("Initiative saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Initiatives",
-        itemType: "Initiative",
-        itemTitle: title,
-        prevVal: prevObj ? prevObj.desc : "",
-        newVal: desc
-      })) {
-        showMsg("msgInit", "ok", "Initiative saved and logged to Sheet.");
+      if (editId) {
+        const it = cmsData.initiatives.find((x) => x.id === editId);
+        if (it) { it.title = title; it.desc = desc; }
+      } else {
+        cmsData.initiatives.push({ id: "in-" + Date.now(), title, desc });
       }
+      document.getElementById("initEditId").value = "";
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Initiatives", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} initiative: ${title}` });
+      showMsg("msgInit", "Saved initiative.");
     });
 
-    window.editNotice = (id) => {
-      const x = cms.notices.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("noticeEditId").value = x.id;
-      document.getElementById("noticeTitle").value = x.title;
-      document.getElementById("noticeDate").value = x.date;
-      document.getElementById("noticeBody").value = x.body;
-      document.getElementById("noticeImageData").value = x.image || "";
-      document.getElementById("prevNoticeImg").src = x.image || "logo.png";
-    };
-    window.delNotice = (id) => {
-      const target = cms.notices.find((k) => k.id === id);
-      cms.notices = cms.notices.filter((k) => k.id !== id);
-      persist("Notice deleted", {
-        actionType: "DELETE",
-        section: "Notices",
-        itemType: "Notice",
-        itemTitle: target ? target.title : id,
-        prevVal: target ? target.body : "",
-        newVal: "DELETED"
+    function renderNotices() {
+      const catFilter = document.getElementById("filterNoticeCategory").value;
+      const q = (document.getElementById("searchNoticeInput").value || "").toLowerCase();
+      const filtered = cmsData.notices.filter((n) => {
+        const matchesCat = !catFilter || (n.category || "Notice") === catFilter;
+        const matchesQ = !q || `${n.title} ${n.category} ${n.date} ${n.body} ${n.noticeNo}`.toLowerCase().includes(q);
+        return matchesCat && matchesQ;
       });
+      document.getElementById("listNotice").innerHTML = filtered.map((n) => {
+        const realIdx = cmsData.notices.findIndex((x) => x.id === n.id);
+        return `
+          <div class="list-row">
+            <div class="row-left">
+              ${n.image ? `<img class="row-avatar" src="${esc(n.image)}" alt="" onerror="this.style.display='none'" />` : ""}
+              <div>
+                <strong>${esc(n.title)}</strong>
+                <span class="cat-pill">${esc(n.category || "Notice")}</span>
+                <span class="private-badge">No: ${esc(n.noticeNo || "N/A")}</span>
+                <div style="font-size:0.8rem;color:var(--muted);">Date: ${esc(n.date)}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${realIdx}, -1)" ${realIdx === 0 ? "disabled" : ""}>Up</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${realIdx}, 1)" ${realIdx === cmsData.notices.length - 1 ? "disabled" : ""}>Down</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('${n.id}')">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="delNotice('${n.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);">No matching notices.</p>`;
+    }
+    document.getElementById("filterNoticeCategory").addEventListener("change", renderNotices);
+    document.getElementById("searchNoticeInput").addEventListener("input", renderNotices);
+
+    window.moveNotice = async (idx, dir) => {
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= cmsData.notices.length) return;
+      const moved = cmsData.notices[idx];
+      const [item] = cmsData.notices.splice(idx, 1);
+      cmsData.notices.splice(target, 0, item);
+      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: "REORDERED", details: `Reordered notice: ${moved.title}` });
     };
-    document.getElementById("noticeForm").addEventListener("submit", (e) => {
+    window.editNotice = (id) => {
+      const n = cmsData.notices.find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById("noticeEditId").value = n.id;
+      document.getElementById("noticeNo").value = n.noticeNo || "";
+      document.getElementById("noticeTitle").value = n.title;
+      document.getElementById("noticeCategory").value = n.category || "Notice";
+      document.getElementById("noticeDate").value = n.date;
+      document.getElementById("noticeBody").value = n.body;
+      document.getElementById("noticeImageData").value = n.image || "";
+      document.getElementById("prevNoticeImg").src = n.image || "logo.png";
+    };
+    window.delNotice = async (id) => {
+      const target = cmsData.notices.find((x) => x.id === id);
+      cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: "DELETED", details: `Deleted notice: ${target ? target.title : id}` });
+    };
+    document.getElementById("noticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("noticeEditId").value;
+      const noticeNo = document.getElementById("noticeNo").value.trim();
       const title = document.getElementById("noticeTitle").value.trim();
+      const category = document.getElementById("noticeCategory").value;
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
-      const image = document.getElementById("noticeImageData").value;
-      const prevObj = editId ? cms.notices.find((x) => x.id === editId) : null;
-      if (editId) cms.notices = cms.notices.map((x) => (x.id === editId ? { ...x, title, date, body, image } : x));
-      else cms.notices.unshift({ id: "nt-" + Date.now(), title, date, body, image });
-      e.target.reset(); document.getElementById("noticeEditId").value = ""; document.getElementById("noticeImageData").value = "";
-      if (persist("Notice saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Notices",
-        itemType: "Notice",
-        itemTitle: title,
-        prevVal: prevObj ? prevObj.body : "",
-        newVal: `${date}: ${body}`
-      })) {
-        showMsg("msgNotice", "ok", "Notice saved and logged to Sheet.");
+      const image = document.getElementById("noticeImageData").value.trim();
+      if (!isValidImageRef(image)) { showMsg("msgNotice", "Invalid image URL/path.", "err"); return; }
+
+      if (editId) {
+        const n = cmsData.notices.find((x) => x.id === editId);
+        if (n) { n.noticeNo = noticeNo; n.title = title; n.category = category; n.date = date; n.body = body; n.image = image; }
+      } else {
+        cmsData.notices.unshift({ id: "nt-" + Date.now(), noticeNo, title, category, date, body, image });
       }
+      document.getElementById("noticeEditId").value = "";
+      document.getElementById("prevNoticeImg").src = "logo.png";
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Published"} [${category}] notice "${title}" (Ref: ${noticeNo})` });
+      showMsg("msgNotice", "Notice saved and synced to Notice_News & Audit_Logs.");
     });
 
-    document.getElementById("showcaseForm").addEventListener("submit", (e) => {
+    document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prev = cms.site.showcaseTitle;
-      cms.site.showcaseHeading = document.getElementById("shHeading").value.trim();
-      cms.site.showcaseSub = document.getElementById("shSub").value.trim();
-      cms.site.showcaseTitle = document.getElementById("shTitle").value.trim();
-      cms.site.showcaseBody = document.getElementById("shBody").value.trim();
-      cms.site.showcaseImage = document.getElementById("shImgData").value || "gallery1.jpg";
-      if (persist("Showcase saved", {
-        actionType: "UPDATE",
-        section: "Showcase",
-        itemType: "Field Highlight",
-        itemTitle: cms.site.showcaseTitle,
-        prevVal: prev,
-        newVal: cms.site.showcaseBody
-      })) {
-        showMsg("msgShowcase", "ok", "Showcase saved and logged to Sheet.");
-      }
+      cmsData.site.showcaseHeading = document.getElementById("shHeading").value.trim();
+      cmsData.site.showcaseSub = document.getElementById("shSub").value.trim();
+      cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
+      cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
+      cmsData.site.showcaseImage = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
+      await saveCms({ syncSheet: true, sector: "Field Showcase", changeType: "UPDATED", details: "Updated Field Showcase" });
+      showMsg("msgShowcase", "Saved Field Showcase.");
     });
 
+    function renderGallery() {
+      document.getElementById("listGallery").innerHTML = cmsData.gallery.map((g) => `
+        <div class="list-row">
+          <div class="row-left">
+            ${g.image ? `<img class="row-avatar" src="${esc(g.image)}" alt="" onerror="this.style.display='none'" />` : ""}
+            <div><strong>${esc(g.title)}</strong><div style="font-size:0.8rem;color:var(--muted);">${esc(g.category || "Event")} • ${esc(g.date || "")}</div></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editGallery('${g.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delGallery('${g.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">No gallery items yet.</p>`;
+    }
+    window.editGallery = (id) => {
+      const g = cmsData.gallery.find((x) => x.id === id);
+      if (!g) return;
+      document.getElementById("galEditId").value = g.id;
+      document.getElementById("galTitle").value = g.title;
+      document.getElementById("galCategory").value = g.category || "Event";
+      document.getElementById("galDate").value = g.date || "";
+      document.getElementById("galImage").value = g.image || "";
+      document.getElementById("prevGalleryImg").src = g.image || "logo.png";
+    };
+    window.delGallery = async (id) => {
+      cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Gallery", changeType: "DELETED", details: "Deleted gallery item " + id });
+    };
+    document.getElementById("galleryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("galEditId").value;
+      const title = document.getElementById("galTitle").value.trim();
+      const category = document.getElementById("galCategory").value.trim() || "Event";
+      const date = document.getElementById("galDate").value.trim() || nowStamp();
+      const image = document.getElementById("galImage").value.trim();
+      if (!isValidImageRef(image)) { showMsg("msgGallery", "Invalid image URL/path.", "err"); return; }
+
+      if (editId) {
+        const g = cmsData.gallery.find((x) => x.id === editId);
+        if (g) { g.title = title; g.category = category; g.date = date; g.image = image; }
+      } else {
+        cmsData.gallery.push({ id: "GAL-" + Date.now(), title, category, date, image, status: "Active" });
+      }
+      document.getElementById("galEditId").value = "";
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Gallery", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} gallery item: ${title}` });
+      showMsg("msgGallery", "Saved gallery item & synced to Gallery sheet.");
+    });
+
+    function renderProjects() {
+      document.getElementById("listProj").innerHTML = cmsData.projects.map((p) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(p.title)}</strong> <span class="cat-pill">${esc(p.status || "Active")}</span>
+            <div style="font-size:0.82rem;color:var(--muted);">${esc(p.category || "")} • ${esc(p.location || "")} • ${esc(p.beneficiaries || "")}</div>
+            <div style="font-size:0.85rem;margin-top:4px;">${esc(p.desc)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editProj('${p.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delProj('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">No group work projects yet.</p>`;
+    }
+    window.editProj = (id) => {
+      const p = cmsData.projects.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("projEditId").value = p.id;
+      document.getElementById("projTitle").value = p.title;
+      document.getElementById("projCategory").value = p.category || "Relief & Care";
+      document.getElementById("projStatus").value = p.status || "Active";
+      document.getElementById("projBen").value = p.beneficiaries || "";
+      document.getElementById("projLoc").value = p.location || "";
+      document.getElementById("projDate").value = p.date || "";
+      document.getElementById("projImg").value = p.image || "";
+      document.getElementById("projDesc").value = p.desc;
+    };
+    window.delProj = async (id) => {
+      cmsData.projects = cmsData.projects.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Group_Work", changeType: "DELETED", details: "Deleted project " + id });
+    };
+    document.getElementById("projectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("projEditId").value;
+      const obj = {
+        id: editId || ("prj-" + Date.now()),
+        title: document.getElementById("projTitle").value.trim(),
+        category: document.getElementById("projCategory").value.trim(),
+        status: document.getElementById("projStatus").value.trim(),
+        beneficiaries: document.getElementById("projBen").value.trim(),
+        location: document.getElementById("projLoc").value.trim(),
+        date: document.getElementById("projDate").value.trim() || nowStamp(),
+        image: document.getElementById("projImg").value.trim(),
+        desc: document.getElementById("projDesc").value.trim()
+      };
+      if (editId) {
+        const idx = cmsData.projects.findIndex((x) => x.id === editId);
+        if (idx >= 0) cmsData.projects[idx] = obj;
+      } else cmsData.projects.push(obj);
+      document.getElementById("projEditId").value = "";
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Group_Work", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} project: ${obj.title}` });
+      showMsg("msgProj", "Saved project & synced to Group_Work sheet.");
+    });
+
+    function renderVolunteers() {
+      document.getElementById("listVol").innerHTML = cmsData.volunteers.map((v) => `
+        <div class="list-row">
+          <div><strong>${esc(v.name)}</strong> <span class="cat-pill">${esc(v.role)}</span><div style="font-size:0.85rem;color:var(--muted);">${esc(v.note)}</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editVol('${v.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delVol('${v.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
     window.editVol = (id) => {
-      const x = cms.volunteers.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("volEditId").value = x.id;
-      document.getElementById("volName").value = x.name;
-      document.getElementById("volRole").value = x.role;
-      document.getElementById("volNote").value = x.note;
+      const v = cmsData.volunteers.find((x) => x.id === id);
+      if (!v) return;
+      document.getElementById("volEditId").value = v.id;
+      document.getElementById("volName").value = v.name;
+      document.getElementById("volRole").value = v.role;
+      document.getElementById("volNote").value = v.note;
     };
-    window.delVol = (id) => {
-      const target = cms.volunteers.find((k) => k.id === id);
-      cms.volunteers = cms.volunteers.filter((k) => k.id !== id);
-      persist("Volunteer group deleted", {
-        actionType: "DELETE",
-        section: "Volunteers",
-        itemType: "Volunteer Group",
-        itemTitle: target ? target.name : id,
-        prevVal: target ? target.role : "",
-        newVal: "DELETED"
-      });
+    window.delVol = async (id) => {
+      cmsData.volunteers = cmsData.volunteers.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Volunteers", changeType: "DELETED", details: "Deleted volunteer group " + id });
     };
-    document.getElementById("volListForm").addEventListener("submit", (e) => {
+    document.getElementById("volListForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("volEditId").value;
       const name = document.getElementById("volName").value.trim();
       const role = document.getElementById("volRole").value.trim();
       const note = document.getElementById("volNote").value.trim();
-      const prevObj = editId ? cms.volunteers.find((x) => x.id === editId) : null;
-      if (editId) cms.volunteers = cms.volunteers.map((x) => (x.id === editId ? { ...x, name, role, note } : x));
-      else cms.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
-      e.target.reset(); document.getElementById("volEditId").value = "";
-      if (persist("Volunteer group saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Volunteers",
-        itemType: "Volunteer Group",
-        itemTitle: name,
-        prevVal: prevObj ? `${prevObj.role} - ${prevObj.note}` : "",
-        newVal: `${role} - ${note}`
-      })) {
-        showMsg("msgVol", "ok", "Volunteer group saved and logged to Sheet.");
-      }
+      if (editId) {
+        const v = cmsData.volunteers.find((x) => x.id === editId);
+        if (v) { v.name = name; v.role = role; v.note = note; }
+      } else cmsData.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
+      document.getElementById("volEditId").value = "";
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Volunteers", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} volunteer group: ${name}` });
+      showMsg("msgVol", "Saved volunteer group.");
     });
 
+    function renderTeam() {
+      const q = (document.getElementById("searchTeamInput").value || "").toLowerCase();
+      const list = cmsData.team.filter((m) => !q || `${m.name} ${m.role}`.toLowerCase().includes(q));
+      document.getElementById("listTeam").innerHTML = list.map((m) => `
+        <div class="list-row">
+          <div class="row-left">
+            <img class="row-avatar" src="${esc(m.photo || "logo.png")}" alt="" onerror="this.src='logo.png'" />
+            <div><strong>${esc(m.name)}</strong><div style="font-size:0.83rem;color:var(--muted);">${esc(m.role)}</div></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editTeam('${m.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delTeam('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    document.getElementById("searchTeamInput").addEventListener("input", renderTeam);
     window.editTeam = (id) => {
-      const x = cms.team.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("teamEditId").value = x.id;
-      document.getElementById("teamName").value = x.name;
-      document.getElementById("teamRole").value = x.role;
-      document.getElementById("teamPhotoData").value = x.photo || "";
-      document.getElementById("prevTeamPhoto").src = x.photo || "logo.png";
+      const m = cmsData.team.find((x) => x.id === id);
+      if (!m) return;
+      document.getElementById("teamEditId").value = m.id;
+      document.getElementById("teamName").value = m.name;
+      document.getElementById("teamRole").value = m.role;
+      document.getElementById("teamPhotoData").value = m.photo || "";
+      document.getElementById("prevTeamPhoto").src = m.photo || "logo.png";
     };
-    window.delTeam = (id) => {
-      const target = cms.team.find((k) => k.id === id);
-      cms.team = cms.team.filter((k) => k.id !== id);
-      persist("Team member deleted", {
-        actionType: "DELETE",
-        section: "Team",
-        itemType: "Team Member",
-        itemTitle: target ? target.name : id,
-        prevVal: target ? target.role : "",
-        newVal: "DELETED"
-      });
+    window.delTeam = async (id) => {
+      const m = cmsData.team.find((x) => x.id === id);
+      cmsData.team = cmsData.team.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Team_Panel", changeType: "DELETED", details: `Removed team member: ${m ? m.name : id}` });
     };
-    document.getElementById("teamForm").addEventListener("submit", (e) => {
+    document.getElementById("teamForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("teamEditId").value;
       const name = document.getElementById("teamName").value.trim();
       const role = document.getElementById("teamRole").value.trim();
-      const photo = document.getElementById("teamPhotoData").value;
-      const prevObj = editId ? cms.team.find((x) => x.id === editId) : null;
-      if (editId) cms.team = cms.team.map((x) => (x.id === editId ? { ...x, name, role, photo } : x));
-      else cms.team.push({ id: "tm-" + Date.now(), name, role, photo });
-      e.target.reset(); document.getElementById("teamEditId").value = ""; document.getElementById("teamPhotoData").value = "";
+      const photo = document.getElementById("teamPhotoData").value.trim();
+      if (!isValidImageRef(photo)) { showMsg("msgTeam", "Invalid photo URL/path.", "err"); return; }
+
+      if (editId) {
+        const m = cmsData.team.find((x) => x.id === editId);
+        if (m) { m.name = name; m.role = role; m.photo = photo; }
+      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo });
+      document.getElementById("teamEditId").value = "";
       document.getElementById("prevTeamPhoto").src = "logo.png";
-      if (persist("Team roster saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Team",
-        itemType: "Team Member",
-        itemTitle: name,
-        prevVal: prevObj ? prevObj.role : "",
-        newVal: role
-      })) {
-        showMsg("msgTeam", "ok", "Team member saved and logged to Sheet.");
-      }
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Team_Panel", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} team member: ${name}` });
+      showMsg("msgTeam", "Saved team member & synced to Team_Panel.");
     });
 
-    document.getElementById("donateNumForm").addEventListener("submit", (e) => {
+    document.getElementById("donateNumForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prev = `${cms.site.bkashNumber} | ${cms.site.nagadNumber}`;
-      cms.site.bkashNumber = document.getElementById("setBkash").value.trim();
-      cms.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      if (persist("Payment numbers saved", {
-        actionType: "UPDATE",
-        section: "Donate",
-        itemType: "Payment Numbers",
-        itemTitle: "bKash & Nagad",
-        prevVal: prev,
-        newVal: `${cms.site.bkashNumber} | ${cms.site.nagadNumber}`
-      })) {
-        showMsg("msgDonate", "ok", "bKash & Nagad numbers saved and logged to Sheet.");
-      }
+      cmsData.site.bkashNumber = document.getElementById("setBkash").value.trim();
+      cmsData.site.nagadNumber = document.getElementById("setNagad").value.trim();
+      await saveCms({ syncSheet: true, sector: "Funding", changeType: "UPDATED", details: "Updated bKash & Nagad numbers" });
+      showMsg("msgDonate", "Saved payment numbers.");
     });
 
-    window.editPerk = (id) => {
-      const x = cms.perks.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("perkEditId").value = x.id;
-      document.getElementById("perkTitle").value = x.title;
-      document.getElementById("perkDesc").value = x.desc;
+    function renderFunding() {
+      document.getElementById("listFund").innerHTML = cmsData.funding.map((f) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(f.donorName)}</strong> — <span class="cat-pill">${esc(f.amount)} BDT (${esc(f.method)})</span>
+            <div style="font-size:0.8rem;color:var(--muted);">TrxID: ${esc(f.trxId || "N/A")} • ${esc(f.purpose || "")} • ${esc(f.status || "Verified")} • ${esc(f.date || "")}</div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="delFund('${f.id}')">Delete</button>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">No funding entries yet.</p>`;
+    }
+    window.delFund = async (id) => {
+      cmsData.funding = cmsData.funding.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Funding", changeType: "DELETED", details: "Deleted funding entry " + id });
     };
-    window.delPerk = (id) => {
-      const target = cms.perks.find((k) => k.id === id);
-      cms.perks = cms.perks.filter((k) => k.id !== id);
-      persist("Facility deleted", {
-        actionType: "DELETE",
-        section: "Volunteer Perks",
-        itemType: "Facility",
-        itemTitle: target ? target.title : id,
-        prevVal: target ? target.desc : "",
-        newVal: "DELETED"
+    document.getElementById("fundingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "TXN-" + Date.now(),
+        date: nowStamp(),
+        donorName: document.getElementById("fundDonor").value.trim(),
+        donorContact: document.getElementById("fundContact").value.trim(),
+        amount: document.getElementById("fundAmount").value.trim(),
+        method: document.getElementById("fundMethod").value.trim() || "bKash",
+        trxId: document.getElementById("fundTrx").value.trim(),
+        status: document.getElementById("fundStatus").value.trim() || "Verified",
+        purpose: document.getElementById("fundPurpose").value.trim() || "General Relief",
+        remarks: document.getElementById("fundRemarks").value.trim()
+      };
+      cmsData.funding.unshift(entry);
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Funding", changeType: "CREATED", details: `Recorded donation ${entry.amount} BDT from ${entry.donorName}` });
+      showMsg("msgFund", "Saved funding record & synced to Funding sheet.");
+    });
+
+    function renderPerks() {
+      document.getElementById("listPerk").innerHTML = cmsData.perks.map((p) => `
+        <div class="list-row">
+          <div><strong>${esc(p.title)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(p.desc)}</div></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="delPerk('${p.id}')">Delete</button>
+        </div>
+      `).join("");
+    }
+    window.delPerk = async (id) => {
+      cmsData.perks = cmsData.perks.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Perks", changeType: "DELETED", details: "Deleted perk " + id });
+    };
+    document.getElementById("perkForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      cmsData.perks.push({ id: "pk-" + Date.now(), title: document.getElementById("perkTitle").value.trim(), desc: document.getElementById("perkDesc").value.trim() });
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Perks", changeType: "CREATED", details: "Added volunteer facility" });
+      showMsg("msgPerk", "Saved facility.");
+    });
+
+    document.getElementById("contactSetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      cmsData.site.email = document.getElementById("setEmail").value.trim();
+      cmsData.site.whatsapp = document.getElementById("setWa").value.trim();
+      cmsData.site.whatsappRaw = cmsData.site.whatsapp.replace(/\D/g, "") || "8801956631465";
+      cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
+      cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
+      cmsData.site.copyright = document.getElementById("setCopy").value.trim();
+      await saveCms({ syncSheet: true, sector: "Contact & Footer", changeType: "UPDATED", details: "Updated contact & footer links" });
+      showMsg("msgContact", "Saved contact & footer settings.");
+    });
+
+    function renderFaq() {
+      document.getElementById("listFaq").innerHTML = cmsData.chatFaq.map((f) => `
+        <div class="list-row">
+          <div><strong>${esc(f.q)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(f.a)}</div></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="delFaq('${f.id}')">Delete</button>
+        </div>
+      `).join("");
+    }
+    window.delFaq = async (id) => {
+      cmsData.chatFaq = cmsData.chatFaq.filter((x) => x.id !== id);
+      await saveCms({ syncSheet: true, sector: "Chat FAQ", changeType: "DELETED", details: "Deleted FAQ " + id });
+    };
+    document.getElementById("faqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      cmsData.chatFaq.push({ id: "faq-" + Date.now(), q: document.getElementById("faqQ").value.trim(), a: document.getElementById("faqA").value.trim() });
+      e.target.reset();
+      await saveCms({ syncSheet: true, sector: "Chat FAQ", changeType: "CREATED", details: "Added chat FAQ" });
+      showMsg("msgFaq", "Saved FAQ.");
+    });
+
+    document.getElementById("activityForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const row = buildChangeRow({
+        changeType: fd.get("actionType"),
+        itemType: fd.get("section"),
+        title: fd.get("title"),
+        prevVal: fd.get("prevVal"),
+        newVal: fd.get("newVal")
       });
-    };
-    document.getElementById("perkForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("perkEditId").value;
-      const title = document.getElementById("perkTitle").value.trim();
-      const desc = document.getElementById("perkDesc").value.trim();
-      const prevObj = editId ? cms.perks.find((x) => x.id === editId) : null;
-      if (editId) cms.perks = cms.perks.map((x) => (x.id === editId ? { ...x, title, desc } : x));
-      else cms.perks.push({ id: "pk-" + Date.now(), title, desc });
-      e.target.reset(); document.getElementById("perkEditId").value = "";
-      if (persist("Facility saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Volunteer Perks",
-        itemType: "Facility",
-        itemTitle: title,
-        prevVal: prevObj ? prevObj.desc : "",
-        newVal: desc
-      })) {
-        showMsg("msgPerk", "ok", "Facility saved and logged to Sheet.");
+      await postToSheet({ sheet: "Audit_Logs", row });
+      showMsg("msgAct", "Sent activity log to Audit_Logs sheet.");
+      e.target.reset();
+    });
+
+    function renderSheetTable(containerId, rows) {
+      const wrap = document.getElementById(containerId);
+      if (!Array.isArray(rows) || !rows.length) {
+        wrap.innerHTML = `<div style="padding:14px;color:var(--muted);font-size:0.86rem;">No rows found in this sheet yet.</div>`;
+        return;
+      }
+      const cols = Object.keys(rows[0]);
+      wrap.innerHTML = `
+        <table class="live-tbl">
+          <thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c] ?? "")}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.getElementById("refreshLiveTablesBtn").addEventListener("click", async () => {
+      showToast("Loading live tables from Google Sheet...");
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_LIVE_SHEETS`);
+        const json = await res.json();
+        if (json && json.ok) {
+          renderSheetTable("liveAuditTableWrap", json.auditLogs || []);
+          renderSheetTable("liveFundingTableWrap", json.fundingRows || []);
+          showToast("Live Audit & Funding tables updated!");
+        } else {
+          showToast("Could not read live tables");
+        }
+      } catch (_) {
+        showToast("Network error reading sheet");
       }
     });
 
-    document.getElementById("contactSetForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const prev = `${cms.site.email} | ${cms.site.whatsapp}`;
-      cms.site.email = document.getElementById("setEmail").value.trim();
-      cms.site.whatsapp = document.getElementById("setWa").value.trim();
-      cms.site.whatsappRaw = cms.site.whatsapp.replace(/\D/g, "") || "8801956631465";
-      cms.site.facebookUrl = document.getElementById("setFb").value.trim();
-      cms.site.instagramUrl = document.getElementById("setInsta").value.trim();
-      cms.site.copyright = document.getElementById("setCopy").value.trim();
-      if (persist("Contact & footer saved", {
-        actionType: "UPDATE",
-        section: "Contact & Footer",
-        itemType: "Settings",
-        itemTitle: "Contact & Social",
-        prevVal: prev,
-        newVal: `${cms.site.email} | ${cms.site.whatsapp}`
-      })) {
-        showMsg("msgContact", "ok", "Contact & Footer saved and logged to Sheet.");
-      }
+    document.getElementById("syncToSheetBtn").addEventListener("click", async () => {
+      await saveCms({ syncSheet: true, sector: "Full Studio Sync", changeType: "SYNCED", details: "Manual full sync to Google Sheets" });
     });
 
-    window.editFaq = (id) => {
-      const x = cms.chatFaq.find((k) => k.id === id);
-      if (!x) return;
-      document.getElementById("faqEditId").value = x.id;
-      document.getElementById("faqQ").value = x.q;
-      document.getElementById("faqA").value = x.a;
-    };
-    window.delFaq = (id) => {
-      const target = cms.chatFaq.find((k) => k.id === id);
-      cms.chatFaq = cms.chatFaq.filter((k) => k.id !== id);
-      persist("FAQ deleted", {
-        actionType: "DELETE",
-        section: "Chat FAQ",
-        itemType: "FAQ",
-        itemTitle: target ? target.q : id,
-        prevVal: target ? target.a : "",
-        newVal: "DELETED"
-      });
-    };
-    document.getElementById("faqForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("faqEditId").value;
-      const q = document.getElementById("faqQ").value.trim();
-      const a = document.getElementById("faqA").value.trim();
-      const prevObj = editId ? cms.chatFaq.find((x) => x.id === editId) : null;
-      if (editId) cms.chatFaq = cms.chatFaq.map((x) => (x.id === editId ? { ...x, q, a } : x));
-      else cms.chatFaq.push({ id: "faq-" + Date.now(), q, a });
-      e.target.reset(); document.getElementById("faqEditId").value = "";
-      if (persist("FAQ saved", {
-        actionType: editId ? "UPDATE" : "CREATE",
-        section: "Chat FAQ",
-        itemType: "FAQ",
-        itemTitle: q,
-        prevVal: prevObj ? prevObj.a : "",
-        newVal: a
-      })) {
-        showMsg("msgFaq", "ok", "FAQ saved and logged to Sheet.");
+    document.getElementById("loadFromSheetBtn").addEventListener("click", async () => {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_CMS_SNAPSHOT`);
+        const json = await res.json();
+        if (json && json.ok && json.cms) {
+          cmsData = mergeCms(json.cms);
+          await saveCms({ syncSheet: false });
+          showToast("Loaded latest snapshot from Google Sheet!");
+        } else {
+          showToast("No snapshot found in sheet yet.");
+        }
+      } catch (_) {
+        showToast("Failed to load from sheet.");
       }
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(cms, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "shikhor-cms-backup.json";
       a.click();
       URL.revokeObjectURL(url);
-      recordSheetActivity("PUBLISH", "Backup", "JSON Export", "shikhor-cms-backup.json", "", "Exported");
-      triggerToast("Backup JSON downloaded");
     });
 
     document.getElementById("importJsonBtn").addEventListener("click", () => {
-      const f = document.getElementById("importJsonFile");
-      f.value = "";
-      f.click();
+      document.getElementById("importJsonFile").click();
     });
-
     document.getElementById("importJsonFile").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
-        cms = {
-          ...structuredClone(DEFAULT_CMS),
-          ...parsed,
-          site: { ...DEFAULT_CMS.site, ...(parsed.site || {}) },
-          stats: { ...DEFAULT_CMS.stats, ...(parsed.stats || {}) },
-          founder: { ...DEFAULT_CMS.founder, ...(parsed.founder || {}) }
-        };
-        persist("Backup restored from JSON", {
-          actionType: "UPDATE",
-          section: "Backup",
-          itemType: "JSON Import",
-          itemTitle: file.name,
-          prevVal: "Previous CMS",
-          newVal: "Imported JSON"
-        });
-      } catch (err) {
-        alert("Could not import JSON: " + err.message);
+        const parsed = JSON.parse(await file.text());
+        cmsData = mergeCms(parsed);
+        await saveCms({ syncSheet: true, sector: "JSON Import", changeType: "IMPORTED", details: "Imported backup JSON" });
+        showToast("Imported JSON backup!");
+      } catch (_) {
+        showToast("Invalid JSON file.");
       }
+      e.target.value = "";
     });
 
-    async function sha256Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const username = String(fd.get("username") || "").trim();
-      const pass = String(fd.get("password") || "");
-      const msg = document.getElementById("loginMsg");
-
-      const acct = ADMIN_ACCOUNTS[username];
-      if (!acct || !pass) {
-        msg.className = "msg err";
-        msg.textContent = "Please enter a valid username and password.";
-        return;
-      }
-      if (acct.passSha256) {
-        const digest = await sha256Hex(pass);
-        if (digest !== acct.passSha256) {
-          msg.className = "msg err";
-          msg.textContent = "Invalid username or password.";
-          return;
-        }
-      }
-
-      const adminObj = { adminId: acct.adminId, username, role: acct.role };
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(adminObj));
-      openDashboard(adminObj);
-
-      const now = new Date();
-      await sendLog("Admin & Security Log", [
-        "SEC-" + now.getTime(), now.toISOString(), acct.adminId, username, "LOGIN", "Signed in to Admin Studio", "browser"
-      ]);
-      await recordSheetActivity("LOGIN", "Auth", "Session", username, "", "Signed In");
+    document.getElementById("resetDefaultBtn").addEventListener("click", async () => {
+      if (!confirm("Reset all CMS data to default?")) return;
+      cmsData = structuredClone(DEFAULT_CMS);
+      await saveCms({ syncSheet: true, sector: "Reset", changeType: "RESET", details: "Reset CMS to default" });
+      showToast("Reset to default.");
     });
 
-    document.getElementById("activityForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentAdmin) return;
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      const now = new Date();
-      const iso = now.toISOString();
-      const actId = "ACT-" + now.getTime();
+    (async function bootAdmin() {
+      let localObj = null;
       try {
-        const out = await sendLog("Website Activity Log", [
-          actId, iso, iso.slice(0, 10), iso.slice(11, 19) + " UTC",
-          currentAdmin.adminId, currentAdmin.username, currentAdmin.role,
-          d.actionType, d.section, "Content", actId, d.title, d.title,
-          d.prevVal || "", d.newVal, "LOGGED", "studio-cms", crypto.randomUUID()
-        ]);
-        if (!out || out.ok === false) throw new Error((out && out.error) || "Failed");
-        showMsg("msgAct", "ok", "Logged to Google Sheet: " + actId);
-        e.target.reset();
-      } catch (err) {
-        showMsg("msgAct", "err", "Error: " + err.message);
-      }
-    });
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localObj = JSON.parse(raw);
+      } catch (_) {}
+      const idbObj = await loadIdbCms();
+      cmsData = mergeCms(idbObj || localObj || DEFAULT_CMS);
 
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      if (!confirm("Reset all CMS edits back to default?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      cms = loadCms();
-      populateAllFolders();
-      updateStorageMeter();
-      triggerToast("Defaults restored");
-      recordSheetActivity("UPDATE", "System", "Reset", "Reset Defaults", "Custom CMS", "DEFAULT_CMS");
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (currentAdmin) {
-        const now = new Date();
-        await sendLog("Admin & Security Log", [
-          "SEC-" + now.getTime(), now.toISOString(), currentAdmin.adminId, currentAdmin.username, "LOGOUT", "Manual logout", "browser"
-        ]);
-      }
-      sessionStorage.removeItem(SESSION_KEY);
-      currentAdmin = null;
-      location.reload();
-    });
+      try {
+        const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        if (sess && sess.username) openDashboard(sess);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
