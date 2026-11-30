@@ -21,8 +21,6 @@
       --ink: #2B1F18;
       --muted: #625146;
       --border: #DCCDB6;
-      --ok: #215C3C;
-      --ok-bg: #E2F1E8;
     }
 
     * { box-sizing: border-box; }
@@ -81,7 +79,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       padding: 10px 18px;
       border-radius: 11px;
       border: none;
@@ -96,6 +94,23 @@
     .btn-accent { background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown)); color: var(--white); }
     .btn-outline { background: var(--white); border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
     .btn-light-outline { background: transparent; border: 1.5px solid var(--gold-soft); color: var(--cream); }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .social-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(36, 22, 14, 0.18); }
+    .btn-ig { background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); }
+    .btn-fb { background: linear-gradient(135deg, #1877F2, #0F56B3); }
+    .btn-mail { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); }
+    .btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
 
     .hero {
       background:
@@ -179,6 +194,42 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .payment-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FCFBF8;
+      margin-bottom: 12px;
+    }
+    .pay-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .bkash-badge {
+      background: #E2136E;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    .nagad-badge {
+      background: #F36F21;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
     }
 
     .founder-box {
@@ -306,42 +357,45 @@
       display: block;
     }
 
-    .form-row { margin-bottom: 12px; }
-    .form-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; color: var(--deep-brown); }
-    .input, .select, .textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #FCFBF8;
-    }
-    .ok-banner {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      font-weight: 600;
-      font-size: 0.86rem;
-      display: none;
-    }
-
     .footer {
       margin-top: 64px;
       background: var(--espresso);
       color: var(--sand-beige);
-      padding: 36px 20px;
+      padding: 40px 20px 90px;
       border-top: 1px solid rgba(229, 194, 149, 0.22);
     }
-    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--sand-beige);
+      transition: color 0.2s ease;
+    }
+    .footer-item:hover { color: var(--gold-soft); }
 
     .chat-fab {
       position: fixed;
       left: 20px;
       bottom: 20px;
       z-index: 140;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: linear-gradient(135deg, var(--warm-clay), var(--deep-brown));
       color: var(--white);
       border: none;
@@ -400,6 +454,27 @@
       margin-top: 8px;
     }
 
+    .wa-float-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 145;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(18, 140, 126, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 18px 34px rgba(18, 140, 126, 0.48);
+    }
+
     @media (max-width: 960px) {
       .hero-inner, .founder-box, .showcase-card, .grid-2, .grid-3, .grid-4, .stats-grid {
         grid-template-columns: 1fr;
@@ -446,8 +521,8 @@
         <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
         <div class="hero-actions">
           <a id="volunteerFormLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="btn btn-accent">Join via Google Form</a>
-          <a href="#volunteer" class="btn btn-light-outline">Apply on Site</a>
           <a href="#donate" class="btn btn-light-outline">Donate Now</a>
+          <a href="#contact" class="btn btn-light-outline">Connect With Us</a>
         </div>
       </div>
       <div class="hero-card">
@@ -515,7 +590,6 @@
     <div id="noticesGrid" class="grid-3"></div>
   </section>
 
-  <!-- Full Notice Modal -->
   <div id="noticeModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div id="modalMeta" style="margin-bottom:8px;"></div>
@@ -547,38 +621,15 @@
   </section>
 
   <section id="volunteer" class="section">
-    <div class="sec-head">
-      <h2>Our Volunteers &amp; Field Teams</h2>
-      <p>Dedicated youth working together on the ground.</p>
+    <div class="sec-head-flex">
+      <div>
+        <h2>Our Volunteers &amp; Field Teams</h2>
+        <p>Dedicated youth working together on the ground.</p>
+      </div>
+      <a id="volSectionFormLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Apply via Google Form</a>
     </div>
     <div id="volunteersGrid" class="grid-3"></div>
     <div id="projectsWrap" style="margin-top:20px;"></div>
-
-    <div class="box-card" style="margin-top:24px;">
-      <div>
-        <h3>Direct Volunteer Application</h3>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:0;">Submit your details directly to our Volunteer Applications database.</p>
-        <form id="volunteerAppForm">
-          <div class="grid-3">
-            <div class="form-row"><label>Full Name *</label><input class="input" name="fullName" required /></div>
-            <div class="form-row"><label>Email *</label><input class="input" type="email" name="email" required /></div>
-            <div class="form-row"><label>Phone / WhatsApp *</label><input class="input" name="phone" required /></div>
-          </div>
-          <div class="grid-3">
-            <div class="form-row"><label>Age</label><input class="input" name="age" /></div>
-            <div class="form-row"><label>District / Location</label><input class="input" name="location" /></div>
-            <div class="form-row"><label>Education / Institution</label><input class="input" name="education" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="form-row"><label>Skills (Design, Field, Media, Teaching)</label><input class="input" name="skills" /></div>
-            <div class="form-row"><label>Preferred Team / Interest</label><input class="input" name="interest" /></div>
-          </div>
-          <div class="form-row"><label>Why do you want to join Shikhor Foundation?</label><textarea class="textarea" rows="2" name="motivation"></textarea></div>
-          <button type="submit" class="btn btn-primary">Submit Volunteer Application</button>
-          <div id="volOk" class="ok-banner">Thank you! Your volunteer application has been recorded.</div>
-        </form>
-      </div>
-    </div>
   </section>
 
   <section id="team" class="section">
@@ -592,36 +643,37 @@
   <section id="donate" class="section">
     <div class="sec-head">
       <h2>Support &amp; Donate</h2>
-      <p>Contribute directly via official mobile banking channels.</p>
+      <p>Contribute directly via our official mobile banking channels.</p>
     </div>
     <div class="grid-2">
       <div class="box-card">
         <div>
           <h3>Official Payment Channels</h3>
-          <p><strong>bKash (Send Money):</strong> <span id="bkashDisp">+880 1956-631465</span></p>
-          <p><strong>Nagad (Send Money):</strong> <span id="nagadDisp">+880 1956-631465</span></p>
-          <h4 style="margin-top:18px;">Volunteer Facilities &amp; Perks</h4>
-          <div id="perksList"></div>
+          <div class="payment-row">
+            <span class="pay-brand">
+              <span class="bkash-badge">bKash</span>
+              <span>Send Money</span>
+            </span>
+            <strong id="bkashDisp">+880 1956-631465</strong>
+          </div>
+          <div class="payment-row">
+            <span class="pay-brand">
+              <span class="nagad-badge">Nagad</span>
+              <span>Send Money</span>
+            </span>
+            <strong id="nagadDisp">+880 1956-631465</strong>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin:8px 0 0;">
+            Please use Send Money to our verified official numbers and reach out via WhatsApp or Email if you need confirmation.
+          </p>
         </div>
       </div>
 
       <div class="box-card">
         <div>
-          <h3>Submit Donation Reference</h3>
-          <form id="donationForm">
-            <div class="form-row"><label>Donor Name *</label><input class="input" name="donorName" required /></div>
-            <div class="form-row"><label>Contact (Phone / Email)</label><input class="input" name="donorContact" /></div>
-            <div class="grid-2">
-              <div class="form-row"><label>Method *</label><select class="select" name="method"><option>bKash</option><option>Nagad</option></select></div>
-              <div class="form-row"><label>Amount (BDT) *</label><input class="input" name="amount" required /></div>
-            </div>
-            <div class="grid-2">
-              <div class="form-row"><label>Transaction ID (TrxID) *</label><input class="input" name="trxId" required /></div>
-              <div class="form-row"><label>Purpose</label><input class="input" name="purpose" value="General Relief" /></div>
-            </div>
-            <button type="submit" class="btn btn-primary">Record Donation Info</button>
-            <div id="donateOk" class="ok-banner">Thank you! Your donation reference has been recorded to Funding sheet.</div>
-          </form>
+          <h3>Volunteer Facilities &amp; Perks</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">What active volunteers gain with Shikhor Foundation:</p>
+          <div id="perksList"></div>
         </div>
       </div>
     </div>
@@ -630,42 +682,81 @@
   <section id="contact" class="section">
     <div class="sec-head">
       <h2>Contact Us</h2>
-      <p>Have a question, partnership idea, or inquiry? Send us a message.</p>
+      <p>Connect with us directly through our official social channels or email.</p>
     </div>
     <div class="box-card">
-      <form id="contactForm">
-        <div class="grid-3">
-          <div class="form-row"><label>Your Name *</label><input class="input" name="name" required /></div>
-          <div class="form-row"><label>Your Email *</label><input class="input" type="email" name="email" required /></div>
-          <div class="form-row"><label>Subject *</label><input class="input" name="subject" required /></div>
+      <div>
+        <h3>Reach Us Directly</h3>
+        <p style="color:var(--muted);margin-top:0;margin-bottom:18px;">
+          Click any button below to open our official profile or send us an email directly.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a id="contactIgBtn" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener" class="social-btn btn-ig">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+            <span>Instagram</span>
+          </a>
+
+          <a id="contactFbBtn" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener" class="social-btn btn-fb">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+            <span>Facebook</span>
+          </a>
+
+          <a id="contactMailBtn" href="mailto:shikhor.foundation.bd@gmail.com" class="social-btn btn-mail">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            <span id="contactMailText">shikhor.foundation.bd@gmail.com</span>
+          </a>
         </div>
-        <div class="form-row"><label>Message *</label><textarea class="textarea" rows="3" name="message" required></textarea></div>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-        <div id="contactOk" class="ok-banner">Message sent! We will get back to you soon.</div>
-      </form>
+      </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="footer-inner">
       <div>
-        <div id="footerCopy" style="font-weight:600;">© 2026 Shikhor Foundation. All rights reserved.</div>
-        <div style="font-size:0.84rem;color:var(--gold-soft);margin-top:4px;">
-          Email: <span id="footerEmail">shikhor.foundation.bd@gmail.com</span> • WhatsApp: <span id="footerWa">+880 1956-631465</span>
+        <div id="footerCopy" style="font-weight:700;font-size:1rem;color:var(--cream);">
+          © 2026 Shikhor Foundation — Together For A Better Tomorrow
+        </div>
+        <div style="font-size:0.84rem;color:var(--gold-soft);margin-top:6px;">
+          Rooted in Empathy, Driven by Youth across Bangladesh.
         </div>
       </div>
-      <div style="display:flex;gap:14px;font-size:0.88rem;">
-        <a id="fbLink" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener">Facebook</a>
-        <a id="instaLink" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener">Instagram</a>
-        <a id="waLink" href="https://wa.me/8801956631465" target="_blank" rel="noopener">WhatsApp</a>
+
+      <div class="footer-stack">
+        <a id="fbLink" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank" rel="noopener" class="footer-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <a id="instaLink" href="https://www.instagram.com/shikhor_foundation" target="_blank" rel="noopener" class="footer-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+          <span>Instagram</span>
+        </a>
+
+        <a id="waLink" href="https://wa.me/8801956631465" target="_blank" rel="noopener" class="footer-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2c-5.52 0-10 4.42-10 9.87 0 1.74.46 3.44 1.33 4.94L2 22l5.35-1.39a10.06 10.06 0 0 0 4.69 1.19h.01c5.52 0 10-4.42 10-9.87 0-2.64-1.04-5.12-2.93-6.99A9.92 9.92 0 0 0 12.04 2Zm5.84 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.24-4.79-4.13-4.94-4.32-.15-.19-1.18-1.56-1.18-2.97s.74-2.11 1-2.4c.26-.29.57-.36.76-.36h.55c.17 0 .41-.06.64.49.24.57.82 1.98.89 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.24 1.63 2.01 1.12.99 2.06 1.3 2.35 1.44.29.15.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.39-.24.65-.14.26.1 1.68.78 1.97.93.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+          <span id="footerWa">WhatsApp (+880 1956-631465)</span>
+        </a>
+
+        <a id="footerMailLink" href="mailto:shikhor.foundation.bd@gmail.com" class="footer-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+          <span id="footerEmail">shikhor.foundation.bd@gmail.com</span>
+        </a>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="chat-fab" id="chatToggleBtn">Ask FAQ</button>
+  <!-- Ask FAQ Chatbox (Bottom Left) -->
+  <button type="button" class="chat-fab" id="chatToggleBtn" aria-label="Ask FAQ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.75 1.45 5.2 3.72 6.81L4.5 22l3.87-1.94c1.13.31 2.35.49 3.63.49 5.52 0 10-3.92 10-8.75S17.52 3 12 3Zm-1 12.5H9v-2h2v2Zm1.07-4.25c-.55.44-1.07.87-1.07 1.75h-2c0-1.58.95-2.35 1.56-2.84.51-.41.94-.76.94-1.41 0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5h-2C6.5 6.46 8.07 4.89 10 4.89s3.5 1.57 3.5 3.5c0 1.48-.84 2.16-1.43 2.86Z"/></svg>
+    <span>Ask FAQ</span>
+  </button>
+
   <div class="chat-box" id="chatBox">
     <div class="chat-head">
-      <span>Shikhor Help Desk</span>
+      <span style="display:inline-flex;align-items:center;gap:7px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.75 1.45 5.2 3.72 6.81L4.5 22l3.87-1.94c1.13.31 2.35.49 3.63.49 5.52 0 10-3.92 10-8.75S17.52 3 12 3Z"/></svg>
+        <span>Shikhor Help Desk</span>
+      </span>
       <button type="button" id="chatCloseBtn" style="background:none;border:none;color:var(--cream);font-size:1.1rem;cursor:pointer;">×</button>
     </div>
     <div class="chat-body">
@@ -673,6 +764,11 @@
       <div id="chatAnswer" class="chat-ans" style="display:none;"></div>
     </div>
   </div>
+
+  <!-- Floating WhatsApp Chat Icon (Bottom Right) -->
+  <a id="floatingWaBtn" href="https://wa.me/8801956631465" target="_blank" rel="noopener" class="wa-float-btn" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.52 0-10 4.42-10 9.87 0 1.74.46 3.44 1.33 4.94L2 22l5.35-1.39a10.06 10.06 0 0 0 4.69 1.19h.01c5.52 0 10-4.42 10-9.87 0-2.64-1.04-5.12-2.93-6.99A9.92 9.92 0 0 0 12.04 2Zm5.84 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.24-4.79-4.13-4.94-4.32-.15-.19-1.18-1.56-1.18-2.97s.74-2.11 1-2.4c.26-.29.57-.36.76-.36h.55c.17 0 .41-.06.64.49.24.57.82 1.98.89 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.24 1.63 2.01 1.12.99 2.06 1.3 2.35 1.44.29.15.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.39-.24.65-.14.26.1 1.68.78 1.97.93.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+  </a>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyG003wCzu3Qi-JABNPEAG__7KD2zHMucE_YwD3SRX4aD9deXUj0MQ5mA1P0siHi1uT/exec";
@@ -704,7 +800,7 @@
         showcaseTitle: "Rooted in Empathy, Driven by Youth",
         showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
         showcaseImage: "gallery1.jpg",
-        copyright: "© 2026 Shikhor Foundation. All rights reserved."
+        copyright: "© 2026 Shikhor Foundation"
       },
       stats: {
         label1: "Core Team Members",
@@ -765,9 +861,9 @@
         { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
       ],
       chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on this page or click 'Join via Google Form'." },
+        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join via Google Form' or 'Apply via Google Form' to submit your volunteer application." },
         { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
-        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
+        { id: "faq-3", q: "Need more help?", a: "Click the WhatsApp button on the bottom-right or use the Contact buttons to reach us." }
       ]
     };
 
@@ -831,15 +927,6 @@
         perks: Array.isArray(p.perks) && p.perks.length ? p.perks : structuredClone(DEFAULT_CMS.perks),
         chatFaq: Array.isArray(p.chatFaq) && p.chatFaq.length ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
       };
-    }
-
-    function postSheetPayload(payloadObj) {
-      return fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payloadObj)
-      }).catch(() => {});
     }
 
     function renderNoticesSection() {
@@ -922,16 +1009,22 @@
       currentCms = mergeCms(data);
       const { site, stats, founder } = currentCms;
 
-      document.title = `${site.brandName} | ${site.tagline}`;
+      const mainTitle = site.heroTitle || site.tagline || "Together For A Better Tomorrow";
+      const brandLabel = site.brandName || "Shikhor Foundation";
+
+      document.title = `${brandLabel} | ${mainTitle}`;
       document.getElementById("navLogo").src = site.heroLogo || "logo.png";
       document.getElementById("heroCardLogo").src = site.heroLogo || "logo.png";
       document.getElementById("navBrand").textContent = site.brandName;
-      document.getElementById("navTagline").textContent = site.tagline;
-      document.getElementById("heroTitle").textContent = site.heroTitle;
+      document.getElementById("navTagline").textContent = mainTitle;
+      document.getElementById("heroTitle").textContent = mainTitle;
       document.getElementById("heroSubtitle").textContent = site.heroSubtitle;
       document.getElementById("heroCardName").textContent = site.brandName;
-      document.getElementById("heroCardTag").textContent = site.tagline;
-      document.getElementById("volunteerFormLink").href = site.volunteerFormUrl || "https://forms.gle/G841ht9aQ9ca1ja86";
+      document.getElementById("heroCardTag").textContent = mainTitle;
+
+      const volUrl = site.volunteerFormUrl || "https://forms.gle/G841ht9aQ9ca1ja86";
+      document.getElementById("volunteerFormLink").href = volUrl;
+      document.getElementById("volSectionFormLink").href = volUrl;
 
       document.getElementById("statVal1").textContent = String(currentCms.team.length);
       document.getElementById("statLbl1").textContent = stats.label1;
@@ -1018,13 +1111,27 @@
         </div>
       `).join("");
 
-      document.getElementById("footerCopy").textContent = site.copyright;
-      document.getElementById("footerEmail").textContent = site.email;
-      document.getElementById("footerWa").textContent = site.whatsapp;
-      document.getElementById("fbLink").href = site.facebookUrl || "#";
-      document.getElementById("instaLink").href = site.instagramUrl || "#";
+      const mailAddr = site.email || "shikhor.foundation.bd@gmail.com";
       const waDigits = (site.whatsappRaw || site.whatsapp || "").replace(/\D/g, "") || "8801956631465";
-      document.getElementById("waLink").href = `https://wa.me/${waDigits}`;
+      const waUrl = `https://wa.me/${waDigits}`;
+
+      document.getElementById("contactIgBtn").href = site.instagramUrl || "https://www.instagram.com/shikhor_foundation";
+      document.getElementById("contactFbBtn").href = site.facebookUrl || "https://www.facebook.com/Shikhor.Foundation.For.BD";
+      document.getElementById("contactMailBtn").href = `mailto:${mailAddr}`;
+      document.getElementById("contactMailText").textContent = mailAddr;
+
+      const baseCopy = site.copyright || "© 2026 Shikhor Foundation";
+      document.getElementById("footerCopy").textContent = baseCopy.includes(mainTitle)
+        ? baseCopy
+        : `${baseCopy} — ${mainTitle}`;
+
+      document.getElementById("footerEmail").textContent = mailAddr;
+      document.getElementById("footerMailLink").href = `mailto:${mailAddr}`;
+      document.getElementById("footerWa").textContent = `WhatsApp (${site.whatsapp || "+880 1956-631465"})`;
+      document.getElementById("fbLink").href = site.facebookUrl || "https://www.facebook.com/Shikhor.Foundation.For.BD";
+      document.getElementById("instaLink").href = site.instagramUrl || "https://www.instagram.com/shikhor_foundation";
+      document.getElementById("waLink").href = waUrl;
+      document.getElementById("floatingWaBtn").href = waUrl;
 
       const ansBox = document.getElementById("chatAnswer");
       document.getElementById("faqBtns").innerHTML = currentCms.chatFaq.map((f) => `
@@ -1045,51 +1152,6 @@
       document.getElementById("chatBox").classList.remove("open");
     });
 
-    document.getElementById("donationForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await postSheetPayload({
-        action: "SUBMIT_DONATION",
-        data: Object.fromEntries(fd.entries())
-      });
-      document.getElementById("donateOk").style.display = "block";
-      e.target.reset();
-    });
-
-    document.getElementById("volunteerAppForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await postSheetPayload({
-        action: "SUBMIT_VOLUNTEER",
-        data: Object.fromEntries(fd.entries())
-      });
-      document.getElementById("volOk").style.display = "block";
-      e.target.reset();
-    });
-
-    document.getElementById("contactForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await postSheetPayload({
-        action: "SUBMIT_CONTACT",
-        data: Object.fromEntries(fd.entries())
-      });
-      document.getElementById("contactOk").style.display = "block";
-      e.target.reset();
-    });
-
-    function logVisitor(statusText) {
-      const now = new Date();
-      const stamp = now.toISOString().replace("T", " ").slice(0, 19);
-      const dev = `${navigator.platform || "Web"} | Screen: ${window.innerWidth}x${window.innerHeight}`;
-      const payload = JSON.stringify({ sheet: "Visitor_Logs", row: [stamp, statusText, "Public Visitor", dev] });
-      if (statusText.startsWith("Exited") && navigator.sendBeacon) {
-        navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
-        return;
-      }
-      postSheetPayload({ sheet: "Visitor_Logs", row: [stamp, statusText, "Public Visitor", dev] });
-    }
-
     (async function boot() {
       let localData = null;
       try {
@@ -1099,14 +1161,6 @@
       const idbData = await loadIdbCms();
 
       renderSite(idbData || localData || DEFAULT_CMS);
-      logVisitor("Public Visitor Entry");
-
-      const enterTs = Date.now();
-      window.addEventListener("pagehide", (e) => {
-        if (e.persisted) return;
-        const sec = Math.max(1, Math.round((Date.now() - enterTs) / 1000));
-        logVisitor(`Exited after ${sec}s`);
-      });
 
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_CMS_SNAPSHOT`);
