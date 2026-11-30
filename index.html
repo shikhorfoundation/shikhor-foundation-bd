@@ -73,7 +73,7 @@
     }
     .brand-title { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.02rem; color: var(--cream); }
     .brand-tag { font-size: 0.74rem; color: var(--gold-soft); }
-    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 500; }
     .nav-links a { color: var(--sand-beige); }
     .nav-links a:hover { color: var(--gold-soft); }
 
@@ -241,7 +241,6 @@
       overflow: hidden;
     }
 
-    /* Notice Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -309,7 +308,7 @@
 
     .form-row { margin-bottom: 12px; }
     .form-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; color: var(--deep-brown); }
-    .input, .select {
+    .input, .select, .textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -432,7 +431,9 @@
         <a href="#notices">Notices</a>
         <a href="#showcase">Highlights</a>
         <a href="#team">Team</a>
+        <a href="#volunteer">Volunteer</a>
         <a href="#donate">Donate</a>
+        <a href="#contact">Contact</a>
         <a href="admin.html" class="btn btn-light-outline btn-sm">Admin Studio</a>
       </nav>
     </div>
@@ -444,7 +445,8 @@
         <h1 id="heroTitle">Together For A Better Tomorrow</h1>
         <p id="heroSubtitle">Empowering young people, inspiring communities and creating meaningful change across Bangladesh.</p>
         <div class="hero-actions">
-          <a id="volunteerFormLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="btn btn-accent">Join as Volunteer</a>
+          <a id="volunteerFormLink" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" rel="noopener" class="btn btn-accent">Join via Google Form</a>
+          <a href="#volunteer" class="btn btn-light-outline">Apply on Site</a>
           <a href="#donate" class="btn btn-light-outline">Donate Now</a>
         </div>
       </div>
@@ -506,7 +508,7 @@
     <div class="sec-head-flex">
       <div>
         <h2>Official Notices &amp; Updates</h2>
-        <p>Filter by category or open a notice to read in full, copy, or print.</p>
+        <p>Filter by category or open a notice to read in full, copy, download, or print.</p>
       </div>
       <div class="filter-bar" id="noticeCategoryBar"></div>
     </div>
@@ -544,13 +546,39 @@
     <div id="galleryGrid" class="grid-3"></div>
   </section>
 
-  <section class="section">
+  <section id="volunteer" class="section">
     <div class="sec-head">
       <h2>Our Volunteers &amp; Field Teams</h2>
       <p>Dedicated youth working together on the ground.</p>
     </div>
     <div id="volunteersGrid" class="grid-3"></div>
     <div id="projectsWrap" style="margin-top:20px;"></div>
+
+    <div class="box-card" style="margin-top:24px;">
+      <div>
+        <h3>Direct Volunteer Application</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:0;">Submit your details directly to our Volunteer Applications database.</p>
+        <form id="volunteerAppForm">
+          <div class="grid-3">
+            <div class="form-row"><label>Full Name *</label><input class="input" name="fullName" required /></div>
+            <div class="form-row"><label>Email *</label><input class="input" type="email" name="email" required /></div>
+            <div class="form-row"><label>Phone / WhatsApp *</label><input class="input" name="phone" required /></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-row"><label>Age</label><input class="input" name="age" /></div>
+            <div class="form-row"><label>District / Location</label><input class="input" name="location" /></div>
+            <div class="form-row"><label>Education / Institution</label><input class="input" name="education" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-row"><label>Skills (Design, Field, Media, Teaching)</label><input class="input" name="skills" /></div>
+            <div class="form-row"><label>Preferred Team / Interest</label><input class="input" name="interest" /></div>
+          </div>
+          <div class="form-row"><label>Why do you want to join Shikhor Foundation?</label><textarea class="textarea" rows="2" name="motivation"></textarea></div>
+          <button type="submit" class="btn btn-primary">Submit Volunteer Application</button>
+          <div id="volOk" class="ok-banner">Thank you! Your volunteer application has been recorded.</div>
+        </form>
+      </div>
+    </div>
   </section>
 
   <section id="team" class="section">
@@ -587,12 +615,34 @@
               <div class="form-row"><label>Method *</label><select class="select" name="method"><option>bKash</option><option>Nagad</option></select></div>
               <div class="form-row"><label>Amount (BDT) *</label><input class="input" name="amount" required /></div>
             </div>
-            <div class="form-row"><label>Transaction ID (TrxID) *</label><input class="input" name="trxId" required /></div>
+            <div class="grid-2">
+              <div class="form-row"><label>Transaction ID (TrxID) *</label><input class="input" name="trxId" required /></div>
+              <div class="form-row"><label>Purpose</label><input class="input" name="purpose" value="General Relief" /></div>
+            </div>
             <button type="submit" class="btn btn-primary">Record Donation Info</button>
-            <div id="donateOk" class="ok-banner">Thank you! Your donation reference has been recorded.</div>
+            <div id="donateOk" class="ok-banner">Thank you! Your donation reference has been recorded to Funding sheet.</div>
           </form>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="sec-head">
+      <h2>Contact Us</h2>
+      <p>Have a question, partnership idea, or inquiry? Send us a message.</p>
+    </div>
+    <div class="box-card">
+      <form id="contactForm">
+        <div class="grid-3">
+          <div class="form-row"><label>Your Name *</label><input class="input" name="name" required /></div>
+          <div class="form-row"><label>Your Email *</label><input class="input" type="email" name="email" required /></div>
+          <div class="form-row"><label>Subject *</label><input class="input" name="subject" required /></div>
+        </div>
+        <div class="form-row"><label>Message *</label><textarea class="textarea" rows="3" name="message" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <div id="contactOk" class="ok-banner">Message sent! We will get back to you soon.</div>
+      </form>
     </div>
   </section>
 
@@ -684,7 +734,9 @@
         { id: "nt-13nov-launch", category: "Event", date: "13/11/2026", title: "Launch of the Shikhor Foundation Website", body: "Official launch announcement of the Shikhor Foundation website. Issued by Marketing Dept. to All Dept.", image: "" },
         { id: "nt-16nov-signin", category: "Order", date: "16/11/2026", title: "Mandatory Website Sign-In or Sign-Up", body: "Order for all members to complete mandatory website Sign-In or Sign-Up. Issued by Marketing Dept. to All Member.", image: "" }
       ],
-      gallery: [],
+      gallery: [
+        { id: "GAL-001", title: "Winter Relief Blanket Distribution Drive", category: "Event", date: "26 Nov 2026, 18:45:16", image: "gallery1.jpg" }
+      ],
       projects: [],
       volunteers: [
         { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
@@ -698,7 +750,7 @@
         { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
         { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
         { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Administrator", photo: "" },
+        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "logo.png" },
         { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
         { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
         { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
@@ -713,7 +765,7 @@
         { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
       ],
       chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join as Volunteer' or open our Volunteer Google Form to submit your details." },
+        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on this page or click 'Join via Google Form'." },
         { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
         { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
       ]
@@ -770,15 +822,24 @@
         site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
-        initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
-        gallery: Array.isArray(p.gallery) ? p.gallery : [],
+        initiatives: Array.isArray(p.initiatives) && p.initiatives.length ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
+        notices: Array.isArray(p.notices) && p.notices.length ? p.notices : structuredClone(DEFAULT_CMS.notices),
+        gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
         projects: Array.isArray(p.projects) ? p.projects : [],
-        volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
-        team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
-        perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
-        chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
+        volunteers: Array.isArray(p.volunteers) && p.volunteers.length ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
+        team: Array.isArray(p.team) && p.team.length ? p.team : structuredClone(DEFAULT_CMS.team),
+        perks: Array.isArray(p.perks) && p.perks.length ? p.perks : structuredClone(DEFAULT_CMS.perks),
+        chatFaq: Array.isArray(p.chatFaq) && p.chatFaq.length ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
       };
+    }
+
+    function postSheetPayload(payloadObj) {
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj)
+      }).catch(() => {});
     }
 
     function renderNoticesSection() {
@@ -805,7 +866,7 @@
             <span class="notice-meta">${esc(n.category)}</span>
             <span class="notice-meta">${esc(n.date)}</span>
             <h3 style="font-size:1.15rem;margin-bottom:8px;">${esc(n.title)}</h3>
-            <p class="notice-excerpt">${esc(n.body)}</p>
+            <p class="notice-excerpt">${esc(n.body || n.summary || "")}</p>
           </div>
           <div>
             <button type="button" class="btn btn-outline btn-sm" onclick="openNoticeModal(${i})">Read Full Notice</button>
@@ -825,7 +886,7 @@
       const imgEl = document.getElementById("modalImg");
       if (n.image) { imgEl.src = n.image; imgEl.style.display = "block"; }
       else { imgEl.src = ""; imgEl.style.display = "none"; }
-      document.getElementById("modalBody").textContent = n.body || "";
+      document.getElementById("modalBody").textContent = n.body || n.summary || "";
       document.getElementById("noticeModal").classList.add("open");
     };
 
@@ -984,27 +1045,49 @@
       document.getElementById("chatBox").classList.remove("open");
     });
 
-    document.getElementById("donationForm").addEventListener("submit", (e) => {
+    document.getElementById("donationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const fd = new FormData(e.target);
+      await postSheetPayload({
+        action: "SUBMIT_DONATION",
+        data: Object.fromEntries(fd.entries())
+      });
       document.getElementById("donateOk").style.display = "block";
+      e.target.reset();
+    });
+
+    document.getElementById("volunteerAppForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await postSheetPayload({
+        action: "SUBMIT_VOLUNTEER",
+        data: Object.fromEntries(fd.entries())
+      });
+      document.getElementById("volOk").style.display = "block";
+      e.target.reset();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await postSheetPayload({
+        action: "SUBMIT_CONTACT",
+        data: Object.fromEntries(fd.entries())
+      });
+      document.getElementById("contactOk").style.display = "block";
       e.target.reset();
     });
 
     function logVisitor(statusText) {
       const now = new Date();
       const stamp = now.toISOString().replace("T", " ").slice(0, 19);
-      const dev = `${navigator.platform || "Web"} | ${window.innerWidth}x${window.innerHeight}`;
+      const dev = `${navigator.platform || "Web"} | Screen: ${window.innerWidth}x${window.innerHeight}`;
       const payload = JSON.stringify({ sheet: "Visitor_Logs", row: [stamp, statusText, "Public Visitor", dev] });
       if (statusText.startsWith("Exited") && navigator.sendBeacon) {
         navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
         return;
       }
-      fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: payload
-      }).catch(() => {});
+      postSheetPayload({ sheet: "Visitor_Logs", row: [stamp, statusText, "Public Visitor", dev] });
     }
 
     (async function boot() {
