@@ -21,896 +21,492 @@
       --ink: #2C2019;
       --muted: #635247;
       --border: #D9CBB5;
-      --ok: #256341;
-      --ok-bg: #E2F1E8;
-      --err: #9B2C2C;
-      --err-bg: #FDECEC;
+      --danger: #B42318;
+      --success: #166534;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Inter', 'Hind Siliguri', sans-serif;
-      background: linear-gradient(180deg, #F3ECE0 0%, var(--cream) 100%);
+      background: linear-gradient(180deg, #F4EEE3 0%, var(--cream) 100%);
       color: var(--ink);
-      min-height: 100vh;
+      line-height: 1.55;
     }
-
     h1, h2, h3, h4 {
       font-family: 'Playfair Display', 'Hind Siliguri', serif;
       color: var(--deep-brown);
       margin-top: 0;
     }
 
-    .login-shell {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(182, 136, 90, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(59, 39, 28, 0.16), transparent 50%),
-        var(--cream);
-    }
-    .login-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 22px 48px rgba(38, 24, 16, 0.14);
-    }
-    .login-brand-ring {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: var(--cream);
-      border: 2px solid var(--warm-clay);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .login-brand-ring img { width: 52px; height: 52px; object-fit: contain; }
-
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: linear-gradient(90deg, var(--espresso) 0%, var(--deep-brown) 100%);
+      z-index: 80;
+      background: rgba(38, 24, 16, 0.96);
+      backdrop-filter: blur(10px);
       color: var(--cream);
-      padding: 13px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
       border-bottom: 1px solid rgba(229, 194, 149, 0.25);
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .topbar-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--cream);
-      padding: 4px;
-      object-fit: contain;
-    }
-    .badge {
-      background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown));
-      color: var(--white);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      min-height: calc(100vh - 66px);
-    }
-    .sidebar {
-      background: linear-gradient(180deg, #4A3224 0%, #352217 100%);
-      color: var(--sand-beige);
-      padding: 18px 12px;
-      border-right: 1px solid rgba(229, 194, 149, 0.18);
-    }
-    .sidebar-title {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold-soft);
-      padding: 0 10px 10px;
-      font-weight: 700;
-    }
-    .folder-btn {
-      width: 100%;
-      text-align: left;
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
-      margin-bottom: 5px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--sand-beige);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .folder-btn:hover { background: rgba(229, 194, 149, 0.12); color: var(--white); }
-    .folder-btn.active {
-      background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown));
-      color: var(--white);
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .f-pill {
-      background: rgba(0, 0, 0, 0.24);
-      color: var(--gold-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .sidebar-cloud-box {
-      margin-top: 16px;
-      padding: 13px 12px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(229, 194, 149, 0.2);
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-    .cloud-tag {
-      display: inline-block;
-      background: rgba(229, 194, 149, 0.18);
-      color: var(--gold-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .brand-wrap img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--cream);
+      padding: 3px;
+      object-fit: contain;
     }
 
-    .main-pane { padding: 26px; max-width: 1180px; width: 100%; }
-    .summary-strip {
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: 245px 1fr;
+      gap: 22px;
+      align-items: start;
     }
-    .mini-stat {
+
+    .sidebar {
+      position: sticky;
+      top: 74px;
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(59, 39, 28, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .mini-stat span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
+    .nav-item-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 600;
-      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .mini-stat strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.38rem;
-      color: var(--deep-brown);
+    .nav-item-btn:hover { background: var(--cream); }
+    .nav-item-btn.active {
+      background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown));
+      color: var(--white);
+    }
+    .count-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(182, 136, 90, 0.22);
+      color: inherit;
     }
 
     .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 26px rgba(59, 39, 28, 0.06);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(59, 39, 28, 0.06);
     }
-    .card-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .filter-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .search-box, .filter-select {
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      font-size: 0.85rem;
-    }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
 
-    .form-row { margin-bottom: 14px; }
-    .form-row label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 6px; color: var(--deep-brown); }
-    .input, .select, .textarea {
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--deep-brown);
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
       width: 100%;
-      padding: 10px 13px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
       border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.93rem;
+      border: 1px solid var(--border);
       background: #FCFBF8;
+      font-family: inherit;
+      font-size: 0.88rem;
       color: var(--ink);
     }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      background: var(--white);
-      border-color: var(--warm-clay);
-      box-shadow: 0 0 0 3px rgba(182, 136, 90, 0.18);
-    }
+    textarea { min-height: 86px; resize: vertical; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.87rem;
       text-decoration: none;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-primary { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
-    .btn-accent { background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown)); color: var(--white); }
-    .btn-danger { background: #9B2C2C; color: var(--white); }
-    .btn-outline { background: var(--white); border: 1.5px solid var(--earth-brown); color: var(--earth-brown); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-soft), var(--warm-clay)); color: var(--espresso); }
+    .btn-dark { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--deep-brown); border-color: var(--border); }
+    .btn-move { background: var(--cream); color: var(--deep-brown); border-color: var(--warm-clay); font-weight: 700; }
+    .btn-danger { background: #FEF2F2; color: var(--danger); border-color: #FECACA; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
 
-    .upload-box {
+    .list-row {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 14px;
-      border: 1.5px dashed var(--warm-clay);
-      border-radius: 12px;
-      background: var(--cream);
-    }
-    .thumb-preview {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--warm-clay);
-      background: var(--white);
-    }
-    .upload-meta { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .url-inline-input {
-      flex: 1;
-      min-width: 210px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      font-size: 0.84rem;
-    }
-
-    /* Multi-image tray */
-    .multi-upload-panel {
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
       padding: 14px;
-      border: 1.5px dashed var(--warm-clay);
-      border-radius: 12px;
-      background: var(--cream);
-    }
-    .multi-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #FFFEFC;
       margin-bottom: 10px;
     }
-    .multi-thumbs-grid {
+    .row-main {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
     }
-    .multi-thumb-card {
-      position: relative;
-      width: 78px;
-      height: 78px;
+    .thumb {
+      width: 64px;
+      height: 64px;
       border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid var(--warm-clay);
-      background: var(--white);
-    }
-    .multi-thumb-card img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
-      display: block;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      flex-shrink: 0;
     }
-    .multi-thumb-remove {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(155, 44, 44, 0.92);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+    .row-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      line-height: 1;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
     }
-    .multi-thumb-index {
-      position: absolute;
-      left: 3px;
-      bottom: 3px;
-      background: rgba(38, 24, 16, 0.82);
-      color: var(--gold-soft);
-      font-size: 10px;
+    .pos-tag {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sand-beige);
+      color: var(--deep-brown);
+    }
+    .preview-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .preview-strip img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
-    .folder-panel { display: none; }
-    .folder-panel.active { display: block; animation: panelIn 0.24s ease; }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .list-row {
+    /* Extra Section Up/Down Bar */
+    .sec-order-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: #FCFBF8;
+      gap: 8px;
       flex-wrap: wrap;
-    }
-    .row-left { display: flex; align-items: center; gap: 12px; }
-    .row-avatar {
-      width: 46px;
-      height: 46px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
       border-radius: 10px;
-      object-fit: cover;
-      border: 2px solid var(--warm-clay);
-      background: var(--white);
-    }
-    .cat-pill {
-      display: inline-block;
-      background: var(--sand-beige);
-      color: var(--deep-brown);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      margin-left: 6px;
+      background: var(--cream);
+      border: 1px solid var(--border);
     }
 
-    .msg {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: none;
-    }
-    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #B7DEC6; }
-    .msg.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #F3C2C2; }
-
-    .toast-bar {
+    .toast {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: 20px;
+      bottom: 20px;
       z-index: 300;
       background: var(--espresso);
-      color: var(--cream);
+      color: var(--gold-soft);
       border: 1px solid var(--warm-clay);
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.84rem;
       font-weight: 600;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
-    .toast-bar.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 1050px) {
-      .summary-strip { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 860px) {
-      .workspace { grid-template-columns: 1fr; }
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid rgba(229, 194, 149, 0.2);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .sidebar-title, .sidebar-cloud-box { display: none; }
-      .folder-btn { width: auto; margin-bottom: 0; }
-      .grid-2, .summary-strip { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+      .nav-item-btn { width: auto; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div id="loginBox" class="login-shell">
-    <div class="login-card">
-      <div style="text-align:center;margin-bottom:20px;">
-        <div class="login-brand-ring"><img src="logo.png" alt="Shikhor Foundation" onerror="this.style.display='none'" /></div>
-        <h1 style="font-size:1.55rem;margin-bottom:4px;">Shikhor Admin Studio</h1>
-        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Enter your Admin Username &amp; Password manually</p>
-      </div>
-      <form id="loginForm" autocomplete="off">
-        <div class="form-row">
-          <label for="usernameInput">Admin Username</label>
-          <input id="usernameInput" class="input" type="text" name="username" autocomplete="off" required />
-        </div>
-        <div class="form-row">
-          <label for="passwordInput">Password</label>
-          <input id="passwordInput" class="input" type="password" name="password" autocomplete="new-password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px 16px;">Sign In to Studio</button>
-        <div id="loginMsg" class="msg"></div>
-      </form>
-    </div>
-  </div>
+  <div id="toast" class="toast">Saved!</div>
 
-  <div id="dashBox" style="display:none;">
-    <header class="topbar">
-      <div class="topbar-left">
-        <img class="topbar-logo" src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
-          <strong style="font-family:'Playfair Display',serif;font-size:1.08rem;">SHIKHOR ADMIN STUDIO</strong>
-          <div id="whoAmI" style="font-size:0.8rem;color:var(--gold-soft);"></div>
+          <strong style="font-size:0.98rem;">SHIKHOR ADMIN STUDIO</strong>
+          <div style="font-size:0.74rem;color:var(--gold-soft);">12 Sectors • Position Up / Down Control</div>
         </div>
       </div>
-
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="roleTag" class="badge"></span>
-        <a href="index.html" target="_blank" class="btn btn-accent btn-sm">Open Live Website</a>
-        <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export Backup</button>
-        <button type="button" id="importJsonBtn" class="btn btn-outline btn-sm">Import Backup</button>
-        <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
-        <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm">Reset Defaults</button>
-        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline btn-sm">View Website</a>
+        <button type="button" class="btn btn-gold btn-sm" onclick="saveAll(true)">Save All Changes</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="resetDefaults()">Reset Default</button>
       </div>
-    </header>
-
-    <div class="workspace">
-      <aside class="sidebar">
-        <div class="sidebar-title">Website Sections</div>
-        <button type="button" class="folder-btn active" data-folder="f-hero"><span>1. Hero &amp; Brand</span><span class="f-pill">UI</span></button>
-        <button type="button" class="folder-btn" data-folder="f-stats"><span>2. Stats Counters</span><span class="f-pill">4</span></button>
-        <button type="button" class="folder-btn" data-folder="f-about"><span>3. About &amp; Mission</span><span class="f-pill">TXT</span></button>
-        <button type="button" class="folder-btn" data-folder="f-founder"><span>4. Founder's Note</span><span class="f-pill">NOTE</span></button>
-        <button type="button" class="folder-btn" data-folder="f-initiatives"><span>5. Initiatives</span><span class="f-pill" id="badgeInit">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices / News</span><span class="f-pill" id="badgeNotice">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field &amp; Gallery</span><span class="f-pill" id="badgeGallery">1</span></button>
-        <button type="button" class="folder-btn" data-folder="f-projects"><span>8. Group Work</span><span class="f-pill" id="badgeProj">0</span></button>
-        <button type="button" class="folder-btn" data-folder="f-volunteers"><span>9. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-team"><span>10. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
-        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Perks</span><span class="f-pill" id="badgePerk">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
-
-        <div class="sidebar-cloud-box">
-          <div class="cloud-tag">PERMANENT STORAGE</div>
-          <div id="storageQuotaDisp">IndexedDB + localStorage active. Never auto-deleted.</div>
-        </div>
-      </aside>
-
-      <main class="main-pane">
-        <div class="summary-strip">
-          <div class="mini-stat"><span>Team Roster</span><strong id="sumTeam">14</strong></div>
-          <div class="mini-stat"><span>Notices / News</span><strong id="sumNotices">3</strong></div>
-          <div class="mini-stat"><span>Initiatives</span><strong id="sumInit">3</strong></div>
-          <div class="mini-stat"><span>Gallery Items</span><strong id="sumGallery">1</strong></div>
-        </div>
-
-        <section id="f-hero" class="folder-panel active">
-          <div class="card">
-            <h2>1. Hero, Brand &amp; Form Links</h2>
-            <form id="heroForm">
-              <div class="grid-2">
-                <div class="form-row"><label>Organization Name</label><input class="input" id="sBrandName" required /></div>
-                <div class="form-row"><label>Tagline</label><input class="input" id="sTagline" required /></div>
-              </div>
-              <div class="grid-2">
-                <div class="form-row"><label>Hero Headline</label><input class="input" id="sHeroTitle" required /></div>
-                <div class="form-row"><label>Volunteer Google Form URL</label><input class="input" id="sVolunteerFormUrl" required /></div>
-              </div>
-              <div class="form-row"><label>Hero Subtitle</label><textarea class="textarea" rows="2" id="sHeroSubtitle" required></textarea></div>
-              <div class="form-row">
-                <label>Foundation Logo (Any Image File, URL, or Path)</label>
-                <input type="file" id="pickHeroLogo" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevHeroLogo" class="thumb-preview" src="logo.png" alt="Logo" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="sHeroLogo" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnHeroLogo">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearHeroLogo">Clear</button>
-                  <span class="upload-meta" id="lblHeroLogo">All image types supported</span>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish to Website</button>
-              <div id="msgHero" class="msg"></div>
-            </form>
-          </div>
-        </section>
-
-        <section id="f-stats" class="folder-panel">
-          <div class="card">
-            <h2>2. Stats Counters</h2>
-            <form id="statsForm">
-              <div class="form-row"><label>Stat 1 Label (Count auto-syncs with Team Members)</label><input class="input" id="stLabel1" required /></div>
-              <div class="grid-2">
-                <div class="form-row"><label>Stat 2 Value</label><input class="input" id="stVal2" required /></div>
-                <div class="form-row"><label>Stat 2 Label</label><input class="input" id="stLabel2" required /></div>
-              </div>
-              <div class="grid-2">
-                <div class="form-row"><label>Stat 3 Value</label><input class="input" id="stVal3" required /></div>
-                <div class="form-row"><label>Stat 3 Label</label><input class="input" id="stLabel3" required /></div>
-              </div>
-              <div class="grid-2">
-                <div class="form-row"><label>Stat 4 Value</label><input class="input" id="stVal4" required /></div>
-                <div class="form-row"><label>Stat 4 Label</label><input class="input" id="stLabel4" required /></div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish Stats</button>
-              <div id="msgStats" class="msg"></div>
-            </form>
-          </div>
-        </section>
-
-        <section id="f-about" class="folder-panel">
-          <div class="card">
-            <h2>3. About, Mission &amp; Vision</h2>
-            <form id="aboutForm">
-              <div class="form-row"><label>About Heading</label><input class="input" id="abHeading" required /></div>
-              <div class="form-row"><label>About Description</label><textarea class="textarea" rows="3" id="abDesc" required></textarea></div>
-              <div class="form-row"><label>Our Mission</label><textarea class="textarea" rows="3" id="abMission" required></textarea></div>
-              <div class="form-row"><label>Our Vision</label><textarea class="textarea" rows="3" id="abVision" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish About</button>
-              <div id="msgAbout" class="msg"></div>
-            </form>
-          </div>
-        </section>
-
-        <section id="f-founder" class="folder-panel">
-          <div class="card">
-            <h2>4. Founder's Note</h2>
-            <form id="founderForm">
-              <div class="grid-2">
-                <div class="form-row"><label>Founder Name</label><input class="input" id="fName" required /></div>
-                <div class="form-row"><label>Role Pill Text</label><input class="input" id="fRole" required /></div>
-              </div>
-              <div class="form-row">
-                <label>Founder Photo (Any Image File, URL, or Path)</label>
-                <input type="file" id="pickFounderPhoto" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevFounderPhoto" class="thumb-preview" src="zarif.jpg" alt="Founder" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="fPhoto" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnFounderPhoto">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearFounderPhoto">Clear</button>
-                  <span class="upload-meta" id="lblFounderPhoto">All image types supported</span>
-                </div>
-              </div>
-              <div class="form-row"><label>Speech Heading</label><input class="input" id="fHeading" required /></div>
-              <div class="form-row"><label>Paragraph 1</label><textarea class="textarea" rows="3" id="fPara1" required></textarea></div>
-              <div class="form-row"><label>Paragraph 2</label><textarea class="textarea" rows="3" id="fPara2" required></textarea></div>
-              <div class="form-row"><label>Signature</label><input class="input" id="fSign" required /></div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish Founder's Note</button>
-              <div id="msgFounder" class="msg"></div>
-            </form>
-          </div>
-        </section>
-
-        <section id="f-initiatives" class="folder-panel">
-          <div class="card">
-            <h2>5. Initiatives (Add / Edit / Delete)</h2>
-            <form id="initForm">
-              <input type="hidden" id="initEditId" />
-              <div class="form-row"><label>Initiative Title *</label><input class="input" id="initTitle" required /></div>
-              <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="initDesc" required></textarea></div>
-              <button type="submit" class="btn btn-primary" id="initSaveBtn">Save Initiative</button>
-              <div id="msgInit" class="msg"></div>
-            </form>
-          </div>
-          <div class="card"><h3>All Initiatives</h3><div id="listInit"></div></div>
-        </section>
-
-        <section id="f-notices" class="folder-panel">
-          <div class="card">
-            <h2>6. Notices / News (0, 1, or Multiple Photos Allowed)</h2>
-            <form id="noticeForm">
-              <input type="hidden" id="noticeEditId" />
-              <div class="grid-3">
-                <div class="form-row"><label>Title / News Headline *</label><input class="input" id="noticeTitle" required /></div>
-                <div class="form-row">
-                  <label>Category *</label>
-                  <select class="select" id="noticeCategory">
-                    <option value="Notice">Notice</option>
-                    <option value="Event">Event</option>
-                    <option value="Urgent">Urgent</option>
-                    <option value="Appointment">Appointment</option>
-                    <option value="Order">Order</option>
-                    <option value="News">News</option>
-                    <option value="Post">Post</option>
-                  </select>
-                </div>
-                <div class="form-row"><label>Issued Date *</label><input class="input" id="noticeDate" required /></div>
-              </div>
-              <div class="form-row"><label>Body / News Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
-
-              <div class="form-row">
-                <label>News / Notice Images (Select 1 or many like 10+ photos; adding more appends to the list)</label>
-                <input type="file" id="pickNoticeMulti" accept="image/*" multiple style="display:none;" />
-                <div class="multi-upload-panel">
-                  <div class="multi-controls">
-                    <button type="button" class="btn btn-accent btn-sm" id="btnAddNoticeMulti">+ Add Image(s)</button>
-                    <button type="button" class="btn btn-outline btn-sm" id="btnAddNoticeUrl">+ Add by URL/Path</button>
-                    <button type="button" class="btn btn-danger btn-sm" id="btnClearNoticeMulti">Clear All Images</button>
-                    <span class="upload-meta" id="lblNoticeMultiCount">0 images attached (optional)</span>
-                  </div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <input type="text" class="url-inline-input" id="noticeUrlInput" placeholder="Optional: paste image URL or filename and click '+ Add by URL/Path'" />
-                  </div>
-                  <div id="noticeMultiThumbs" class="multi-thumbs-grid"></div>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Publish Notice</button>
-              <div id="msgNotice" class="msg"></div>
-            </form>
-          </div>
-          <div class="card">
-            <div class="card-head-row">
-              <h3 style="margin:0;">All Notices / News</h3>
-              <div class="filter-controls">
-                <select class="filter-select" id="filterNoticeCategory">
-                  <option value="">All Categories</option>
-                  <option value="Notice">Notice</option>
-                  <option value="Event">Event</option>
-                  <option value="Urgent">Urgent</option>
-                  <option value="Appointment">Appointment</option>
-                  <option value="Order">Order</option>
-                </select>
-                <input type="text" class="search-box" id="searchNoticeInput" placeholder="Search notices..." />
-              </div>
-            </div>
-            <div id="listNotice"></div>
-          </div>
-        </section>
-
-        <section id="f-showcase" class="folder-panel">
-          <div class="card">
-            <h2>7. Field Showcase &amp; Gallery</h2>
-            <form id="showcaseForm">
-              <div class="grid-2">
-                <div class="form-row"><label>Section Heading</label><input class="input" id="shHeading" required /></div>
-                <div class="form-row"><label>Section Subtitle</label><input class="input" id="shSub" required /></div>
-              </div>
-              <div class="form-row"><label>Featured Card Title</label><input class="input" id="shTitle" required /></div>
-              <div class="form-row"><label>Featured Card Description</label><textarea class="textarea" rows="3" id="shBody" required></textarea></div>
-              <div class="form-row">
-                <label>Featured Showcase Photo (Any Image File, URL, or Path)</label>
-                <input type="file" id="pickShowcaseImg" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevShowcaseImg" class="thumb-preview" src="gallery1.jpg" alt="Showcase" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="shImgData" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnShowcaseImg">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearShowcaseImg">Clear</button>
-                  <span class="upload-meta" id="lblShowcaseImg">All image types supported</span>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Showcase</button>
-              <div id="msgShowcase" class="msg"></div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Gallery Items</h3>
-            <form id="galleryForm">
-              <input type="hidden" id="galEditId" />
-              <div class="grid-3">
-                <div class="form-row"><label>Title / Caption *</label><input class="input" id="galTitle" required /></div>
-                <div class="form-row"><label>Category</label><input class="input" id="galCategory" value="Event" required /></div>
-                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 01 Dec 2026" /></div>
-              </div>
-              <div class="form-row">
-                <label>Gallery Image (Any Image File, URL, or Path) *</label>
-                <input type="file" id="pickGalleryImg" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevGalleryImg" class="thumb-preview" src="gallery1.jpg" alt="Gallery" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="galImage" placeholder="Upload any image or enter URL / file path" required />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnGalleryImg">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearGalleryImg">Clear</button>
-                  <span class="upload-meta" id="lblGalleryImg">All image types supported</span>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Gallery Item</button>
-              <div id="msgGallery" class="msg"></div>
-            </form>
-            <div id="listGallery" style="margin-top:16px;"></div>
-          </div>
-        </section>
-
-        <section id="f-projects" class="folder-panel">
-          <div class="card">
-            <h2>8. Group Work / Projects</h2>
-            <form id="projectForm">
-              <input type="hidden" id="projEditId" />
-              <div class="grid-3">
-                <div class="form-row"><label>Project Title *</label><input class="input" id="projTitle" required /></div>
-                <div class="form-row"><label>Category</label><input class="input" id="projCategory" value="Relief & Care" required /></div>
-                <div class="form-row"><label>Status</label><input class="input" id="projStatus" value="Active" required /></div>
-              </div>
-              <div class="grid-3">
-                <div class="form-row"><label>Target Beneficiaries</label><input class="input" id="projBen" placeholder="e.g. 50+ Families" /></div>
-                <div class="form-row"><label>Location</label><input class="input" id="projLoc" placeholder="e.g. Dhaka, Bangladesh" /></div>
-                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 01 Dec 2026" /></div>
-              </div>
-              <div class="form-row">
-                <label>Project Image (Any Image File, URL, or Path)</label>
-                <input type="file" id="pickProjImg" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevProjImg" class="thumb-preview" src="logo.png" alt="Project" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="projImg" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnProjImg">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearProjImg">Clear</button>
-                  <span class="upload-meta" id="lblProjImg">All image types supported</span>
-                </div>
-              </div>
-              <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="projDesc" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Save Group Work</button>
-              <div id="msgProj" class="msg"></div>
-            </form>
-          </div>
-          <div class="card"><h3>All Group Work Projects</h3><div id="listProj"></div></div>
-        </section>
-
-        <section id="f-volunteers" class="folder-panel">
-          <div class="card">
-            <h2>9. Our Volunteers (Add / Edit / Delete)</h2>
-            <form id="volListForm">
-              <input type="hidden" id="volEditId" />
-              <div class="grid-2">
-                <div class="form-row"><label>Group / Team Title *</label><input class="input" id="volName" required /></div>
-                <div class="form-row"><label>Focus Role *</label><input class="input" id="volRole" required /></div>
-              </div>
-              <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="volNote" required></textarea></div>
-              <button type="submit" class="btn btn-primary" id="volSaveBtn">Save Volunteer Group</button>
-              <div id="msgVol" class="msg"></div>
-            </form>
-          </div>
-          <div class="card"><h3>Volunteer Groups</h3><div id="listVol"></div></div>
-        </section>
-
-        <section id="f-team" class="folder-panel">
-          <div class="card">
-            <h2>10. Our People / Team (Add / Edit / Delete)</h2>
-            <form id="teamForm">
-              <input type="hidden" id="teamEditId" />
-              <div class="grid-2">
-                <div class="form-row"><label>Name *</label><input class="input" id="teamName" required /></div>
-                <div class="form-row"><label>Designation *</label><input class="input" id="teamRole" required /></div>
-              </div>
-              <div class="form-row">
-                <label>Member Photo (Any Image File, URL, or Path)</label>
-                <input type="file" id="pickTeamPhoto" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevTeamPhoto" class="thumb-preview" src="logo.png" alt="Member" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="teamPhotoData" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnTeamPhoto">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearTeamPhoto">Clear</button>
-                  <span class="upload-meta" id="lblTeamPhoto">All image types supported</span>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary" id="teamSaveBtn">Save Member</button>
-              <div id="msgTeam" class="msg"></div>
-            </form>
-          </div>
-          <div class="card">
-            <div class="card-head-row">
-              <h3 style="margin:0;">Team Members</h3>
-              <input type="text" class="search-box" id="searchTeamInput" placeholder="Search name or role..." />
-            </div>
-            <div id="listTeam"></div>
-          </div>
-        </section>
-
-        <section id="f-donate" class="folder-panel">
-          <div class="card">
-            <h2>11. bKash, Nagad &amp; Volunteer Perks</h2>
-            <form id="donateNumForm">
-              <div class="grid-2">
-                <div class="form-row"><label>bKash Number</label><input class="input" id="setBkash" required /></div>
-                <div class="form-row"><label>Nagad Number</label><input class="input" id="setNagad" required /></div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Payment Numbers</button>
-              <div id="msgDonate" class="msg"></div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Volunteer Facilities / Perks</h3>
-            <form id="perkForm">
-              <input type="hidden" id="perkEditId" />
-              <div class="form-row"><label>Facility Title *</label><input class="input" id="perkTitle" required /></div>
-              <div class="form-row"><label>Facility Details *</label><input class="input" id="perkDesc" required /></div>
-              <button type="submit" class="btn btn-primary">Save Facility</button>
-              <div id="msgPerk" class="msg"></div>
-            </form>
-            <div id="listPerk" style="margin-top:14px;"></div>
-          </div>
-        </section>
-
-        <section id="f-contact" class="folder-panel">
-          <div class="card">
-            <h2>12. Contact, Social &amp; Footer</h2>
-            <form id="contactSetForm">
-              <div class="grid-2">
-                <div class="form-row"><label>Official Email</label><input class="input" id="setEmail" required /></div>
-                <div class="form-row"><label>WhatsApp Display</label><input class="input" id="setWa" required /></div>
-              </div>
-              <div class="grid-2">
-                <div class="form-row"><label>Facebook URL</label><input class="input" id="setFb" required /></div>
-                <div class="form-row"><label>Instagram URL</label><input class="input" id="setInsta" required /></div>
-              </div>
-              <div class="form-row"><label>Footer Copyright Text</label><input class="input" id="setCopy" required /></div>
-              <button type="submit" class="btn btn-primary">Save Contact &amp; Footer</button>
-              <div id="msgContact" class="msg"></div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Left Chatbox Auto-Reply FAQs</h3>
-            <form id="faqForm">
-              <input type="hidden" id="faqEditId" />
-              <div class="form-row"><label>Question *</label><input class="input" id="faqQ" required /></div>
-              <div class="form-row"><label>Auto Answer *</label><textarea class="textarea" rows="2" id="faqA" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Save FAQ</button>
-              <div id="msgFaq" class="msg"></div>
-            </form>
-            <div id="listFaq" style="margin-top:14px;"></div>
-          </div>
-        </section>
-      </main>
     </div>
-  </div>
+  </header>
 
-  <div class="toast-bar" id="toastBar">Saved permanently!</div>
+  <div class="layout">
+    <aside class="sidebar" id="sectorNav">
+      <button type="button" class="nav-item-btn active" data-sec="sec-site"><span>1. Site &amp; Hero</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-stats"><span>2. Stats Counter</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-about"><span>3. About &amp; Mission</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-founder"><span>4. Founder</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-initiatives"><span>5. Initiatives</span><span class="count-badge" id="cnt-initiatives">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-notices"><span>6. Notices</span><span class="count-badge" id="cnt-notices">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-gallery"><span>7. Field Gallery</span><span class="count-badge" id="cnt-gallery">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-projects"><span>8. Group Work</span><span class="count-badge" id="cnt-projects">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-volunteers"><span>9. Volunteers</span><span class="count-badge" id="cnt-volunteers">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-team"><span>10. Our People / Team</span><span class="count-badge" id="cnt-team">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-donate"><span>11. Donate &amp; Perks</span><span class="count-badge" id="cnt-perks">0</span></button>
+      <button type="button" class="nav-item-btn" data-sec="sec-faq"><span>12. Chat FAQ</span><span class="count-badge" id="cnt-faq">0</span></button>
+    </aside>
+
+    <main>
+      <!-- 1. Site & Hero -->
+      <section id="sec-site" class="section-panel active card">
+        <h2>1. Site &amp; Hero Settings</h2>
+        <div class="grid-2">
+          <div class="field"><label>Brand Name</label><input type="text" id="site_brandName" /></div>
+          <div class="field"><label>Tagline</label><input type="text" id="site_tagline" /></div>
+          <div class="field"><label>Hero Title</label><input type="text" id="site_heroTitle" /></div>
+          <div class="field"><label>Volunteer Form URL</label><input type="url" id="site_volunteerFormUrl" /></div>
+        </div>
+        <div class="field"><label>Hero Subtitle</label><textarea id="site_heroSubtitle"></textarea></div>
+        <div class="grid-2">
+          <div class="field"><label>Email</label><input type="text" id="site_email" /></div>
+          <div class="field"><label>WhatsApp Display</label><input type="text" id="site_whatsapp" /></div>
+          <div class="field"><label>Facebook URL</label><input type="url" id="site_facebookUrl" /></div>
+          <div class="field"><label>Instagram URL</label><input type="url" id="site_instagramUrl" /></div>
+        </div>
+        <div class="field"><label>Copyright Text</label><input type="text" id="site_copyright" /></div>
+        <button type="button" class="btn btn-dark" onclick="syncFormsToState(); saveAll(true);">Save Site Settings</button>
+      </section>
+
+      <!-- 2. Stats -->
+      <section id="sec-stats" class="section-panel card">
+        <h2>2. Impact Stats</h2>
+        <p style="color:var(--muted);font-size:0.86rem;">Stat 1 count automatically reflects Our People / Team total.</p>
+        <div class="grid-2">
+          <div class="field"><label>Stat 1 Label</label><input type="text" id="stat_label1" /></div>
+          <div class="field"><label>Stat 2 Value</label><input type="text" id="stat_val2" /></div>
+          <div class="field"><label>Stat 2 Label</label><input type="text" id="stat_label2" /></div>
+          <div class="field"><label>Stat 3 Value</label><input type="text" id="stat_val3" /></div>
+          <div class="field"><label>Stat 3 Label</label><input type="text" id="stat_label3" /></div>
+          <div class="field"><label>Stat 4 Value</label><input type="text" id="stat_val4" /></div>
+          <div class="field"><label>Stat 4 Label</label><input type="text" id="stat_label4" /></div>
+        </div>
+        <button type="button" class="btn btn-dark" onclick="syncFormsToState(); saveAll(true);">Save Stats</button>
+      </section>
+
+      <!-- 3. About -->
+      <section id="sec-about" class="section-panel card">
+        <h2>3. About, Mission &amp; Vision</h2>
+        <div class="field"><label>About Heading</label><input type="text" id="site_aboutHeading" /></div>
+        <div class="field"><label>About Description</label><textarea id="site_aboutDesc"></textarea></div>
+        <div class="field"><label>Mission</label><textarea id="site_mission"></textarea></div>
+        <div class="field"><label>Vision</label><textarea id="site_vision"></textarea></div>
+        <button type="button" class="btn btn-dark" onclick="syncFormsToState(); saveAll(true);">Save About Section</button>
+      </section>
+
+      <!-- 4. Founder -->
+      <section id="sec-founder" class="section-panel card">
+        <h2>4. Founder Message</h2>
+        <div class="grid-2">
+          <div class="field"><label>Name</label><input type="text" id="founder_name" /></div>
+          <div class="field"><label>Role</label><input type="text" id="founder_role" /></div>
+        </div>
+        <div class="field"><label>Quote / Heading</label><input type="text" id="founder_heading" /></div>
+        <div class="field"><label>Paragraph 1</label><textarea id="founder_para1"></textarea></div>
+        <div class="field"><label>Paragraph 2</label><textarea id="founder_para2"></textarea></div>
+        <div class="field"><label>Signature</label><input type="text" id="founder_sign" /></div>
+        <button type="button" class="btn btn-dark" onclick="syncFormsToState(); saveAll(true);">Save Founder Info</button>
+      </section>
+
+      <!-- 5. Initiatives -->
+      <section id="sec-initiatives" class="section-panel card">
+        <h2>5. Initiatives (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Title</label><input type="text" id="init_title" placeholder="Initiative title" /></div>
+          <div class="field"><label>Short Description</label><input type="text" id="init_desc" placeholder="Short summary" /></div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="addInitiative()">+ Add Initiative</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-initiatives"></div>
+      </section>
+
+      <!-- 6. Notices -->
+      <section id="sec-notices" class="section-panel card">
+        <h2>6. Notices &amp; Circulars (Multi-Photo + Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Notice Title</label><input type="text" id="notice_title" /></div>
+          <div class="field">
+            <label>Category</label>
+            <select id="notice_category">
+              <option value="Notice">Notice</option>
+              <option value="Event">Event</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Appointment">Appointment</option>
+              <option value="Order">Order</option>
+            </select>
+          </div>
+          <div class="field"><label>Date</label><input type="text" id="notice_date" placeholder="e.g. 01 Dec 2026" /></div>
+          <div class="field">
+            <label>Photos (1st photo = Cover, all photos shown inside modal)</label>
+            <input type="file" id="notice_files" accept="image/*" multiple onchange="handleNoticeFilesPreview(this.files)" />
+            <div id="notice_preview" class="preview-strip"></div>
+          </div>
+        </div>
+        <div class="field"><label>Notice Body</label><textarea id="notice_body"></textarea></div>
+        <button type="button" class="btn btn-gold" onclick="addNotice()">+ Publish Notice</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-notices"></div>
+      </section>
+
+      <!-- 7. Gallery -->
+      <section id="sec-gallery" class="section-panel card">
+        <h2>7. Field Gallery (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Photo Title</label><input type="text" id="gal_title" /></div>
+          <div class="field"><label>Category</label><input type="text" id="gal_category" placeholder="Event / Relief / Tree Plantation" /></div>
+          <div class="field"><label>Date</label><input type="text" id="gal_date" /></div>
+          <div class="field"><label>Upload Photo</label><input type="file" id="gal_file" accept="image/*" /></div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="addGalleryItem()">+ Add to Gallery</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-gallery"></div>
+      </section>
+
+      <!-- 8. Group Work / Projects -->
+      <section id="sec-projects" class="section-panel card">
+        <h2>8. Group Work &amp; Projects (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Project Title</label><input type="text" id="proj_title" /></div>
+          <div class="field"><label>Status</label><input type="text" id="proj_status" value="Active" /></div>
+          <div class="field"><label>Category</label><input type="text" id="proj_category" /></div>
+          <div class="field"><label>Location</label><input type="text" id="proj_location" /></div>
+          <div class="field"><label>Beneficiaries</label><input type="text" id="proj_beneficiaries" /></div>
+          <div class="field"><label>Photo</label><input type="file" id="proj_file" accept="image/*" /></div>
+        </div>
+        <div class="field"><label>Description</label><textarea id="proj_desc"></textarea></div>
+        <button type="button" class="btn btn-gold" onclick="addProject()">+ Add Project</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-projects"></div>
+      </section>
+
+      <!-- 9. Volunteers -->
+      <section id="sec-volunteers" class="section-panel card">
+        <h2>9. Volunteer Wings (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Wing / Name</label><input type="text" id="vol_name" /></div>
+          <div class="field"><label>Role / Focus</label><input type="text" id="vol_role" /></div>
+        </div>
+        <div class="field"><label>Note</label><input type="text" id="vol_note" /></div>
+        <button type="button" class="btn btn-gold" onclick="addVolunteer()">+ Add Volunteer Wing</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-volunteers"></div>
+      </section>
+
+      <!-- 10. Our People / Team -->
+      <section id="sec-team" class="section-panel card">
+        <h2>10. Our People / Team (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Member Name</label><input type="text" id="team_name" /></div>
+          <div class="field"><label>Designation / Role</label><input type="text" id="team_role" /></div>
+        </div>
+        <div class="field"><label>Photo</label><input type="file" id="team_file" accept="image/*" /></div>
+        <button type="button" class="btn btn-gold" onclick="addTeamMember()">+ Add Team Member</button>
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <div id="list-team"></div>
+      </section>
+
+      <!-- 11. Donate & Perks -->
+      <section id="sec-donate" class="section-panel card">
+        <h2>11. Donate Numbers &amp; Volunteer Perks (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>bKash Number</label><input type="text" id="site_bkashNumber" /></div>
+          <div class="field"><label>Nagad Number</label><input type="text" id="site_nagadNumber" /></div>
+        </div>
+        <button type="button" class="btn btn-dark" style="margin-bottom:18px;" onclick="syncFormsToState(); saveAll(true);">Save Payment Numbers</button>
+        <hr style="margin:6px 0 18px;border:none;border-top:1px solid var(--border);" />
+        <h3>Volunteer Perks</h3>
+        <div class="grid-2">
+          <div class="field"><label>Perk Title</label><input type="text" id="perk_title" /></div>
+          <div class="field"><label>Perk Description</label><input type="text" id="perk_desc" /></div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="addPerk()">+ Add Perk</button>
+        <div id="list-perks" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 12. Chat FAQ -->
+      <section id="sec-faq" class="section-panel card">
+        <h2>12. Assistant FAQ (With Up / Down Position)</h2>
+        <div class="grid-2">
+          <div class="field"><label>Question</label><input type="text" id="faq_q" /></div>
+          <div class="field"><label>Answer</label><input type="text" id="faq_a" /></div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="addFaq()">+ Add FAQ</button>
+        <div id="list-faq" style="margin-top:14px;"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
-    const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
-    const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
-
-    const ADMIN_ACCOUNTS = {
-      "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN" },
-      "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN" },
-      "shikhor@bd-001": { adminId: "ADMIN-003", role: "REGULAR_ADMIN" },
-      "shikhor@bd-0001": { adminId: "ADMIN-004", role: "REGULAR_ADMIN" },
-      "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN" }
-    };
 
     const DEFAULT_CMS = {
       site: {
@@ -952,104 +548,35 @@
         role: "Founder & CEO / President",
         photo: "zarif.jpg",
         heading: "“Together For A Better Tomorrow”",
-        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
-        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
+        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises.",
+        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities.",
         sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
       },
-      initiatives: [
-        { id: "in-1", title: "Education & Literacy", desc: "Supporting learning resources, student encouragement, and grassroots mentorship." },
-        { id: "in-2", title: "Environmental Protection", desc: "Promoting local greening, cleanliness, and youth climate responsibility." },
-        { id: "in-3", title: "Humanitarian Support", desc: "Coordinating dignified assistance for families during seasonal and local hardship." }
-      ],
-      notices: [
-        {
-          id: "nt-11nov-vp",
-          category: "Appointment",
-          date: "11/11/2026",
-          title: "New V.P. Appointment",
-          body: "Official notice regarding the appointment of a new Vice President. Issued by Administration Dept. to All Dept.",
-          image: "",
-          images: []
-        },
-        {
-          id: "nt-13nov-launch",
-          category: "Event",
-          date: "13/11/2026",
-          title: "Launch of the Shikhor Foundation Website",
-          body: "Official launch announcement of the Shikhor Foundation website. Issued by Marketing Dept. to All Dept.",
-          image: "",
-          images: []
-        },
-        {
-          id: "nt-16nov-signin",
-          category: "Order",
-          date: "16/11/2026",
-          title: "Mandatory Website Sign-In or Sign-Up",
-          body: "Order for all members to complete mandatory website Sign-In or Sign-Up. Issued by Marketing Dept. to All Member.",
-          image: "",
-          images: []
-        }
-      ],
-      gallery: [
-        {
-          id: "GAL-001",
-          title: "Winter Relief Blanket Distribution Drive",
-          category: "Event",
-          date: "26 Nov 2026",
-          image: "gallery1.jpg"
-        }
-      ],
+      initiatives: [],
+      notices: [],
+      gallery: [],
       projects: [],
-      volunteers: [
-        { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
-        { id: "vl-2", name: "Education & Youth Mentors", role: "Learning Support", note: "Helping students access study resources and guidance." },
-        { id: "vl-3", name: "Media & Documentation Team", role: "Outreach & Storytelling", note: "Documenting field work and sharing verified updates." }
-      ],
-      team: [
-        { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
-        { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
-        { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
-        { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
-        { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
-        { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "logo.png" },
-        { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
-        { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
-        { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
-        { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
-        { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
-        { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
-        { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
-      ],
-      perks: [
-        { id: "pk-1", title: "Volunteer Certificate", desc: "Official recognition for active community and drive participation." },
-        { id: "pk-2", title: "Leadership & Skill Growth", desc: "Hands-on experience in event planning, outreach, and teamwork." },
-        { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
-      ],
-      chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on the website or click 'Join via Google Form'." },
-        { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
-        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
-      ]
+      volunteers: [],
+      team: [],
+      perks: [],
+      chatFaq: []
     };
 
-    function normalizeNoticeList(arr) {
-      return (Array.isArray(arr) ? arr : []).map((n) => {
-        const imgs = Array.isArray(n.images)
-          ? n.images.filter(Boolean)
-          : (n.image ? [n.image] : []);
-        return {
-          ...n,
-          images: imgs,
-          image: imgs[0] || n.image || ""
-        };
-      });
-    }
+    let cms = structuredClone(DEFAULT_CMS);
+    let pendingNoticePhotos = [];
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function openIdb() {
@@ -1065,20 +592,7 @@
       });
     }
 
-    async function saveIdbCms(cmsObj) {
-      try {
-        const db = await openIdb();
-        if (!db) return false;
-        return await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          const req = tx.objectStore(IDB_STORE).put(cmsObj, "latest");
-          req.onsuccess = () => resolve(true);
-          req.onerror = () => resolve(false);
-        });
-      } catch (_) { return false; }
-    }
-
-    async function loadIdbCms() {
+    async function loadIdb() {
       try {
         const db = await openIdb();
         if (!db) return null;
@@ -1091,839 +605,444 @@
       } catch (_) { return null; }
     }
 
-    async function updateStorageEstimate() {
-      const box = document.getElementById("storageQuotaDisp");
-      if (!box) return;
-      if (navigator.storage && navigator.storage.estimate) {
-        try {
-          const est = await navigator.storage.estimate();
-          const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `IndexedDB + localStorage active (<strong>${usedMb} MB</strong> used). Stays until you delete.`;
-          return;
-        } catch (_) {}
-      }
-      box.textContent = "IndexedDB + localStorage active. Stays until you delete.";
-    }
-
-    let currentAdmin = null;
-    let cmsData = structuredClone(DEFAULT_CMS);
-    let draftNoticeImages = [];
-
-    function mergeCms(raw) {
-      const p = raw && typeof raw === "object" ? raw : {};
-      return {
-        site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
-        stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
-        founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
-        initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: Array.isArray(p.notices) ? normalizeNoticeList(p.notices) : normalizeNoticeList(DEFAULT_CMS.notices),
-        gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
-        projects: Array.isArray(p.projects) ? p.projects : [],
-        volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
-        team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
-        perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
-        chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
-      };
-    }
-
-    function showToast(text) {
-      const el = document.getElementById("toastBar");
-      el.textContent = text;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function showMsg(id, text, type = "ok") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = text;
-      el.className = "msg " + type;
-      el.style.display = "block";
-      clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
-    }
-
-    function writeLocalStorageSafe(obj) {
+    async function saveIdb(data) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
-        return true;
-      } catch (_) {
-        try {
-          const light = {
-            ...obj,
-            site: {
-              ...obj.site,
-              heroLogo: obj.site.heroLogo?.startsWith("data:") ? "logo.png" : obj.site.heroLogo,
-              showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage
-            },
-            founder: { ...obj.founder, photo: obj.founder.photo?.startsWith("data:") ? "zarif.jpg" : obj.founder.photo },
-            notices: obj.notices.map((n) => {
-              const kept = (n.images || []).filter((u) => !String(u).startsWith("data:"));
-              return { ...n, images: kept, image: kept[0] || "" };
-            }),
-            gallery: obj.gallery.map((g) => ({ ...g, image: g.image?.startsWith("data:") ? "gallery1.jpg" : g.image })),
-            projects: obj.projects.map((p) => ({ ...p, image: p.image?.startsWith("data:") ? "" : p.image })),
-            team: obj.team.map((t) => ({ ...t, photo: t.photo?.startsWith("data:") ? "logo.png" : t.photo }))
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(light));
-          return true;
-        } catch (_) {
-          return false;
+        const db = await openIdb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(data, "latest");
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    async function saveAll(notify = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cms));
+      } catch (_) {}
+      await saveIdb(cms);
+      updateCounts();
+      if (notify) showToast("Saved & synced!");
+    }
+
+    function moveItem(arrayKey, index, direction) {
+      const arr = cms[arrayKey];
+      if (!Array.isArray(arr)) return;
+      const target = index + direction;
+      if (target < 0 || target >= arr.length) return;
+      const [moved] = arr.splice(index, 1);
+      arr.splice(target, 0, moved);
+      renderAllLists();
+      saveAll(true);
+    }
+
+    function deleteItem(arrayKey, index) {
+      const arr = cms[arrayKey];
+      if (!Array.isArray(arr)) return;
+      arr.splice(index, 1);
+      renderAllLists();
+      saveAll(true);
+    }
+
+    function moveControlsHtml(arrayKey, index, total) {
+      return `
+        <span class="pos-tag">#${index + 1}</span>
+        <button type="button" class="btn btn-move btn-sm" ${index === 0 ? "disabled" : ""} onclick="moveItem('${arrayKey}', ${index}, -1)" title="Move Up">▲ Up</button>
+        <button type="button" class="btn btn-move btn-sm" ${index === total - 1 ? "disabled" : ""} onclick="moveItem('${arrayKey}', ${index}, 1)" title="Move Down">▼ Down</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${arrayKey}', ${index})">Delete</button>
+      `;
+    }
+
+    /* Extra code: Up / Down buttons for all 12 sidebar & section panels */
+    function moveSectionOrder(secId, direction) {
+      const nav = document.getElementById("sectorNav");
+      const main = document.querySelector("main");
+      if (!nav || !main) return;
+      const btns = Array.from(nav.querySelectorAll(".nav-item-btn"));
+      const idx = btns.findIndex((b) => b.getAttribute("data-sec") === secId);
+      const target = idx + direction;
+      if (idx < 0 || target < 0 || target >= btns.length) return;
+
+      const movingBtn = btns[idx];
+      const refBtn = btns[target];
+      if (direction < 0) {
+        nav.insertBefore(movingBtn, refBtn);
+      } else {
+        nav.insertBefore(movingBtn, refBtn.nextSibling);
+      }
+
+      const movingSec = document.getElementById(secId);
+      const targetSecId = refBtn.getAttribute("data-sec");
+      const targetSec = document.getElementById(targetSecId);
+      if (movingSec && targetSec) {
+        if (direction < 0) {
+          main.insertBefore(movingSec, targetSec);
+        } else {
+          main.insertBefore(movingSec, targetSec.nextSibling);
         }
       }
+
+      cms.sectionOrder = Array.from(nav.querySelectorAll(".nav-item-btn")).map((b) => b.getAttribute("data-sec"));
+      refreshSectionOrderBars();
+      saveAll(true);
     }
 
-    async function saveCms(toastText = "Saved permanently!") {
-      cmsData = mergeCms(cmsData);
-      await saveIdbCms(cmsData);
-      writeLocalStorageSafe(cmsData);
-      updateStorageEstimate();
-      refreshAll();
-      showToast(toastText);
+    function applySavedSectionOrder() {
+      const order = Array.isArray(cms.sectionOrder) ? cms.sectionOrder : [];
+      const nav = document.getElementById("sectorNav");
+      const main = document.querySelector("main");
+      if (!order.length || !nav || !main) return;
+      order.forEach((secId) => {
+        const btn = nav.querySelector(`.nav-item-btn[data-sec="${secId}"]`);
+        const sec = document.getElementById(secId);
+        if (btn) nav.appendChild(btn);
+        if (sec) main.appendChild(sec);
+      });
     }
 
-    function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
+    function refreshSectionOrderBars() {
+      const nav = document.getElementById("sectorNav");
+      if (!nav) return;
+      const btns = Array.from(nav.querySelectorAll(".nav-item-btn"));
+      btns.forEach((btn, idx) => {
+        const secId = btn.getAttribute("data-sec");
+        const sec = document.getElementById(secId);
+        if (!sec) return;
+        let bar = sec.querySelector(".sec-order-bar");
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.className = "sec-order-bar";
+          sec.insertBefore(bar, sec.firstChild);
+        }
+        bar.innerHTML = `
+          <span class="pos-tag">Sector Position #${idx + 1} of ${btns.length}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-move btn-sm" ${idx === 0 ? "disabled" : ""} onclick="moveSectionOrder('${secId}', -1)">▲ Section Up</button>
+            <button type="button" class="btn btn-move btn-sm" ${idx === btns.length - 1 ? "disabled" : ""} onclick="moveSectionOrder('${secId}', 1)">▼ Section Down</button>
+          </div>
+        `;
+      });
+    }
+
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
-        if (!file) return reject(new Error("No file"));
-        const mime = String(file.type || "").toLowerCase();
-        const isVectorOrAnimated = /svg|gif/.test(mime) || /\.(svg|gif)$/i.test(file.name || "");
-
+        if (!file) return resolve("");
         const reader = new FileReader();
-        reader.onload = () => {
-          const rawDataUrl = String(reader.result || "");
-          if (isVectorOrAnimated) return resolve(rawDataUrl);
-
-          const img = new Image();
-          img.onload = () => {
-            let { width: w, height: h } = img;
-            if (w > maxSize || h > maxSize) {
-              if (w >= h) { h = Math.max(1, Math.round((h * maxSize) / w)); w = maxSize; }
-              else { w = Math.max(1, Math.round((w * maxSize) / h)); h = maxSize; }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-
-            const hasAlpha = /png|webp|avif/.test(mime);
-            const outMime = hasAlpha ? "image/webp" : "image/jpeg";
-            const outUrl = canvas.toDataURL(outMime, quality);
-            resolve(outUrl.startsWith("data:image/") ? outUrl : rawDataUrl);
-          };
-          img.onerror = () => resolve(rawDataUrl);
-          img.src = rawDataUrl;
-        };
+        reader.onload = () => resolve(reader.result);
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, maxSize = 600 }) {
-      const fileEl = document.getElementById(fileInputId);
-      const btnEl = document.getElementById(btnId);
-      const clearEl = clearBtnId ? document.getElementById(clearBtnId) : null;
-      const urlEl = document.getElementById(urlInputId);
-      const prevEl = document.getElementById(previewId);
-      const lblEl = document.getElementById(labelId);
-
-      btnEl.addEventListener("click", () => fileEl.click());
-      urlEl.addEventListener("input", () => {
-        const v = urlEl.value.trim();
-        prevEl.style.opacity = v ? "1" : "0.35";
-        prevEl.src = v || "logo.png";
-        lblEl.textContent = v ? "Image ready" : "Empty";
-      });
-
-      fileEl.addEventListener("change", async () => {
-        const file = fileEl.files && fileEl.files[0];
-        if (!file) return;
-        lblEl.textContent = "Processing...";
-        try {
-          const dataUrl = await processUploadedImageFile(file, maxSize, 0.78);
-          urlEl.value = dataUrl;
-          prevEl.style.opacity = "1";
-          prevEl.src = dataUrl;
-          const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
-          lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB) — click Save below`;
-          showToast(`Image attached (${file.name || "uploaded"})`);
-        } catch (_) {
-          lblEl.textContent = "Could not read image file";
-        }
-        fileEl.value = "";
-      });
-
-      if (clearEl) {
-        clearEl.addEventListener("click", () => {
-          urlEl.value = "";
-          prevEl.style.opacity = "0.35";
-          prevEl.src = "logo.png";
-          lblEl.textContent = "Cleared — click Save below";
-        });
-      }
-    }
-
-    /* Multi-image helper for Notices / News */
-    function renderNoticeMultiThumbs() {
-      const wrap = document.getElementById("noticeMultiThumbs");
-      const lbl = document.getElementById("lblNoticeMultiCount");
-      lbl.textContent = `${draftNoticeImages.length} image(s) attached (0, 1, or 10+ allowed)`;
-      wrap.innerHTML = draftNoticeImages.map((src, idx) => `
-        <div class="multi-thumb-card">
-          <img src="${esc(src)}" alt="Img ${idx + 1}" onerror="this.style.opacity='0.3'" />
-          <span class="multi-thumb-index">#${idx + 1}</span>
-          <button type="button" class="multi-thumb-remove" title="Remove image" onclick="removeDraftNoticeImage(${idx})">✕</button>
-        </div>
-      `).join("");
-    }
-
-    window.removeDraftNoticeImage = (idx) => {
-      draftNoticeImages.splice(idx, 1);
-      renderNoticeMultiThumbs();
-    };
-
-    document.getElementById("btnAddNoticeMulti").addEventListener("click", () => {
-      document.getElementById("pickNoticeMulti").click();
-    });
-
-    document.getElementById("pickNoticeMulti").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      document.getElementById("lblNoticeMultiCount").textContent = `Processing ${files.length} image(s)...`;
+    async function handleNoticeFilesPreview(fileList) {
+      pendingNoticePhotos = [];
+      const files = Array.from(fileList || []);
       for (const f of files) {
-        try {
-          const dataUrl = await processUploadedImageFile(f, 640, 0.76);
-          draftNoticeImages.push(dataUrl);
-        } catch (_) {}
+        const dataUrl = await readFileAsDataUrl(f);
+        if (dataUrl) pendingNoticePhotos.push(dataUrl);
       }
-      e.target.value = "";
-      renderNoticeMultiThumbs();
-      showToast(`${files.length} image(s) added to news!`);
-    });
-
-    document.getElementById("btnAddNoticeUrl").addEventListener("click", () => {
-      const inp = document.getElementById("noticeUrlInput");
-      const val = inp.value.trim();
-      if (!val) return;
-      draftNoticeImages.push(val);
-      inp.value = "";
-      renderNoticeMultiThumbs();
-      showToast("Image URL/path added!");
-    });
-
-    document.getElementById("btnClearNoticeMulti").addEventListener("click", () => {
-      draftNoticeImages = [];
-      renderNoticeMultiThumbs();
-      showToast("All news images cleared.");
-    });
-
-    function openDashboard(session) {
-      currentAdmin = session;
-      document.getElementById("loginBox").style.display = "none";
-      document.getElementById("dashBox").style.display = "block";
-      document.getElementById("whoAmI").textContent = `${session.username} (${session.adminId})`;
-      document.getElementById("roleTag").textContent = session.role;
-      updateStorageEstimate();
-      refreshAll();
+      document.getElementById("notice_preview").innerHTML = pendingNoticePhotos
+        .map((src, i) => `<img src="${src}" alt="Photo ${i + 1}" title="Photo #${i + 1}" />`)
+        .join("");
     }
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const u = document.getElementById("usernameInput").value.trim();
-      const p = document.getElementById("passwordInput").value;
-      const acct = ADMIN_ACCOUNTS[u];
-      if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
-      if (p !== FIXED_ADMIN_PASSWORD) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
-      const session = { username: u, adminId: acct.adminId, role: acct.role };
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      openDashboard(session);
-    });
+    function addInitiative() {
+      const title = document.getElementById("init_title").value.trim();
+      const desc = document.getElementById("init_desc").value.trim();
+      if (!title) return;
+      cms.initiatives.push({ title, desc });
+      document.getElementById("init_title").value = "";
+      document.getElementById("init_desc").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      location.reload();
-    });
-
-    document.querySelectorAll(".folder-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".folder-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".folder-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.getAttribute("data-folder")).classList.add("active");
+    function addNotice() {
+      const title = document.getElementById("notice_title").value.trim();
+      const category = document.getElementById("notice_category").value;
+      const date = document.getElementById("notice_date").value.trim() || new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      const body = document.getElementById("notice_body").value.trim();
+      if (!title && !body) return;
+      const images = [...pendingNoticePhotos];
+      cms.notices.push({
+        title,
+        category,
+        date,
+        body,
+        image: images[0] || "",
+        images
       });
-    });
-
-    function refreshAll() {
-      const { site, stats, founder } = cmsData;
-      document.getElementById("badgeInit").textContent = cmsData.initiatives.length;
-      document.getElementById("badgeNotice").textContent = cmsData.notices.length;
-      document.getElementById("badgeGallery").textContent = cmsData.gallery.length;
-      document.getElementById("badgeProj").textContent = cmsData.projects.length;
-      document.getElementById("badgeVol").textContent = cmsData.volunteers.length;
-      document.getElementById("badgeTeam").textContent = cmsData.team.length;
-      document.getElementById("badgePerk").textContent = cmsData.perks.length;
-
-      document.getElementById("sumTeam").textContent = cmsData.team.length;
-      document.getElementById("sumNotices").textContent = cmsData.notices.length;
-      document.getElementById("sumInit").textContent = cmsData.initiatives.length;
-      document.getElementById("sumGallery").textContent = cmsData.gallery.length;
-
-      document.getElementById("sBrandName").value = site.brandName;
-      document.getElementById("sTagline").value = site.tagline;
-      document.getElementById("sHeroTitle").value = site.heroTitle;
-      document.getElementById("sVolunteerFormUrl").value = site.volunteerFormUrl;
-      document.getElementById("sHeroSubtitle").value = site.heroSubtitle;
-      document.getElementById("sHeroLogo").value = site.heroLogo || "logo.png";
-      document.getElementById("prevHeroLogo").src = site.heroLogo || "logo.png";
-
-      document.getElementById("stLabel1").value = stats.label1;
-      document.getElementById("stVal2").value = stats.val2;
-      document.getElementById("stLabel2").value = stats.label2;
-      document.getElementById("stVal3").value = stats.val3;
-      document.getElementById("stLabel3").value = stats.label3;
-      document.getElementById("stVal4").value = stats.val4;
-      document.getElementById("stLabel4").value = stats.label4;
-
-      document.getElementById("abHeading").value = site.aboutHeading;
-      document.getElementById("abDesc").value = site.aboutDesc;
-      document.getElementById("abMission").value = site.mission;
-      document.getElementById("abVision").value = site.vision;
-
-      document.getElementById("fName").value = founder.name;
-      document.getElementById("fRole").value = founder.role;
-      document.getElementById("fPhoto").value = founder.photo || "zarif.jpg";
-      document.getElementById("prevFounderPhoto").src = founder.photo || "zarif.jpg";
-      document.getElementById("fHeading").value = founder.heading;
-      document.getElementById("fPara1").value = founder.para1;
-      document.getElementById("fPara2").value = founder.para2;
-      document.getElementById("fSign").value = founder.sign;
-
-      document.getElementById("shHeading").value = site.showcaseHeading;
-      document.getElementById("shSub").value = site.showcaseSub;
-      document.getElementById("shTitle").value = site.showcaseTitle;
-      document.getElementById("shBody").value = site.showcaseBody;
-      document.getElementById("shImgData").value = site.showcaseImage || "gallery1.jpg";
-      document.getElementById("prevShowcaseImg").src = site.showcaseImage || "gallery1.jpg";
-
-      document.getElementById("setBkash").value = site.bkashNumber;
-      document.getElementById("setNagad").value = site.nagadNumber;
-      document.getElementById("setEmail").value = site.email;
-      document.getElementById("setWa").value = site.whatsapp;
-      document.getElementById("setFb").value = site.facebookUrl;
-      document.getElementById("setInsta").value = site.instagramUrl;
-      document.getElementById("setCopy").value = site.copyright;
-
-      renderNoticeMultiThumbs();
-      renderInitiatives();
-      renderNotices();
-      renderGallery();
-      renderProjects();
-      renderVolunteers();
-      renderTeam();
-      renderPerks();
-      renderFaq();
+      document.getElementById("notice_title").value = "";
+      document.getElementById("notice_date").value = "";
+      document.getElementById("notice_body").value = "";
+      document.getElementById("notice_files").value = "";
+      document.getElementById("notice_preview").innerHTML = "";
+      pendingNoticePhotos = [];
+      renderAllLists();
+      saveAll(true);
     }
 
-    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", clearBtnId: "btnClearHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 400 });
-    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", clearBtnId: "btnClearFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 550 });
-    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", clearBtnId: "btnClearShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 700 });
-    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", clearBtnId: "btnClearGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 700 });
-    setupImageHelper({ fileInputId: "pickProjImg", btnId: "btnProjImg", clearBtnId: "btnClearProjImg", urlInputId: "projImg", previewId: "prevProjImg", labelId: "lblProjImg", maxSize: 640 });
-    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", maxSize: 480 });
+    async function addGalleryItem() {
+      const title = document.getElementById("gal_title").value.trim();
+      const category = document.getElementById("gal_category").value.trim() || "Event";
+      const date = document.getElementById("gal_date").value.trim();
+      const file = document.getElementById("gal_file").files[0];
+      const image = file ? await readFileAsDataUrl(file) : "";
+      if (!title && !image) return;
+      cms.gallery.push({ title, category, date, image });
+      document.getElementById("gal_title").value = "";
+      document.getElementById("gal_category").value = "";
+      document.getElementById("gal_date").value = "";
+      document.getElementById("gal_file").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    document.getElementById("heroForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.site.brandName = document.getElementById("sBrandName").value.trim();
-      cmsData.site.tagline = document.getElementById("sTagline").value.trim();
-      cmsData.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
-      cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
-      cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
-      cmsData.site.heroLogo = document.getElementById("sHeroLogo").value.trim() || "logo.png";
-      await saveCms("Hero & Brand published permanently!");
-      showMsg("msgHero", "Saved permanently & published to website.");
-    });
+    async function addProject() {
+      const title = document.getElementById("proj_title").value.trim();
+      const status = document.getElementById("proj_status").value.trim() || "Active";
+      const category = document.getElementById("proj_category").value.trim();
+      const location = document.getElementById("proj_location").value.trim();
+      const beneficiaries = document.getElementById("proj_beneficiaries").value.trim();
+      const desc = document.getElementById("proj_desc").value.trim();
+      const file = document.getElementById("proj_file").files[0];
+      const image = file ? await readFileAsDataUrl(file) : "";
+      if (!title && !desc) return;
+      cms.projects.push({ title, status, category, location, beneficiaries, desc, image });
+      document.getElementById("proj_title").value = "";
+      document.getElementById("proj_category").value = "";
+      document.getElementById("proj_location").value = "";
+      document.getElementById("proj_beneficiaries").value = "";
+      document.getElementById("proj_desc").value = "";
+      document.getElementById("proj_file").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    document.getElementById("statsForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.stats.label1 = document.getElementById("stLabel1").value.trim();
-      cmsData.stats.val2 = document.getElementById("stVal2").value.trim();
-      cmsData.stats.label2 = document.getElementById("stLabel2").value.trim();
-      cmsData.stats.val3 = document.getElementById("stVal3").value.trim();
-      cmsData.stats.label3 = document.getElementById("stLabel3").value.trim();
-      cmsData.stats.val4 = document.getElementById("stVal4").value.trim();
-      cmsData.stats.label4 = document.getElementById("stLabel4").value.trim();
-      await saveCms("Stats published permanently!");
-      showMsg("msgStats", "Saved permanently & published to website.");
-    });
+    function addVolunteer() {
+      const name = document.getElementById("vol_name").value.trim();
+      const role = document.getElementById("vol_role").value.trim();
+      const note = document.getElementById("vol_note").value.trim();
+      if (!name) return;
+      cms.volunteers.push({ name, role, note });
+      document.getElementById("vol_name").value = "";
+      document.getElementById("vol_role").value = "";
+      document.getElementById("vol_note").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    document.getElementById("aboutForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.site.aboutHeading = document.getElementById("abHeading").value.trim();
-      cmsData.site.aboutDesc = document.getElementById("abDesc").value.trim();
-      cmsData.site.mission = document.getElementById("abMission").value.trim();
-      cmsData.site.vision = document.getElementById("abVision").value.trim();
-      await saveCms("About section published permanently!");
-      showMsg("msgAbout", "Saved permanently & published to website.");
-    });
+    async function addTeamMember() {
+      const name = document.getElementById("team_name").value.trim();
+      const role = document.getElementById("team_role").value.trim();
+      const file = document.getElementById("team_file").files[0];
+      const photo = file ? await readFileAsDataUrl(file) : "logo.png";
+      if (!name) return;
+      cms.team.push({ name, role, photo });
+      document.getElementById("team_name").value = "";
+      document.getElementById("team_role").value = "";
+      document.getElementById("team_file").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    document.getElementById("founderForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.founder.name = document.getElementById("fName").value.trim();
-      cmsData.founder.role = document.getElementById("fRole").value.trim();
-      cmsData.founder.photo = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
-      cmsData.founder.heading = document.getElementById("fHeading").value.trim();
-      cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
-      cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
-      cmsData.founder.sign = document.getElementById("fSign").value.trim();
-      await saveCms("Founder's Note published permanently!");
-      showMsg("msgFounder", "Saved permanently & published to website.");
-    });
+    function addPerk() {
+      const title = document.getElementById("perk_title").value.trim();
+      const desc = document.getElementById("perk_desc").value.trim();
+      if (!title) return;
+      cms.perks.push({ title, desc });
+      document.getElementById("perk_title").value = "";
+      document.getElementById("perk_desc").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
 
-    function renderInitiatives() {
-      document.getElementById("listInit").innerHTML = cmsData.initiatives.map((item) => `
-        <div class="list-row">
-          <div><strong>${esc(item.title)}</strong><div style="font-size:0.85rem;color:var(--muted);">${esc(item.desc)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editInit('${item.id}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delInit('${item.id}')">Delete</button>
+    function addFaq() {
+      const q = document.getElementById("faq_q").value.trim();
+      const a = document.getElementById("faq_a").value.trim();
+      if (!q || !a) return;
+      cms.chatFaq.push({ q, a });
+      document.getElementById("faq_q").value = "";
+      document.getElementById("faq_a").value = "";
+      renderAllLists();
+      saveAll(true);
+    }
+
+    function renderAllLists() {
+      const makeRows = (arr, key, formatter) => {
+        if (!arr || !arr.length) {
+          return `<p style="color:var(--muted);font-size:0.86rem;margin:0;">No items added yet.</p>`;
+        }
+        return arr.map((item, idx) => `
+          <div class="list-row">
+            <div class="row-main">${formatter(item)}</div>
+            <div class="row-actions">${moveControlsHtml(key, idx, arr.length)}</div>
           </div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No initiatives yet.</p>`;
-    }
-    window.editInit = (id) => {
-      const it = cmsData.initiatives.find((x) => x.id === id);
-      if (!it) return;
-      document.getElementById("initEditId").value = it.id;
-      document.getElementById("initTitle").value = it.title;
-      document.getElementById("initDesc").value = it.desc;
-    };
-    window.delInit = async (id) => {
-      cmsData.initiatives = cmsData.initiatives.filter((x) => x.id !== id);
-      await saveCms("Initiative deleted permanently.");
-    };
-    document.getElementById("initForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("initEditId").value;
-      const title = document.getElementById("initTitle").value.trim();
-      const desc = document.getElementById("initDesc").value.trim();
-      if (editId) {
-        const it = cmsData.initiatives.find((x) => x.id === editId);
-        if (it) { it.title = title; it.desc = desc; }
-      } else {
-        cmsData.initiatives.push({ id: "in-" + Date.now(), title, desc });
-      }
-      document.getElementById("initEditId").value = "";
-      e.target.reset();
-      await saveCms("Initiative saved permanently!");
-      showMsg("msgInit", "Saved permanently.");
-    });
+        `).join("");
+      };
 
-    function renderNotices() {
-      const catFilter = document.getElementById("filterNoticeCategory").value;
-      const q = (document.getElementById("searchNoticeInput").value || "").toLowerCase();
-      const filtered = cmsData.notices.filter((n) => {
-        const matchesCat = !catFilter || (n.category || "Notice") === catFilter;
-        const matchesQ = !q || `${n.title} ${n.category} ${n.date} ${n.body}`.toLowerCase().includes(q);
-        return matchesCat && matchesQ;
-      });
-      document.getElementById("listNotice").innerHTML = filtered.map((n) => {
-        const realIdx = cmsData.notices.findIndex((x) => x.id === n.id);
+      document.getElementById("list-initiatives").innerHTML = makeRows(cms.initiatives, "initiatives", (i) => `
+        <div><strong>${esc(i.title)}</strong><div style="font-size:0.82rem;color:var(--muted);">${esc(i.desc)}</div></div>
+      `);
+
+      document.getElementById("list-notices").innerHTML = makeRows(cms.notices, "notices", (n) => {
         const imgs = Array.isArray(n.images) && n.images.length ? n.images : (n.image ? [n.image] : []);
         return `
-          <div class="list-row">
-            <div class="row-left">
-              ${imgs[0] ? `<img class="row-avatar" src="${esc(imgs[0])}" alt="" onerror="this.style.display='none'" />` : ""}
-              <div>
-                <strong>${esc(n.title)}</strong>
-                <span class="cat-pill">${esc(n.category || "Notice")}</span>
-                <span class="cat-pill">${imgs.length} Photo${imgs.length === 1 ? "" : "s"}</span>
-                <div style="font-size:0.8rem;color:var(--muted);">Date: ${esc(n.date)}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${realIdx}, -1)" ${realIdx === 0 ? "disabled" : ""}>Up</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="moveNotice(${realIdx}, 1)" ${realIdx === cmsData.notices.length - 1 ? "disabled" : ""}>Down</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('${n.id}')">Edit</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="delNotice('${n.id}')">Delete</button>
-            </div>
+          ${imgs[0] ? `<img class="thumb" src="${esc(imgs[0])}" alt="" />` : ""}
+          <div>
+            <strong>${esc(n.title)}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">${esc(n.category || "Notice")} • ${esc(n.date || "")} • ${imgs.length} photo(s)</div>
           </div>
         `;
-      }).join("") || `<p style="color:var(--muted);">No matching notices.</p>`;
-    }
-    document.getElementById("filterNoticeCategory").addEventListener("change", renderNotices);
-    document.getElementById("searchNoticeInput").addEventListener("input", renderNotices);
+      });
 
-    window.moveNotice = async (idx, dir) => {
-      const target = idx + dir;
-      if (idx < 0 || target < 0 || target >= cmsData.notices.length) return;
-      const [item] = cmsData.notices.splice(idx, 1);
-      cmsData.notices.splice(target, 0, item);
-      await saveCms("Notice order saved permanently.");
-    };
-    window.editNotice = (id) => {
-      const n = cmsData.notices.find((x) => x.id === id);
-      if (!n) return;
-      document.getElementById("noticeEditId").value = n.id;
-      document.getElementById("noticeTitle").value = n.title;
-      document.getElementById("noticeCategory").value = n.category || "Notice";
-      document.getElementById("noticeDate").value = n.date;
-      document.getElementById("noticeBody").value = n.body;
-      draftNoticeImages = Array.isArray(n.images) && n.images.length
-        ? [...n.images]
-        : (n.image ? [n.image] : []);
-      renderNoticeMultiThumbs();
-    };
-    window.delNotice = async (id) => {
-      cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
-      await saveCms("Notice deleted permanently.");
-    };
-    document.getElementById("noticeForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("noticeEditId").value;
-      const title = document.getElementById("noticeTitle").value.trim();
-      const category = document.getElementById("noticeCategory").value;
-      const date = document.getElementById("noticeDate").value.trim();
-      const body = document.getElementById("noticeBody").value.trim();
-      const images = [...draftNoticeImages];
-      const image = images[0] || "";
-
-      if (editId) {
-        const n = cmsData.notices.find((x) => x.id === editId);
-        if (n) { n.title = title; n.category = category; n.date = date; n.body = body; n.images = images; n.image = image; }
-      } else {
-        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, date, body, images, image });
-      }
-      document.getElementById("noticeEditId").value = "";
-      draftNoticeImages = [];
-      renderNoticeMultiThumbs();
-      e.target.reset();
-      await saveCms("Notice published permanently!");
-      showMsg("msgNotice", "Saved permanently & published to website.");
-    });
-
-    document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.site.showcaseHeading = document.getElementById("shHeading").value.trim();
-      cmsData.site.showcaseSub = document.getElementById("shSub").value.trim();
-      cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
-      cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
-      cmsData.site.showcaseImage = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
-      await saveCms("Field Showcase saved permanently!");
-      showMsg("msgShowcase", "Saved permanently & published to website.");
-    });
-
-    function renderGallery() {
-      document.getElementById("listGallery").innerHTML = cmsData.gallery.map((g) => `
-        <div class="list-row">
-          <div class="row-left">
-            ${g.image ? `<img class="row-avatar" src="${esc(g.image)}" alt="" onerror="this.style.display='none'" />` : ""}
-            <div><strong>${esc(g.title)}</strong><div style="font-size:0.8rem;color:var(--muted);">${esc(g.category || "Event")} • ${esc(g.date || "")}</div></div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editGallery('${g.id}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delGallery('${g.id}')">Delete</button>
-          </div>
+      document.getElementById("list-gallery").innerHTML = makeRows(cms.gallery, "gallery", (g) => `
+        ${g.image ? `<img class="thumb" src="${esc(g.image)}" alt="" />` : ""}
+        <div>
+          <strong>${esc(g.title)}</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">${esc(g.category || "Event")} • ${esc(g.date || "")}</div>
         </div>
-      `).join("") || `<p style="color:var(--muted);">No gallery items yet.</p>`;
-    }
-    window.editGallery = (id) => {
-      const g = cmsData.gallery.find((x) => x.id === id);
-      if (!g) return;
-      document.getElementById("galEditId").value = g.id;
-      document.getElementById("galTitle").value = g.title;
-      document.getElementById("galCategory").value = g.category || "Event";
-      document.getElementById("galDate").value = g.date || "";
-      document.getElementById("galImage").value = g.image || "";
-      document.getElementById("prevGalleryImg").src = g.image || "logo.png";
-      document.getElementById("prevGalleryImg").style.opacity = g.image ? "1" : "0.35";
-    };
-    window.delGallery = async (id) => {
-      cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
-      await saveCms("Gallery item deleted permanently.");
-    };
-    document.getElementById("galleryForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("galEditId").value;
-      const title = document.getElementById("galTitle").value.trim();
-      const category = document.getElementById("galCategory").value.trim() || "Event";
-      const date = document.getElementById("galDate").value.trim() || new Date().toLocaleDateString("en-GB");
-      const image = document.getElementById("galImage").value.trim();
+      `);
 
-      if (editId) {
-        const g = cmsData.gallery.find((x) => x.id === editId);
-        if (g) { g.title = title; g.category = category; g.date = date; g.image = image; }
-      } else {
-        cmsData.gallery.push({ id: "GAL-" + Date.now(), title, category, date, image });
-      }
-      document.getElementById("galEditId").value = "";
-      document.getElementById("prevGalleryImg").src = "logo.png";
-      document.getElementById("prevGalleryImg").style.opacity = "0.35";
-      e.target.reset();
-      await saveCms("Gallery item published permanently!");
-      showMsg("msgGallery", "Saved permanently & published to website.");
-    });
-
-    function renderProjects() {
-      document.getElementById("listProj").innerHTML = cmsData.projects.map((p) => `
-        <div class="list-row">
-          <div class="row-left">
-            ${p.image ? `<img class="row-avatar" src="${esc(p.image)}" alt="" onerror="this.style.display='none'" />` : ""}
-            <div>
-              <strong>${esc(p.title)}</strong> <span class="cat-pill">${esc(p.status || "Active")}</span>
-              <div style="font-size:0.82rem;color:var(--muted);">${esc(p.category || "")} • ${esc(p.location || "")} • ${esc(p.beneficiaries || "")}</div>
-              <div style="font-size:0.85rem;margin-top:4px;">${esc(p.desc)}</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editProj('${p.id}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delProj('${p.id}')">Delete</button>
-          </div>
+      document.getElementById("list-projects").innerHTML = makeRows(cms.projects, "projects", (p) => `
+        ${p.image ? `<img class="thumb" src="${esc(p.image)}" alt="" />` : ""}
+        <div>
+          <strong>${esc(p.title)}</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">${esc(p.status || "Active")}${p.location ? " • " + esc(p.location) : ""}</div>
         </div>
-      `).join("") || `<p style="color:var(--muted);">No group work projects yet.</p>`;
+      `);
+
+      document.getElementById("list-volunteers").innerHTML = makeRows(cms.volunteers, "volunteers", (v) => `
+        <div><strong>${esc(v.name)}</strong><div style="font-size:0.82rem;color:var(--muted);">${esc(v.role)} — ${esc(v.note)}</div></div>
+      `);
+
+      document.getElementById("list-team").innerHTML = makeRows(cms.team, "team", (m) => `
+        <img class="thumb" style="border-radius:50%;" src="${esc(m.photo || "logo.png")}" alt="" />
+        <div><strong>${esc(m.name)}</strong><div style="font-size:0.82rem;color:var(--muted);">${esc(m.role)}</div></div>
+      `);
+
+      document.getElementById("list-perks").innerHTML = makeRows(cms.perks, "perks", (p) => `
+        <div><strong>${esc(p.title)}</strong><div style="font-size:0.82rem;color:var(--muted);">${esc(p.desc)}</div></div>
+      `);
+
+      document.getElementById("list-faq").innerHTML = makeRows(cms.chatFaq, "chatFaq", (f) => `
+        <div><strong>${esc(f.q)}</strong><div style="font-size:0.82rem;color:var(--muted);">${esc(f.a)}</div></div>
+      `);
+
+      updateCounts();
     }
-    window.editProj = (id) => {
-      const p = cmsData.projects.find((x) => x.id === id);
-      if (!p) return;
-      document.getElementById("projEditId").value = p.id;
-      document.getElementById("projTitle").value = p.title;
-      document.getElementById("projCategory").value = p.category || "Relief & Care";
-      document.getElementById("projStatus").value = p.status || "Active";
-      document.getElementById("projBen").value = p.beneficiaries || "";
-      document.getElementById("projLoc").value = p.location || "";
-      document.getElementById("projDate").value = p.date || "";
-      document.getElementById("projImg").value = p.image || "";
-      document.getElementById("prevProjImg").src = p.image || "logo.png";
-      document.getElementById("prevProjImg").style.opacity = p.image ? "1" : "0.35";
-      document.getElementById("projDesc").value = p.desc;
-    };
-    window.delProj = async (id) => {
-      cmsData.projects = cmsData.projects.filter((x) => x.id !== id);
-      await saveCms("Group work deleted permanently.");
-    };
-    document.getElementById("projectForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("projEditId").value;
-      const obj = {
-        id: editId || ("prj-" + Date.now()),
-        title: document.getElementById("projTitle").value.trim(),
-        category: document.getElementById("projCategory").value.trim(),
-        status: document.getElementById("projStatus").value.trim(),
-        beneficiaries: document.getElementById("projBen").value.trim(),
-        location: document.getElementById("projLoc").value.trim(),
-        date: document.getElementById("projDate").value.trim() || new Date().toLocaleDateString("en-GB"),
-        image: document.getElementById("projImg").value.trim(),
-        desc: document.getElementById("projDesc").value.trim()
+
+    function updateCounts() {
+      const map = {
+        initiatives: "cnt-initiatives",
+        notices: "cnt-notices",
+        gallery: "cnt-gallery",
+        projects: "cnt-projects",
+        volunteers: "cnt-volunteers",
+        team: "cnt-team",
+        perks: "cnt-perks",
+        chatFaq: "cnt-faq"
       };
-      if (editId) {
-        const idx = cmsData.projects.findIndex((x) => x.id === editId);
-        if (idx >= 0) cmsData.projects[idx] = obj;
-      } else cmsData.projects.push(obj);
-      document.getElementById("projEditId").value = "";
-      document.getElementById("prevProjImg").src = "logo.png";
-      document.getElementById("prevProjImg").style.opacity = "0.35";
-      e.target.reset();
-      await saveCms("Group work published permanently!");
-      showMsg("msgProj", "Saved permanently & published to website.");
-    });
-
-    function renderVolunteers() {
-      document.getElementById("listVol").innerHTML = cmsData.volunteers.map((v) => `
-        <div class="list-row">
-          <div><strong>${esc(v.name)}</strong> <span class="cat-pill">${esc(v.role)}</span><div style="font-size:0.85rem;color:var(--muted);">${esc(v.note)}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editVol('${v.id}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delVol('${v.id}')">Delete</button>
-          </div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No volunteer groups yet.</p>`;
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = (cms[k] || []).length;
+      });
     }
-    window.editVol = (id) => {
-      const v = cmsData.volunteers.find((x) => x.id === id);
-      if (!v) return;
-      document.getElementById("volEditId").value = v.id;
-      document.getElementById("volName").value = v.name;
-      document.getElementById("volRole").value = v.role;
-      document.getElementById("volNote").value = v.note;
-    };
-    window.delVol = async (id) => {
-      cmsData.volunteers = cmsData.volunteers.filter((x) => x.id !== id);
-      await saveCms("Volunteer group deleted permanently.");
-    };
-    document.getElementById("volListForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("volEditId").value;
-      const name = document.getElementById("volName").value.trim();
-      const role = document.getElementById("volRole").value.trim();
-      const note = document.getElementById("volNote").value.trim();
-      if (editId) {
-        const v = cmsData.volunteers.find((x) => x.id === editId);
-        if (v) { v.name = name; v.role = role; v.note = note; }
-      } else cmsData.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
-      document.getElementById("volEditId").value = "";
-      e.target.reset();
-      await saveCms("Volunteer group saved permanently!");
-      showMsg("msgVol", "Saved permanently.");
-    });
 
-    function renderTeam() {
-      const q = (document.getElementById("searchTeamInput").value || "").toLowerCase();
-      const list = cmsData.team.filter((m) => !q || `${m.name} ${m.role}`.toLowerCase().includes(q));
-      document.getElementById("listTeam").innerHTML = list.map((m) => `
-        <div class="list-row">
-          <div class="row-left">
-            <img class="row-avatar" src="${esc(m.photo || "logo.png")}" alt="" onerror="this.style.opacity='0.35'" />
-            <div><strong>${esc(m.name)}</strong><div style="font-size:0.83rem;color:var(--muted);">${esc(m.role)}</div></div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editTeam('${m.id}')">Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="delTeam('${m.id}')">Delete</button>
-          </div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No team members yet.</p>`;
+    const fieldMap = [
+      ["site_brandName", ["site", "brandName"]],
+      ["site_tagline", ["site", "tagline"]],
+      ["site_heroTitle", ["site", "heroTitle"]],
+      ["site_heroSubtitle", ["site", "heroSubtitle"]],
+      ["site_volunteerFormUrl", ["site", "volunteerFormUrl"]],
+      ["site_email", ["site", "email"]],
+      ["site_whatsapp", ["site", "whatsapp"]],
+      ["site_facebookUrl", ["site", "facebookUrl"]],
+      ["site_instagramUrl", ["site", "instagramUrl"]],
+      ["site_bkashNumber", ["site", "bkashNumber"]],
+      ["site_nagadNumber", ["site", "nagadNumber"]],
+      ["site_aboutHeading", ["site", "aboutHeading"]],
+      ["site_aboutDesc", ["site", "aboutDesc"]],
+      ["site_mission", ["site", "mission"]],
+      ["site_vision", ["site", "vision"]],
+      ["site_copyright", ["site", "copyright"]],
+      ["stat_label1", ["stats", "label1"]],
+      ["stat_val2", ["stats", "val2"]],
+      ["stat_label2", ["stats", "label2"]],
+      ["stat_val3", ["stats", "val3"]],
+      ["stat_label3", ["stats", "label3"]],
+      ["stat_val4", ["stats", "val4"]],
+      ["stat_label4", ["stats", "label4"]],
+      ["founder_name", ["founder", "name"]],
+      ["founder_role", ["founder", "role"]],
+      ["founder_heading", ["founder", "heading"]],
+      ["founder_para1", ["founder", "para1"]],
+      ["founder_para2", ["founder", "para2"]],
+      ["founder_sign", ["founder", "sign"]]
+    ];
+
+    function populateForms() {
+      fieldMap.forEach(([elId, [grp, key]]) => {
+        const el = document.getElementById(elId);
+        if (el && cms[grp] && cms[grp][key] !== undefined) {
+          el.value = cms[grp][key];
+        }
+      });
     }
-    document.getElementById("searchTeamInput").addEventListener("input", renderTeam);
-    window.editTeam = (id) => {
-      const m = cmsData.team.find((x) => x.id === id);
-      if (!m) return;
-      document.getElementById("teamEditId").value = m.id;
-      document.getElementById("teamName").value = m.name;
-      document.getElementById("teamRole").value = m.role;
-      document.getElementById("teamPhotoData").value = m.photo || "";
-      document.getElementById("prevTeamPhoto").src = m.photo || "logo.png";
-      document.getElementById("prevTeamPhoto").style.opacity = m.photo ? "1" : "0.35";
-    };
-    window.delTeam = async (id) => {
-      cmsData.team = cmsData.team.filter((x) => x.id !== id);
-      await saveCms("Team member removed permanently.");
-    };
-    document.getElementById("teamForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("teamEditId").value;
-      const name = document.getElementById("teamName").value.trim();
-      const role = document.getElementById("teamRole").value.trim();
-      const photo = document.getElementById("teamPhotoData").value.trim() || "logo.png";
 
-      if (editId) {
-        const m = cmsData.team.find((x) => x.id === editId);
-        if (m) { m.name = name; m.role = role; m.photo = photo; }
-      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo });
-      document.getElementById("teamEditId").value = "";
-      document.getElementById("prevTeamPhoto").src = "logo.png";
-      document.getElementById("prevTeamPhoto").style.opacity = "0.35";
-      e.target.reset();
-      await saveCms("Team member published permanently!");
-      showMsg("msgTeam", "Saved permanently & published to website.");
-    });
-
-    document.getElementById("donateNumForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.site.bkashNumber = document.getElementById("setBkash").value.trim();
-      cmsData.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      await saveCms("Payment numbers saved permanently!");
-      showMsg("msgDonate", "Saved permanently.");
-    });
-
-    function renderPerks() {
-      document.getElementById("listPerk").innerHTML = cmsData.perks.map((p) => `
-        <div class="list-row">
-          <div><strong>${esc(p.title)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(p.desc)}</div></div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="delPerk('${p.id}')">Delete</button>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No volunteer perks yet.</p>`;
+    function syncFormsToState() {
+      fieldMap.forEach(([elId, [grp, key]]) => {
+        const el = document.getElementById(elId);
+        if (el && cms[grp]) {
+          cms[grp][key] = el.value;
+        }
+      });
+      const digits = String(cms.site.whatsapp || "").replace(/\D/g, "");
+      if (digits) cms.site.whatsappRaw = digits;
     }
-    window.delPerk = async (id) => {
-      cmsData.perks = cmsData.perks.filter((x) => x.id !== id);
-      await saveCms("Facility deleted permanently.");
-    };
-    document.getElementById("perkForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.perks.push({ id: "pk-" + Date.now(), title: document.getElementById("perkTitle").value.trim(), desc: document.getElementById("perkDesc").value.trim() });
-      e.target.reset();
-      await saveCms("Facility saved permanently!");
-      showMsg("msgPerk", "Saved permanently.");
-    });
 
-    document.getElementById("contactSetForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.site.email = document.getElementById("setEmail").value.trim();
-      cmsData.site.whatsapp = document.getElementById("setWa").value.trim();
-      cmsData.site.whatsappRaw = cmsData.site.whatsapp.replace(/\D/g, "") || "8801956631465";
-      cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
-      cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
-      cmsData.site.copyright = document.getElementById("setCopy").value.trim();
-      await saveCms("Contact & footer saved permanently!");
-      showMsg("msgContact", "Saved permanently.");
-    });
-
-    function renderFaq() {
-      document.getElementById("listFaq").innerHTML = cmsData.chatFaq.map((f) => `
-        <div class="list-row">
-          <div><strong>${esc(f.q)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(f.a)}</div></div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="delFaq('${f.id}')">Delete</button>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No FAQs yet.</p>`;
+    async function resetDefaults() {
+      if (!confirm("Reset all CMS data to default?")) return;
+      cms = structuredClone(DEFAULT_CMS);
+      populateForms();
+      renderAllLists();
+      refreshSectionOrderBars();
+      await saveAll(true);
     }
-    window.delFaq = async (id) => {
-      cmsData.chatFaq = cmsData.chatFaq.filter((x) => x.id !== id);
-      await saveCms("FAQ deleted permanently.");
-    };
-    document.getElementById("faqForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cmsData.chatFaq.push({ id: "faq-" + Date.now(), q: document.getElementById("faqQ").value.trim(), a: document.getElementById("faqA").value.trim() });
-      e.target.reset();
-      await saveCms("FAQ saved permanently!");
-      showMsg("msgFaq", "Saved permanently.");
+
+    document.querySelectorAll("#sectorNav .nav-item-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sectorNav .nav-item-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.getAttribute("data-sec"));
+        if (target) target.classList.add("active");
+      });
     });
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "shikhor-website-data.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("JSON backup downloaded!");
-    });
-
-    document.getElementById("importJsonBtn").addEventListener("click", () => {
-      document.getElementById("importJsonFile").click();
-    });
-    document.getElementById("importJsonFile").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        cmsData = mergeCms(parsed);
-        await saveCms("Backup imported permanently!");
-      } catch (_) {
-        showToast("Invalid JSON file.");
-      }
-      e.target.value = "";
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", async () => {
-      if (!confirm("Reset all website data back to default?")) return;
-      cmsData = structuredClone(DEFAULT_CMS);
-      await saveCms("Reset to defaults.");
-    });
-
-    (async function bootAdmin() {
+    (async function initAdmin() {
       let localObj = null;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) localObj = JSON.parse(raw);
       } catch (_) {}
-      const idbObj = await loadIdbCms();
-      cmsData = mergeCms(idbObj || localObj || DEFAULT_CMS);
-      await saveIdbCms(cmsData);
-      writeLocalStorageSafe(cmsData);
-
-      try {
-        const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-        if (sess && sess.username) openDashboard(sess);
-      } catch (_) {}
+      const idbObj = await loadIdb();
+      const loaded = idbObj || localObj;
+      if (loaded) {
+        cms = {
+          ...structuredClone(DEFAULT_CMS),
+          ...loaded,
+          site: { ...DEFAULT_CMS.site, ...(loaded.site || {}) },
+          stats: { ...DEFAULT_CMS.stats, ...(loaded.stats || {}) },
+          founder: { ...DEFAULT_CMS.founder, ...(loaded.founder || {}) }
+        };
+      }
+      applySavedSectionOrder();
+      populateForms();
+      renderAllLists();
+      refreshSectionOrderBars();
     })();
   </script>
 </body>
