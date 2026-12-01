@@ -557,9 +557,56 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
       display: none;
     }
-    .chat-box.open { display: block; animation: panelPop 0.22s ease; }
-    .faq-item { border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 0.84rem; }
+    .chat-box.open {
+      display: flex;
+      flex-direction: column;
+      max-height: min(78vh, 640px);
+      overflow: hidden;
+      animation: panelPop 0.22s ease;
+    }
+    #faqList {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding-right: 4px;
+    }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 0; font-size: 0.84rem; }
     .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: block;
+      width: 100%;
+      padding: 10px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--deep-brown);
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .faq-question::after { content: "+"; float: right; color: var(--warm-clay); font-size: 1rem; }
+    .faq-item.open .faq-question::after { content: "−"; }
+    .faq-answer {
+      display: none;
+      color: var(--muted);
+      padding: 0 2px 11px;
+      white-space: pre-line;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Long content areas scroll independently without stretching the page */
+    #initGrid, #noticeGrid, #galleryGrid, #projectsGrid,
+    #volGrid, #teamGrid, #perksGrid {
+      max-height: 68vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding: 3px 6px 8px 3px;
+      align-content: start;
+    }
 
     .wa-float {
       position: fixed;
@@ -1225,14 +1272,24 @@
       document.getElementById("footerFb").href = site.facebookUrl || "#";
       document.getElementById("footerInsta").href = site.instagramUrl || "#";
 
-      document.getElementById("faqList").innerHTML = (d.chatFaq || []).map((f) => `
+      document.getElementById("faqList").innerHTML = (d.chatFaq || []).map((f, i) => `
         <div class="faq-item">
-          <strong style="color:var(--deep-brown);display:block;margin-bottom:2px;">${esc(f.q)}</strong>
-          <div style="color:var(--muted);">${esc(f.a)}</div>
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faqAnswer${i}" onclick="toggleFaqAnswer(this)">
+            ${esc(f.q)}
+          </button>
+          <div class="faq-answer" id="faqAnswer${i}">${esc(f.a)}</div>
         </div>
-      `).join("");
+      `).join("") || `<div class="faq-item" style="padding:10px 2px;color:var(--muted);">No questions available right now.</div>`;
 
       initRevealAnimations();
+    }
+
+    function toggleFaqAnswer(button) {
+      const item = button.closest(".faq-item");
+      if (!item) return;
+      const willOpen = !item.classList.contains("open");
+      item.classList.toggle("open", willOpen);
+      button.setAttribute("aria-expanded", String(willOpen));
     }
 
     function initRevealAnimations() {
