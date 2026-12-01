@@ -565,6 +565,7 @@
       animation: panelPop 0.22s ease;
     }
     #faqList {
+      flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -596,17 +597,15 @@
     }
     .faq-item.open .faq-answer { display: block; }
 
-    /* Long content areas scroll independently without stretching the page */
+    /* Main website sections use normal page scrolling; only the chatbot FAQ scrolls internally. */
     #initGrid, #noticeGrid, #galleryGrid, #projectsGrid,
     #volGrid, #teamGrid, #perksGrid {
-      max-height: 68vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      padding: 3px 6px 8px 3px;
-      align-content: start;
+      max-height: none;
+      overflow: visible;
+      padding: 0;
     }
+    .notice-list-actions { display: flex; justify-content: center; margin-top: 18px; }
+    #allNoticesBtn[hidden] { display: none !important; }
 
     .wa-float {
       position: fixed;
@@ -768,6 +767,9 @@
         <input type="text" id="noticeSearchInput" class="search-input" placeholder="Search notices..." />
       </div>
       <div id="noticeGrid" class="grid-3"></div>
+      <div class="notice-list-actions">
+        <button type="button" id="allNoticesBtn" class="btn btn-dark" hidden>All Notices</button>
+      </div>
     </section>
 
     <section id="gallery" class="reveal" style="margin-bottom:52px;">
@@ -996,6 +998,7 @@
 
     let activeData = structuredClone(DEFAULT_CMS);
     let selectedNoticeCat = "";
+    let showAllNotices = false;
     let selectedGalleryCat = "";
     let lastNoticeModalIdx = null;
 
@@ -1111,7 +1114,12 @@
         return matchCat && matchQ;
       });
 
-      document.getElementById("noticeGrid").innerHTML = list.map((n) => {
+      const visibleList = showAllNotices || selectedNoticeCat || q ? list : list.slice(0, 3);
+      const allBtn = document.getElementById("allNoticesBtn");
+      allBtn.hidden = list.length <= 3 && !showAllNotices;
+      allBtn.textContent = showAllNotices ? "Show Latest 3" : `All Notices (${list.length})`;
+
+      document.getElementById("noticeGrid").innerHTML = visibleList.map((n) => {
         const realIdx = (d.notices || []).findIndex((x) => x === n);
         const imgs = getNoticeImages(n);
         const coverImg = imgs[0] || "";
@@ -1314,11 +1322,17 @@
         document.querySelectorAll("#noticeCatTabs .tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         selectedNoticeCat = btn.getAttribute("data-cat") || "";
+        showAllNotices = false;
         renderNoticesList(activeData);
       });
     });
 
     document.getElementById("noticeSearchInput").addEventListener("input", () => {
+      showAllNotices = false;
+      renderNoticesList(activeData);
+    });
+    document.getElementById("allNoticesBtn").addEventListener("click", () => {
+      showAllNotices = !showAllNotices;
       renderNoticesList(activeData);
     });
 
