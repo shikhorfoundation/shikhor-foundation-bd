@@ -277,7 +277,8 @@
       text-decoration: none;
       transition: transform 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
     .btn-accent { background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown)); color: var(--white); }
@@ -477,7 +478,7 @@
         <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Live Sheet Tables</span><span class="f-pill">LIVE</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">ALL IMAGES + SHEET SYNC</div>
+          <div class="cloud-tag">A-Z PERSISTENT SYNC</div>
           <div id="storageQuotaDisp">Checking local storage capacity...</div>
         </div>
       </aside>
@@ -615,7 +616,7 @@
                   <input class="input" id="noticeNo" placeholder="e.g. SF/MKD/30/Nov/2026/01" required />
                 </div>
                 <small style="color:var(--muted);">
-                  এই নোটিশ নম্বরটি ওয়েবসাইটে পাবলিক হবে না; সেভ করলে নোটিশটি <strong>Notice_News</strong> ও <strong>Audit_Logs</strong> শিটে সিঙ্ক হবে।
+                  এই নোটিশ নম্বরটি ওয়েবসাইটে পাবলিক হবে না; সেভ করলে নোটিশটি <strong>6. Notices</strong> ট্যাব ও ব্রাউজার স্টোরেজে স্থায়ীভাবে সেভ হবে।
                 </small>
               </div>
               <div class="grid-3">
@@ -694,13 +695,13 @@
           </div>
 
           <div class="card">
-            <h3>Gallery Items (Syncs to <code>Gallery</code> Sheet)</h3>
+            <h3>Gallery Items (Syncs to <code>7. Field &amp; Gallery</code> Sheet)</h3>
             <form id="galleryForm">
               <input type="hidden" id="galEditId" />
               <div class="grid-3">
                 <div class="form-row"><label>Title / Caption *</label><input class="input" id="galTitle" required /></div>
                 <div class="form-row"><label>Category</label><input class="input" id="galCategory" value="Event" required /></div>
-                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 30 Nov 2026" /></div>
+                <div class="form-row"><label>Event Date</label><input class="input" id="galDate" placeholder="e.g. 01 Dec 2026" /></div>
               </div>
               <div class="form-row">
                 <label>Gallery Image (Any Image File, URL, or Path) *</label>
@@ -722,7 +723,7 @@
 
         <section id="f-projects" class="folder-panel">
           <div class="card">
-            <h2>8. Group Work / Projects (Syncs to <code>Group_Work</code> Sheet)</h2>
+            <h2>8. Group Work / Projects (Syncs to <code>8. Group Work</code> Sheet)</h2>
             <form id="projectForm">
               <input type="hidden" id="projEditId" />
               <div class="grid-3">
@@ -733,7 +734,7 @@
               <div class="grid-3">
                 <div class="form-row"><label>Target Beneficiaries</label><input class="input" id="projBen" placeholder="e.g. 50+ Families" /></div>
                 <div class="form-row"><label>Location</label><input class="input" id="projLoc" placeholder="e.g. Dhaka, Bangladesh" /></div>
-                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 30 Nov 2026" /></div>
+                <div class="form-row"><label>Date</label><input class="input" id="projDate" placeholder="e.g. 01 Dec 2026" /></div>
               </div>
               <div class="form-row">
                 <label>Project Image (Any Image File, URL, or Path)</label>
@@ -773,7 +774,7 @@
 
         <section id="f-team" class="folder-panel">
           <div class="card">
-            <h2>10. Our People / Team (Syncs to <code>Team_Panel</code> Sheet)</h2>
+            <h2>10. Our People / Team (Syncs to <code>10. Our People (Team)</code> Sheet)</h2>
             <form id="teamForm">
               <input type="hidden" id="teamEditId" />
               <div class="grid-2">
@@ -806,7 +807,7 @@
 
         <section id="f-donate" class="folder-panel">
           <div class="card">
-            <h2>11. bKash, Nagad &amp; Funding Ledger (<code>Funding</code> Sheet)</h2>
+            <h2>11. bKash, Nagad &amp; Funding Ledger (<code>11. Donate &amp; Funding</code> Sheet)</h2>
             <form id="donateNumForm">
               <div class="grid-2">
                 <div class="form-row"><label>bKash Number</label><input class="input" id="setBkash" required /></div>
@@ -907,30 +908,16 @@
           </div>
 
           <div class="card">
-            <h3>Live Google Sheet: <code>Audit_Logs</code></h3>
+            <h3>Live Google Sheet: <code>13. Live Sheet Tables</code></h3>
             <div id="liveAuditTableWrap" class="table-wrap">
               <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest rows from Google Sheet.</div>
             </div>
           </div>
 
           <div class="card">
-            <h3>Live Google Sheet: <code>Funding</code></h3>
+            <h3>Live Google Sheet: <code>11. Donate &amp; Funding</code></h3>
             <div id="liveFundingTableWrap" class="table-wrap">
               <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest funding rows from Google Sheet.</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Live Google Sheet: <code>Volunteer Applications</code></h3>
-            <div id="liveVolunteerTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load volunteer applications.</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Live Google Sheet: <code>Contact Inquiries</code></h3>
-            <div id="liveContactTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load contact messages.</div>
             </div>
           </div>
         </section>
@@ -958,6 +945,7 @@
     };
 
     const DEFAULT_CMS = {
+      updatedAt: 0,
       site: {
         brandName: "SHIKHOR FOUNDATION",
         tagline: "Together For A Better Tomorrow",
@@ -1112,10 +1100,14 @@
     async function saveIdbCms(cmsObj) {
       try {
         const db = await openIdb();
-        if (!db) return;
-        const tx = db.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).put(cmsObj, "latest");
-      } catch (_) {}
+        if (!db) return false;
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const req = tx.objectStore(IDB_STORE).put(cmsObj, "latest");
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
     }
 
     async function loadIdbCms() {
@@ -1148,29 +1140,43 @@
 
     let currentAdmin = null;
     let cmsData = structuredClone(DEFAULT_CMS);
+    let isSyncing = false;
+
+    function normalizeNotices(list) {
+      if (!Array.isArray(list)) return [];
+      return list
+        .filter((n) => n && (n.title || n.body || n.noticeNo))
+        .map((n, idx) => ({
+          id: String(n.id || n.noticeNo || `nt-${Date.now()}-${idx}`),
+          noticeNo: String(n.noticeNo || n.refNo || `SF/GEN/2026/0${idx + 1}`),
+          category: String(n.category || "Notice"),
+          date: String(n.date || n.issueDate || ""),
+          title: String(n.title || n.subject || ""),
+          body: String(n.body || n.summary || ""),
+          image: String(n.image || n.imageUrl || ""),
+          status: String(n.status || "Published")
+        }));
+    }
 
     function mergeCms(raw) {
       const p = raw && typeof raw === "object" ? raw : {};
-      const merged = {
+      const hasExplicitNotices = Array.isArray(p.notices);
+      const parsedNotices = hasExplicitNotices ? normalizeNotices(p.notices) : [];
+      return {
+        updatedAt: Number(p.updatedAt || Date.now()),
         site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
-        initiatives: Array.isArray(p.initiatives) && p.initiatives.length ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: Array.isArray(p.notices) && p.notices.length ? p.notices : structuredClone(DEFAULT_CMS.notices),
+        initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
+        notices: hasExplicitNotices ? parsedNotices : structuredClone(DEFAULT_CMS.notices),
         gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
         projects: Array.isArray(p.projects) ? p.projects : [],
         funding: Array.isArray(p.funding) ? p.funding : [],
-        volunteers: Array.isArray(p.volunteers) && p.volunteers.length ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
-        team: Array.isArray(p.team) && p.team.length ? p.team : structuredClone(DEFAULT_CMS.team),
-        perks: Array.isArray(p.perks) && p.perks.length ? p.perks : structuredClone(DEFAULT_CMS.perks),
-        chatFaq: Array.isArray(p.chatFaq) && p.chatFaq.length ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
+        volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
+        team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
+        perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
+        chatFaq: Array.isArray(p.chatFaq) ? p.chatFaq : structuredClone(DEFAULT_CMS.chatFaq)
       };
-      merged.notices = merged.notices.map((n, idx) => ({
-        ...n,
-        category: n.category || "Notice",
-        noticeNo: n.noticeNo || `SF/GEN/2026/0${idx + 1}`
-      }));
-      return merged;
     }
 
     function showToast(text) {
@@ -1197,9 +1203,9 @@
     }
 
     function buildChangeRow({ changeType, itemType, title, prevVal, newVal, details }) {
-      const actorName = currentAdmin ? currentAdmin.username : "Unknown";
+      const actorName = currentAdmin ? currentAdmin.username : "shikhor@bd-01";
       const actorRole = currentAdmin ? currentAdmin.role : "Admin";
-      const actorId = currentAdmin ? currentAdmin.adminId : "ADMIN-000";
+      const actorId = currentAdmin ? currentAdmin.adminId : "ADMIN-002";
       return [
         "CHG-" + Date.now(), nowStamp(), itemType, title,
         changeType, actorName, actorRole, "Published", "Admin Control Panel",
@@ -1222,26 +1228,54 @@
       } catch (_) { return false; }
     }
 
+    function writeLocalStorageSafe(obj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        return true;
+      } catch (_) {
+        try {
+          const lightCopy = {
+            ...obj,
+            site: { ...obj.site, heroLogo: obj.site.heroLogo?.startsWith("data:") ? "logo.png" : obj.site.heroLogo, showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage },
+            founder: { ...obj.founder, photo: obj.founder.photo?.startsWith("data:") ? "zarif.jpg" : obj.founder.photo },
+            notices: obj.notices.map((n) => ({ ...n, image: n.image?.startsWith("data:") ? "" : n.image })),
+            gallery: obj.gallery.map((g) => ({ ...g, image: g.image?.startsWith("data:") ? "gallery1.jpg" : g.image })),
+            projects: obj.projects.map((p) => ({ ...p, image: p.image?.startsWith("data:") ? "" : p.image })),
+            team: obj.team.map((t) => ({ ...t, photo: t.photo?.startsWith("data:") ? "logo.png" : t.photo }))
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lightCopy));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+    }
+
     async function saveCms(opts = {}) {
+      cmsData.updatedAt = Date.now();
       cmsData = mergeCms(cmsData);
       await saveIdbCms(cmsData);
+      writeLocalStorageSafe(cmsData);
       updateStorageEstimate();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
-      } catch (_) {
-        showToast("Saved in IndexedDB (large images stored safely in IndexedDB).");
-      }
       refreshAll();
-      if (opts.syncSheet) {
-        const ok = await postToSheet({
-          action: "SAVE_CMS_SNAPSHOT",
-          cms: cmsData,
-          adminUser: currentAdmin ? currentAdmin.username : "shikhor@bd",
-          sector: opts.sector || "Admin Control Panel",
-          changeType: opts.changeType || "UPDATED",
-          details: opts.details || "Synced CMS sections"
-        });
-        showToast(ok ? "Synced to Google Sheet & IndexedDB!" : "Saved locally (check Apps Script URL)");
+
+      if (opts.syncSheet && !isSyncing) {
+        isSyncing = true;
+        try {
+          const ok = await postToSheet({
+            action: "SAVE_CMS_SNAPSHOT",
+            cms: cmsData,
+            adminUser: currentAdmin ? currentAdmin.username : "shikhor@bd-01",
+            sector: opts.sector || "Admin Control Panel",
+            changeType: opts.changeType || "UPDATED",
+            details: opts.details || "Synced CMS sections"
+          });
+          showToast(ok ? "Saved A-Z & synced to Google Sheet!" : "Saved locally (check Apps Script URL)");
+        } finally {
+          isSyncing = false;
+        }
+      } else if (!opts.syncSheet && opts.toast !== false) {
+        showToast("Saved!");
       }
     }
 
@@ -1508,7 +1542,7 @@
       cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
       cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
       cmsData.site.heroLogo = logoVal;
-      await saveCms({ syncSheet: true, sector: "Hero & Brand", changeType: "UPDATED", details: "Updated Hero & Brand" });
+      await saveCms({ syncSheet: true, sector: "1. Hero & Brand", changeType: "UPDATED", details: "Updated Hero & Brand" });
       showMsg("msgHero", "Saved Hero & Brand and synced to Google Sheet.");
     });
 
@@ -1521,7 +1555,7 @@
       cmsData.stats.label3 = document.getElementById("stLabel3").value.trim();
       cmsData.stats.val4 = document.getElementById("stVal4").value.trim();
       cmsData.stats.label4 = document.getElementById("stLabel4").value.trim();
-      await saveCms({ syncSheet: true, sector: "Stats Counters", changeType: "UPDATED", details: "Updated Stats Counters" });
+      await saveCms({ syncSheet: true, sector: "2. Stats Counters", changeType: "UPDATED", details: "Updated Stats Counters" });
       showMsg("msgStats", "Saved Stats Counters.");
     });
 
@@ -1531,7 +1565,7 @@
       cmsData.site.aboutDesc = document.getElementById("abDesc").value.trim();
       cmsData.site.mission = document.getElementById("abMission").value.trim();
       cmsData.site.vision = document.getElementById("abVision").value.trim();
-      await saveCms({ syncSheet: true, sector: "About & Mission", changeType: "UPDATED", details: "Updated About, Mission & Vision" });
+      await saveCms({ syncSheet: true, sector: "3. About & Mission", changeType: "UPDATED", details: "Updated About, Mission & Vision" });
       showMsg("msgAbout", "Saved About section.");
     });
 
@@ -1546,7 +1580,7 @@
       cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
       cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
       cmsData.founder.sign = document.getElementById("fSign").value.trim();
-      await saveCms({ syncSheet: true, sector: "Founder's Note", changeType: "UPDATED", details: "Updated Founder's Note" });
+      await saveCms({ syncSheet: true, sector: "4. Founder's Note", changeType: "UPDATED", details: "Updated Founder's Note" });
       showMsg("msgFounder", "Saved Founder's Note.");
     });
 
@@ -1570,7 +1604,7 @@
     };
     window.delInit = async (id) => {
       cmsData.initiatives = cmsData.initiatives.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Initiatives", changeType: "DELETED", details: "Deleted initiative " + id });
+      await saveCms({ syncSheet: true, sector: "5. Initiatives", changeType: "DELETED", details: "Deleted initiative " + id });
     };
     document.getElementById("initForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1585,7 +1619,7 @@
       }
       document.getElementById("initEditId").value = "";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Initiatives", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} initiative: ${title}` });
+      await saveCms({ syncSheet: true, sector: "5. Initiatives", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} initiative: ${title}` });
       showMsg("msgInit", "Saved initiative.");
     });
 
@@ -1629,7 +1663,7 @@
       const moved = cmsData.notices[idx];
       const [item] = cmsData.notices.splice(idx, 1);
       cmsData.notices.splice(target, 0, item);
-      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: "REORDERED", details: `Reordered notice: ${moved.title}` });
+      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: "REORDERED", details: `Reordered notice: ${moved.title}` });
     };
     window.editNotice = (id) => {
       const n = cmsData.notices.find((x) => x.id === id);
@@ -1647,7 +1681,7 @@
     window.delNotice = async (id) => {
       const target = cmsData.notices.find((x) => x.id === id);
       cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: "DELETED", details: `Deleted notice: ${target ? target.title : id}` });
+      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: "DELETED", details: `Deleted notice: ${target ? target.title : id}` });
     };
     document.getElementById("noticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1671,8 +1705,8 @@
       document.getElementById("prevNoticeImg").style.opacity = "0.35";
       document.getElementById("lblNoticeImg").textContent = "No image";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Notice_News", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Published"} [${category}] notice "${title}" (Ref: ${noticeNo})` });
-      showMsg("msgNotice", "Notice saved and synced to Notice_News & Audit_Logs.");
+      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Published"} [${category}] notice "${title}" (Ref: ${noticeNo})` });
+      showMsg("msgNotice", "Notice saved permanently and synced to 6. Notices.");
     });
 
     document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
@@ -1684,7 +1718,7 @@
       cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
       cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
       cmsData.site.showcaseImage = imgVal;
-      await saveCms({ syncSheet: true, sector: "Field Showcase", changeType: "UPDATED", details: "Updated Field Showcase" });
+      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: "UPDATED", details: "Updated Field Showcase" });
       showMsg("msgShowcase", "Saved Field Showcase.");
     });
 
@@ -1715,7 +1749,7 @@
     };
     window.delGallery = async (id) => {
       cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Gallery", changeType: "DELETED", details: "Deleted gallery item " + id });
+      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: "DELETED", details: "Deleted gallery item " + id });
     };
     document.getElementById("galleryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1736,8 +1770,8 @@
       document.getElementById("prevGalleryImg").src = "logo.png";
       document.getElementById("prevGalleryImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Gallery", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} gallery item: ${title}` });
-      showMsg("msgGallery", "Saved gallery item & synced to Gallery sheet.");
+      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} gallery item: ${title}` });
+      showMsg("msgGallery", "Saved gallery item & synced to 7. Field & Gallery sheet.");
     });
 
     function renderProjects() {
@@ -1775,7 +1809,7 @@
     };
     window.delProj = async (id) => {
       cmsData.projects = cmsData.projects.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Group_Work", changeType: "DELETED", details: "Deleted project " + id });
+      await saveCms({ syncSheet: true, sector: "8. Group Work", changeType: "DELETED", details: "Deleted project " + id });
     };
     document.getElementById("projectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1801,8 +1835,8 @@
       document.getElementById("prevProjImg").src = "logo.png";
       document.getElementById("prevProjImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Group_Work", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} project: ${obj.title}` });
-      showMsg("msgProj", "Saved project & synced to Group_Work sheet.");
+      await saveCms({ syncSheet: true, sector: "8. Group Work", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} project: ${obj.title}` });
+      showMsg("msgProj", "Saved project & synced to 8. Group Work sheet.");
     });
 
     function renderVolunteers() {
@@ -1814,7 +1848,7 @@
             <button type="button" class="btn btn-danger btn-sm" onclick="delVol('${v.id}')">Delete</button>
           </div>
         </div>
-      `).join("");
+      `).join("") || `<p style="color:var(--muted);">No volunteer groups yet.</p>`;
     }
     window.editVol = (id) => {
       const v = cmsData.volunteers.find((x) => x.id === id);
@@ -1826,7 +1860,7 @@
     };
     window.delVol = async (id) => {
       cmsData.volunteers = cmsData.volunteers.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Volunteers", changeType: "DELETED", details: "Deleted volunteer group " + id });
+      await saveCms({ syncSheet: true, sector: "9. Our Volunteers", changeType: "DELETED", details: "Deleted volunteer group " + id });
     };
     document.getElementById("volListForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1840,7 +1874,7 @@
       } else cmsData.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
       document.getElementById("volEditId").value = "";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Volunteers", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} volunteer group: ${name}` });
+      await saveCms({ syncSheet: true, sector: "9. Our Volunteers", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} volunteer group: ${name}` });
       showMsg("msgVol", "Saved volunteer group.");
     });
 
@@ -1858,7 +1892,7 @@
             <button type="button" class="btn btn-danger btn-sm" onclick="delTeam('${m.id}')">Delete</button>
           </div>
         </div>
-      `).join("");
+      `).join("") || `<p style="color:var(--muted);">No team members yet.</p>`;
     }
     document.getElementById("searchTeamInput").addEventListener("input", renderTeam);
     window.editTeam = (id) => {
@@ -1874,7 +1908,7 @@
     window.delTeam = async (id) => {
       const m = cmsData.team.find((x) => x.id === id);
       cmsData.team = cmsData.team.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Team_Panel", changeType: "DELETED", details: `Removed team member: ${m ? m.name : id}` });
+      await saveCms({ syncSheet: true, sector: "10. Our People (Team)", changeType: "DELETED", details: `Removed team member: ${m ? m.name : id}` });
     };
     document.getElementById("teamForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1892,15 +1926,15 @@
       document.getElementById("prevTeamPhoto").src = "logo.png";
       document.getElementById("prevTeamPhoto").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Team_Panel", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} team member: ${name}` });
-      showMsg("msgTeam", "Saved team member & synced to Team_Panel.");
+      await saveCms({ syncSheet: true, sector: "10. Our People (Team)", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} team member: ${name}` });
+      showMsg("msgTeam", "Saved team member & synced to 10. Our People (Team).");
     });
 
     document.getElementById("donateNumForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.site.bkashNumber = document.getElementById("setBkash").value.trim();
       cmsData.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      await saveCms({ syncSheet: true, sector: "Funding", changeType: "UPDATED", details: "Updated bKash & Nagad numbers" });
+      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "UPDATED", details: "Updated bKash & Nagad numbers" });
       showMsg("msgDonate", "Saved payment numbers.");
     });
 
@@ -1917,7 +1951,7 @@
     }
     window.delFund = async (id) => {
       cmsData.funding = cmsData.funding.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Funding", changeType: "DELETED", details: "Deleted funding entry " + id });
+      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "DELETED", details: "Deleted funding entry " + id });
     };
     document.getElementById("fundingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1935,8 +1969,8 @@
       };
       cmsData.funding.unshift(entry);
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Funding", changeType: "CREATED", details: `Recorded donation ${entry.amount} BDT from ${entry.donorName}` });
-      showMsg("msgFund", "Saved funding record & synced to Funding sheet.");
+      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "CREATED", details: `Recorded donation ${entry.amount} BDT from ${entry.donorName}` });
+      showMsg("msgFund", "Saved funding record & synced to 11. Donate & Funding sheet.");
     });
 
     function renderPerks() {
@@ -1945,17 +1979,17 @@
           <div><strong>${esc(p.title)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(p.desc)}</div></div>
           <button type="button" class="btn btn-danger btn-sm" onclick="delPerk('${p.id}')">Delete</button>
         </div>
-      `).join("");
+      `).join("") || `<p style="color:var(--muted);">No volunteer perks yet.</p>`;
     }
     window.delPerk = async (id) => {
       cmsData.perks = cmsData.perks.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Perks", changeType: "DELETED", details: "Deleted perk " + id });
+      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "DELETED", details: "Deleted perk " + id });
     };
     document.getElementById("perkForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.perks.push({ id: "pk-" + Date.now(), title: document.getElementById("perkTitle").value.trim(), desc: document.getElementById("perkDesc").value.trim() });
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Perks", changeType: "CREATED", details: "Added volunteer facility" });
+      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "CREATED", details: "Added volunteer facility" });
       showMsg("msgPerk", "Saved facility.");
     });
 
@@ -1967,7 +2001,7 @@
       cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
       cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
       cmsData.site.copyright = document.getElementById("setCopy").value.trim();
-      await saveCms({ syncSheet: true, sector: "Contact & Footer", changeType: "UPDATED", details: "Updated contact & footer links" });
+      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "UPDATED", details: "Updated contact & footer links" });
       showMsg("msgContact", "Saved contact & footer settings.");
     });
 
@@ -1977,17 +2011,17 @@
           <div><strong>${esc(f.q)}</strong><div style="font-size:0.84rem;color:var(--muted);">${esc(f.a)}</div></div>
           <button type="button" class="btn btn-danger btn-sm" onclick="delFaq('${f.id}')">Delete</button>
         </div>
-      `).join("");
+      `).join("") || `<p style="color:var(--muted);">No FAQs yet.</p>`;
     }
     window.delFaq = async (id) => {
       cmsData.chatFaq = cmsData.chatFaq.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "Chat FAQ", changeType: "DELETED", details: "Deleted FAQ " + id });
+      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "DELETED", details: "Deleted FAQ " + id });
     };
     document.getElementById("faqForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.chatFaq.push({ id: "faq-" + Date.now(), q: document.getElementById("faqQ").value.trim(), a: document.getElementById("faqA").value.trim() });
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "Chat FAQ", changeType: "CREATED", details: "Added chat FAQ" });
+      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "CREATED", details: "Added chat FAQ" });
       showMsg("msgFaq", "Saved FAQ.");
     });
 
@@ -2001,8 +2035,8 @@
         prevVal: fd.get("prevVal"),
         newVal: fd.get("newVal")
       });
-      await postToSheet({ sheet: "Audit_Logs", row });
-      showMsg("msgAct", "Sent activity log to Audit_Logs sheet.");
+      await postToSheet({ sheet: "13. Live Sheet Tables", row });
+      showMsg("msgAct", "Sent activity log to 13. Live Sheet Tables.");
       e.target.reset();
     });
 
@@ -2026,13 +2060,11 @@
     document.getElementById("refreshLiveTablesBtn").addEventListener("click", async () => {
       showToast("Loading live tables from Google Sheet...");
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_LIVE_SHEETS`);
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_LIVE_SHEETS&t=${Date.now()}`, { cache: "no-store" });
         const json = await res.json();
         if (json && json.ok) {
           renderSheetTable("liveAuditTableWrap", json.auditLogs || []);
           renderSheetTable("liveFundingTableWrap", json.fundingRows || []);
-          renderSheetTable("liveVolunteerTableWrap", json.volunteerRows || []);
-          renderSheetTable("liveContactTableWrap", json.contactRows || []);
           showToast("All live tables updated!");
         } else {
           showToast("Could not read live tables");
@@ -2043,22 +2075,29 @@
     });
 
     document.getElementById("syncToSheetBtn").addEventListener("click", async () => {
-      await saveCms({ syncSheet: true, sector: "Full Studio Sync", changeType: "SYNCED", details: "Manual full sync to Google Sheets" });
+      await saveCms({ syncSheet: true, sector: "13. Live Sheet Tables", changeType: "SYNCED", details: "Manual full sync to Google Sheets" });
     });
 
-    document.getElementById("loadFromSheetBtn").addEventListener("click", async () => {
+    async function fetchRemoteCmsSnapshot() {
+      if (!APPS_SCRIPT_URL) return null;
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_CMS_SNAPSHOT`);
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_CMS_SNAPSHOT&t=${Date.now()}`, { cache: "no-store" });
         const json = await res.json();
         if (json && json.ok && json.cms) {
-          cmsData = mergeCms(json.cms);
-          await saveCms({ syncSheet: false });
-          showToast("Loaded latest snapshot from Google Sheet!");
-        } else {
-          showToast("No snapshot found in sheet yet.");
+          return mergeCms(json.cms);
         }
-      } catch (_) {
-        showToast("Failed to load from sheet.");
+      } catch (_) {}
+      return null;
+    }
+
+    document.getElementById("loadFromSheetBtn").addEventListener("click", async () => {
+      const remote = await fetchRemoteCmsSnapshot();
+      if (remote) {
+        cmsData = mergeCms(remote);
+        await saveCms({ syncSheet: false });
+        showToast("Loaded latest snapshot from Google Sheet!");
+      } else {
+        showToast("No snapshot found in sheet yet.");
       }
     });
 
@@ -2103,7 +2142,19 @@
         if (raw) localObj = JSON.parse(raw);
       } catch (_) {}
       const idbObj = await loadIdbCms();
-      cmsData = mergeCms(idbObj || localObj || DEFAULT_CMS);
+      const bestLocal = (idbObj && localObj)
+        ? ((Number(idbObj.updatedAt || 0) >= Number(localObj.updatedAt || 0)) ? idbObj : localObj)
+        : (idbObj || localObj);
+
+      cmsData = mergeCms(bestLocal || DEFAULT_CMS);
+
+      const remoteCms = await fetchRemoteCmsSnapshot();
+      if (remoteCms && Number(remoteCms.updatedAt || 0) > Number(cmsData.updatedAt || 0)) {
+        cmsData = mergeCms(remoteCms);
+        await saveCms({ syncSheet: false, toast: false });
+      } else if (bestLocal) {
+        refreshAll();
+      }
 
       try {
         const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
@@ -2113,4 +2164,3 @@
   </script>
 </body>
 </html>
-```[cite: 2]
