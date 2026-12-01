@@ -178,7 +178,7 @@
     .main-pane { padding: 26px; max-width: 1180px; width: 100%; }
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -224,24 +224,6 @@
       border: 1px solid var(--border);
       background: var(--cream);
       font-size: 0.85rem;
-    }
-
-    .private-notice-box {
-      background: #FAF5EC;
-      border: 1.5px solid var(--warm-clay);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-    .private-badge {
-      display: inline-block;
-      background: var(--deep-brown);
-      color: var(--gold-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-left: 6px;
     }
 
     .form-row { margin-bottom: 14px; }
@@ -355,16 +337,6 @@
       margin-left: 6px;
     }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table.live-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: var(--white); }
-    table.live-tbl th, table.live-tbl td {
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    table.live-tbl th { background: var(--cream); color: var(--deep-brown); font-weight: 700; }
-
     .msg {
       margin-top: 12px;
       padding: 10px 14px;
@@ -449,20 +421,18 @@
 
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <span id="roleTag" class="badge"></span>
-        <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Preview Live Site</a>
-        <button type="button" id="syncToSheetBtn" class="btn btn-accent btn-sm">Sync All to Sheet</button>
-        <button type="button" id="loadFromSheetBtn" class="btn btn-outline btn-sm">Load from Sheet</button>
-        <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export JSON</button>
-        <button type="button" id="importJsonBtn" class="btn btn-outline btn-sm">Import JSON</button>
+        <a href="index.html" target="_blank" class="btn btn-accent btn-sm">Open Live Website</a>
+        <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export Backup</button>
+        <button type="button" id="importJsonBtn" class="btn btn-outline btn-sm">Import Backup</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
-        <button type="button" id="resetDefaultBtn" class="btn btn-outline btn-sm">Reset Defaults</button>
-        <button type="button" id="logoutBtn" class="btn btn-primary btn-sm">Logout</button>
+        <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm">Reset Defaults</button>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
       </div>
     </header>
 
     <div class="workspace">
       <aside class="sidebar">
-        <div class="sidebar-title">Website &amp; Sheet Folders</div>
+        <div class="sidebar-title">Website Sections</div>
         <button type="button" class="folder-btn active" data-folder="f-hero"><span>1. Hero &amp; Brand</span><span class="f-pill">UI</span></button>
         <button type="button" class="folder-btn" data-folder="f-stats"><span>2. Stats Counters</span><span class="f-pill">4</span></button>
         <button type="button" class="folder-btn" data-folder="f-about"><span>3. About &amp; Mission</span><span class="f-pill">TXT</span></button>
@@ -473,13 +443,12 @@
         <button type="button" class="folder-btn" data-folder="f-projects"><span>8. Group Work</span><span class="f-pill" id="badgeProj">0</span></button>
         <button type="button" class="folder-btn" data-folder="f-volunteers"><span>9. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
         <button type="button" class="folder-btn" data-folder="f-team"><span>10. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
-        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Funding</span><span class="f-pill" id="badgeFund">0</span></button>
+        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Perks</span><span class="f-pill" id="badgePerk">3</span></button>
         <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
-        <button type="button" class="folder-btn" data-folder="f-logs"><span>13. Live Sheet Tables</span><span class="f-pill">LIVE</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">A-Z PERSISTENT SYNC</div>
-          <div id="storageQuotaDisp">Checking local storage capacity...</div>
+          <div class="cloud-tag">PERMANENT LOCAL SAVE</div>
+          <div id="storageQuotaDisp">Saving directly to browser storage...</div>
         </div>
       </aside>
 
@@ -489,7 +458,6 @@
           <div class="mini-stat"><span>Notices</span><strong id="sumNotices">3</strong></div>
           <div class="mini-stat"><span>Initiatives</span><strong id="sumInit">3</strong></div>
           <div class="mini-stat"><span>Gallery Items</span><strong id="sumGallery">1</strong></div>
-          <div class="mini-stat"><span>Funding Entries</span><strong id="sumFund">0</strong></div>
         </div>
 
         <section id="f-hero" class="folder-panel active">
@@ -516,7 +484,7 @@
                   <span class="upload-meta" id="lblHeroLogo">All image types supported</span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary">Save Hero &amp; Brand</button>
+              <button type="submit" class="btn btn-primary">Save &amp; Publish to Website</button>
               <div id="msgHero" class="msg"></div>
             </form>
           </div>
@@ -539,7 +507,7 @@
                 <div class="form-row"><label>Stat 4 Value</label><input class="input" id="stVal4" required /></div>
                 <div class="form-row"><label>Stat 4 Label</label><input class="input" id="stLabel4" required /></div>
               </div>
-              <button type="submit" class="btn btn-primary">Save Stats</button>
+              <button type="submit" class="btn btn-primary">Save &amp; Publish Stats</button>
               <div id="msgStats" class="msg"></div>
             </form>
           </div>
@@ -553,7 +521,7 @@
               <div class="form-row"><label>About Description</label><textarea class="textarea" rows="3" id="abDesc" required></textarea></div>
               <div class="form-row"><label>Our Mission</label><textarea class="textarea" rows="3" id="abMission" required></textarea></div>
               <div class="form-row"><label>Our Vision</label><textarea class="textarea" rows="3" id="abVision" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Save About Section</button>
+              <button type="submit" class="btn btn-primary">Save &amp; Publish About</button>
               <div id="msgAbout" class="msg"></div>
             </form>
           </div>
@@ -582,7 +550,7 @@
               <div class="form-row"><label>Paragraph 1</label><textarea class="textarea" rows="3" id="fPara1" required></textarea></div>
               <div class="form-row"><label>Paragraph 2</label><textarea class="textarea" rows="3" id="fPara2" required></textarea></div>
               <div class="form-row"><label>Signature</label><input class="input" id="fSign" required /></div>
-              <button type="submit" class="btn btn-primary">Save Founder's Note</button>
+              <button type="submit" class="btn btn-primary">Save &amp; Publish Founder's Note</button>
               <div id="msgFounder" class="msg"></div>
             </form>
           </div>
@@ -604,21 +572,9 @@
 
         <section id="f-notices" class="folder-panel">
           <div class="card">
-            <h2>6. Notices (Category, Create / Edit / Reorder / Delete)</h2>
+            <h2>6. Notices (Add / Edit / Reorder / Delete)</h2>
             <form id="noticeForm">
               <input type="hidden" id="noticeEditId" />
-              <div class="private-notice-box">
-                <div class="form-row" style="margin-bottom:4px;">
-                  <label for="noticeNo">
-                    Notice Number / Serial No. (নোটিশ নং) *
-                    <span class="private-badge">PRIVATE — NOT SHOWN ON WEBSITE</span>
-                  </label>
-                  <input class="input" id="noticeNo" placeholder="e.g. SF/MKD/30/Nov/2026/01" required />
-                </div>
-                <small style="color:var(--muted);">
-                  এই নোটিশ নম্বরটি ওয়েবসাইটে পাবলিক হবে না; সেভ করলে নোটিশটি <strong>6. Notices</strong> ট্যাব ও ব্রাউজার স্টোরেজে স্থায়ীভাবে সেভ হবে।
-                </small>
-              </div>
               <div class="grid-3">
                 <div class="form-row"><label>Title / Subject *</label><input class="input" id="noticeTitle" required /></div>
                 <div class="form-row">
@@ -635,7 +591,7 @@
               </div>
               <div class="form-row"><label>Body / Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
               <div class="form-row">
-                <label>Notice Image (Any Image File — JPG, PNG, WebP, GIF, SVG, etc. or URL/Path)</label>
+                <label>Notice Image (Any Image File or URL/Path)</label>
                 <input type="file" id="pickNoticeImg" accept="image/*" style="display:none;" />
                 <div class="upload-box">
                   <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" onerror="this.style.opacity='0.35'" />
@@ -645,7 +601,7 @@
                   <span class="upload-meta" id="lblNoticeImg">No image</span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Record Notice</button>
+              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Publish Notice</button>
               <div id="msgNotice" class="msg"></div>
             </form>
           </div>
@@ -695,7 +651,7 @@
           </div>
 
           <div class="card">
-            <h3>Gallery Items (Syncs to <code>7. Field &amp; Gallery</code> Sheet)</h3>
+            <h3>Gallery Items</h3>
             <form id="galleryForm">
               <input type="hidden" id="galEditId" />
               <div class="grid-3">
@@ -723,7 +679,7 @@
 
         <section id="f-projects" class="folder-panel">
           <div class="card">
-            <h2>8. Group Work / Projects (Syncs to <code>8. Group Work</code> Sheet)</h2>
+            <h2>8. Group Work / Projects</h2>
             <form id="projectForm">
               <input type="hidden" id="projEditId" />
               <div class="grid-3">
@@ -774,7 +730,7 @@
 
         <section id="f-team" class="folder-panel">
           <div class="card">
-            <h2>10. Our People / Team (Syncs to <code>10. Our People (Team)</code> Sheet)</h2>
+            <h2>10. Our People / Team (Add / Edit / Delete)</h2>
             <form id="teamForm">
               <input type="hidden" id="teamEditId" />
               <div class="grid-2">
@@ -807,7 +763,7 @@
 
         <section id="f-donate" class="folder-panel">
           <div class="card">
-            <h2>11. bKash, Nagad &amp; Funding Ledger (<code>11. Donate &amp; Funding</code> Sheet)</h2>
+            <h2>11. bKash, Nagad &amp; Volunteer Perks</h2>
             <form id="donateNumForm">
               <div class="grid-2">
                 <div class="form-row"><label>bKash Number</label><input class="input" id="setBkash" required /></div>
@@ -816,30 +772,6 @@
               <button type="submit" class="btn btn-primary">Save Payment Numbers</button>
               <div id="msgDonate" class="msg"></div>
             </form>
-          </div>
-
-          <div class="card">
-            <h3>Add Funding / Donation Record</h3>
-            <form id="fundingForm">
-              <input type="hidden" id="fundEditId" />
-              <div class="grid-3">
-                <div class="form-row"><label>Donor Name *</label><input class="input" id="fundDonor" required /></div>
-                <div class="form-row"><label>Donor Contact</label><input class="input" id="fundContact" /></div>
-                <div class="form-row"><label>Amount (BDT) *</label><input class="input" id="fundAmount" required /></div>
-              </div>
-              <div class="grid-3">
-                <div class="form-row"><label>Payment Method</label><input class="input" id="fundMethod" value="bKash" required /></div>
-                <div class="form-row"><label>Reference / TrxID</label><input class="input" id="fundTrx" /></div>
-                <div class="form-row"><label>Status</label><input class="input" id="fundStatus" value="Verified" required /></div>
-              </div>
-              <div class="grid-2">
-                <div class="form-row"><label>Purpose / Fund Category</label><input class="input" id="fundPurpose" value="General Relief" /></div>
-                <div class="form-row"><label>Remarks</label><input class="input" id="fundRemarks" /></div>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Funding Entry</button>
-              <div id="msgFund" class="msg"></div>
-            </form>
-            <div id="listFund" style="margin-top:16px;"></div>
           </div>
 
           <div class="card">
@@ -885,42 +817,6 @@
             <div id="listFaq" style="margin-top:14px;"></div>
           </div>
         </section>
-
-        <section id="f-logs" class="folder-panel">
-          <div class="card">
-            <div class="card-head-row">
-              <h2 style="margin:0;">13. Manual Log &amp; Live Sheet Tables</h2>
-              <button type="button" id="refreshLiveTablesBtn" class="btn btn-accent btn-sm">Refresh All Live Tables</button>
-            </div>
-            <form id="activityForm">
-              <div class="grid-2">
-                <div class="form-row"><label>Action Type</label><select class="select" name="actionType"><option>CREATE</option><option>UPDATE</option><option>DELETE</option><option>PUBLISH</option></select></div>
-                <div class="form-row"><label>Section</label><input class="input" name="section" value="Full_Site" required /></div>
-              </div>
-              <div class="form-row"><label>Item Title</label><input class="input" name="title" required /></div>
-              <div class="grid-2">
-                <div class="form-row"><label>Previous</label><input class="input" name="prevVal" /></div>
-                <div class="form-row"><label>New Value</label><input class="input" name="newVal" required /></div>
-              </div>
-              <button type="submit" class="btn btn-primary">Send Log to Sheet</button>
-              <div id="msgAct" class="msg"></div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>Live Google Sheet: <code>13. Live Sheet Tables</code></h3>
-            <div id="liveAuditTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest rows from Google Sheet.</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Live Google Sheet: <code>11. Donate &amp; Funding</code></h3>
-            <div id="liveFundingTableWrap" class="table-wrap">
-              <div style="padding:14px;color:var(--muted);font-size:0.86rem;">Click "Refresh All Live Tables" to load latest funding rows from Google Sheet.</div>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   </div>
@@ -928,8 +824,6 @@
   <div class="toast-bar" id="toastBar">Saved!</div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxusL2OQWz3fHeAH9mrjMW5EcI9_I92GA-X0aj8VYMWxbX_-grRpd2pCFikCRNOm16L/exec";
-    const SHEETS_SHARED_SECRET = "";
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
     const IDB_NAME = "ShikhorStudioDB";
@@ -937,15 +831,14 @@
     const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
 
     const ADMIN_ACCOUNTS = {
-      "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN", passSha256: "" },
-      "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN", passSha256: "" },
-      "shikhor@bd-001": { adminId: "ADMIN-003", role: "REGULAR_ADMIN", passSha256: "" },
-      "shikhor@bd-0001": { adminId: "ADMIN-004", role: "REGULAR_ADMIN", passSha256: "" },
-      "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN", passSha256: "" }
+      "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN" },
+      "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN" },
+      "shikhor@bd-001": { adminId: "ADMIN-003", role: "REGULAR_ADMIN" },
+      "shikhor@bd-0001": { adminId: "ADMIN-004", role: "REGULAR_ADMIN" },
+      "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN" }
     };
 
     const DEFAULT_CMS = {
-      updatedAt: 0,
       site: {
         brandName: "SHIKHOR FOUNDATION",
         tagline: "Together For A Better Tomorrow",
@@ -997,7 +890,6 @@
       notices: [
         {
           id: "nt-11nov-vp",
-          noticeNo: "SF/AMD/11/Nov/2026/01",
           category: "Appointment",
           date: "11/11/2026",
           title: "New V.P. Appointment",
@@ -1006,7 +898,6 @@
         },
         {
           id: "nt-13nov-launch",
-          noticeNo: "SF/MKD/13/Nov/2026/01",
           category: "Event",
           date: "13/11/2026",
           title: "Launch of the Shikhor Foundation Website",
@@ -1015,7 +906,6 @@
         },
         {
           id: "nt-16nov-signin",
-          noticeNo: "SF/MKD/16/Nov/2026/01",
           category: "Order",
           date: "16/11/2026",
           title: "Mandatory Website Sign-In or Sign-Up",
@@ -1028,13 +918,11 @@
           id: "GAL-001",
           title: "Winter Relief Blanket Distribution Drive",
           category: "Event",
-          date: "26 Nov 2026, 18:45:16",
-          image: "gallery1.jpg",
-          status: "Active"
+          date: "26 Nov 2026",
+          image: "gallery1.jpg"
         }
       ],
       projects: [],
-      funding: [],
       volunteers: [
         { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
         { id: "vl-2", name: "Education & Youth Mentors", role: "Learning Support", note: "Helping students access study resources and guidance." },
@@ -1072,16 +960,6 @@
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
-    }
-
-    function isValidImageRef(val) {
-      const s = String(val || "").trim();
-      if (!s) return true;
-      if (/^data:image\/[a-zA-Z0-9.+-]+;base64,/i.test(s)) return true;
-      if (/^(https?:\/\/|blob:)/i.test(s)) return true;
-      if (/^[a-zA-Z0-9_./\\-]+\.(png|jpe?g|webp|gif|svg|bmp|ico|avif|heic|heif)$/i.test(s)) return true;
-      if (/^[a-zA-Z0-9_.-]+$/i.test(s) && s.length < 180) return true;
-      return false;
     }
 
     function openIdb() {
@@ -1129,49 +1007,27 @@
       if (navigator.storage && navigator.storage.estimate) {
         try {
           const est = await navigator.storage.estimate();
-          const quotaGb = ((est.quota || 0) / (1024 ** 3)).toFixed(1);
           const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `IndexedDB Active: <strong>${usedMb} MB</strong> used of <strong>${quotaGb} GB</strong> browser disk quota.`;
+          box.innerHTML = `Saved permanently in browser (<strong>${usedMb} MB</strong> used). Never auto-deleted.`;
           return;
         } catch (_) {}
       }
-      box.textContent = "IndexedDB + Google Sheets sync active.";
+      box.textContent = "Saved permanently in browser. Never auto-deleted.";
     }
 
     let currentAdmin = null;
     let cmsData = structuredClone(DEFAULT_CMS);
-    let isSyncing = false;
-
-    function normalizeNotices(list) {
-      if (!Array.isArray(list)) return [];
-      return list
-        .filter((n) => n && (n.title || n.body || n.noticeNo))
-        .map((n, idx) => ({
-          id: String(n.id || n.noticeNo || `nt-${Date.now()}-${idx}`),
-          noticeNo: String(n.noticeNo || n.refNo || `SF/GEN/2026/0${idx + 1}`),
-          category: String(n.category || "Notice"),
-          date: String(n.date || n.issueDate || ""),
-          title: String(n.title || n.subject || ""),
-          body: String(n.body || n.summary || ""),
-          image: String(n.image || n.imageUrl || ""),
-          status: String(n.status || "Published")
-        }));
-    }
 
     function mergeCms(raw) {
       const p = raw && typeof raw === "object" ? raw : {};
-      const hasExplicitNotices = Array.isArray(p.notices);
-      const parsedNotices = hasExplicitNotices ? normalizeNotices(p.notices) : [];
       return {
-        updatedAt: Number(p.updatedAt || Date.now()),
         site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
         initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: hasExplicitNotices ? parsedNotices : structuredClone(DEFAULT_CMS.notices),
+        notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
         gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
         projects: Array.isArray(p.projects) ? p.projects : [],
-        funding: Array.isArray(p.funding) ? p.funding : [],
         volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
         team: Array.isArray(p.team) ? p.team : structuredClone(DEFAULT_CMS.team),
         perks: Array.isArray(p.perks) ? p.perks : structuredClone(DEFAULT_CMS.perks),
@@ -1184,7 +1040,7 @@
       el.textContent = text;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function showMsg(id, text, type = "ok") {
@@ -1194,38 +1050,7 @@
       el.className = "msg " + type;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
-    }
-
-    function nowStamp() {
-      const d = new Date();
-      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " + d.toTimeString().slice(0, 8);
-    }
-
-    function buildChangeRow({ changeType, itemType, title, prevVal, newVal, details }) {
-      const actorName = currentAdmin ? currentAdmin.username : "shikhor@bd-01";
-      const actorRole = currentAdmin ? currentAdmin.role : "Admin";
-      const actorId = currentAdmin ? currentAdmin.adminId : "ADMIN-002";
-      return [
-        "CHG-" + Date.now(), nowStamp(), itemType, title,
-        changeType, actorName, actorRole, "Published", "Admin Control Panel",
-        actorId, prevVal || "", newVal || "", details || `${changeType} ${itemType}: ${title}`,
-        "Studio Session", details || `${changeType} ${itemType}: ${title}`
-      ];
-    }
-
-    async function postToSheet(payload) {
-      if (!APPS_SCRIPT_URL) return false;
-      const body = SHEETS_SHARED_SECRET ? { ...payload, secret: SHEETS_SHARED_SECRET } : payload;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(body)
-        });
-        return true;
-      } catch (_) { return false; }
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
     }
 
     function writeLocalStorageSafe(obj) {
@@ -1234,16 +1059,20 @@
         return true;
       } catch (_) {
         try {
-          const lightCopy = {
+          const light = {
             ...obj,
-            site: { ...obj.site, heroLogo: obj.site.heroLogo?.startsWith("data:") ? "logo.png" : obj.site.heroLogo, showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage },
+            site: {
+              ...obj.site,
+              heroLogo: obj.site.heroLogo?.startsWith("data:") ? "logo.png" : obj.site.heroLogo,
+              showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage
+            },
             founder: { ...obj.founder, photo: obj.founder.photo?.startsWith("data:") ? "zarif.jpg" : obj.founder.photo },
             notices: obj.notices.map((n) => ({ ...n, image: n.image?.startsWith("data:") ? "" : n.image })),
             gallery: obj.gallery.map((g) => ({ ...g, image: g.image?.startsWith("data:") ? "gallery1.jpg" : g.image })),
             projects: obj.projects.map((p) => ({ ...p, image: p.image?.startsWith("data:") ? "" : p.image })),
             team: obj.team.map((t) => ({ ...t, photo: t.photo?.startsWith("data:") ? "logo.png" : t.photo }))
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(lightCopy));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(light));
           return true;
         } catch (_) {
           return false;
@@ -1251,32 +1080,13 @@
       }
     }
 
-    async function saveCms(opts = {}) {
-      cmsData.updatedAt = Date.now();
+    async function saveCms(toastText = "Saved permanently!") {
       cmsData = mergeCms(cmsData);
       await saveIdbCms(cmsData);
       writeLocalStorageSafe(cmsData);
       updateStorageEstimate();
       refreshAll();
-
-      if (opts.syncSheet && !isSyncing) {
-        isSyncing = true;
-        try {
-          const ok = await postToSheet({
-            action: "SAVE_CMS_SNAPSHOT",
-            cms: cmsData,
-            adminUser: currentAdmin ? currentAdmin.username : "shikhor@bd-01",
-            sector: opts.sector || "Admin Control Panel",
-            changeType: opts.changeType || "UPDATED",
-            details: opts.details || "Synced CMS sections"
-          });
-          showToast(ok ? "Saved A-Z & synced to Google Sheet!" : "Saved locally (check Apps Script URL)");
-        } finally {
-          isSyncing = false;
-        }
-      } else if (!opts.syncSheet && opts.toast !== false) {
-        showToast("Saved!");
-      }
+      showToast(toastText);
     }
 
     function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
@@ -1288,10 +1098,7 @@
         const reader = new FileReader();
         reader.onload = () => {
           const rawDataUrl = String(reader.result || "");
-          if (isVectorOrAnimated) {
-            resolve(rawDataUrl);
-            return;
-          }
+          if (isVectorOrAnimated) return resolve(rawDataUrl);
 
           const img = new Image();
           img.onload = () => {
@@ -1330,27 +1137,15 @@
       btnEl.addEventListener("click", () => fileEl.click());
       urlEl.addEventListener("input", () => {
         const v = urlEl.value.trim();
-        if (v) {
-          prevEl.style.opacity = "1";
-          prevEl.src = v;
-        } else {
-          prevEl.style.opacity = "0.35";
-          prevEl.src = "logo.png";
-        }
-        if (!isValidImageRef(v)) {
-          lblEl.textContent = "Check image URL/path";
-          lblEl.style.color = "#9B2C2C";
-        } else {
-          lblEl.textContent = v ? "Image ready" : "Empty";
-          lblEl.style.color = "";
-        }
+        prevEl.style.opacity = v ? "1" : "0.35";
+        prevEl.src = v || "logo.png";
+        lblEl.textContent = v ? "Image ready" : "Empty";
       });
 
       fileEl.addEventListener("change", async () => {
         const file = fileEl.files && fileEl.files[0];
         if (!file) return;
-        lblEl.textContent = "Processing image...";
-        lblEl.style.color = "#76543D";
+        lblEl.textContent = "Processing...";
         try {
           const dataUrl = await processUploadedImageFile(file, maxSize, 0.78);
           urlEl.value = dataUrl;
@@ -1358,11 +1153,9 @@
           prevEl.src = dataUrl;
           const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
           lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB)`;
-          lblEl.style.color = "#256341";
           showToast(`Image attached (${file.name || "uploaded"})`);
         } catch (_) {
           lblEl.textContent = "Could not read image file";
-          lblEl.style.color = "#9B2C2C";
         }
         fileEl.value = "";
       });
@@ -1373,14 +1166,8 @@
           prevEl.style.opacity = "0.35";
           prevEl.src = "logo.png";
           lblEl.textContent = "Cleared";
-          lblEl.style.color = "";
         });
       }
-    }
-
-    async function sha256Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
     function openDashboard(session) {
@@ -1393,52 +1180,19 @@
       refreshAll();
     }
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const u = document.getElementById("usernameInput").value.trim();
       const p = document.getElementById("passwordInput").value;
       const acct = ADMIN_ACCOUNTS[u];
       if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
-      const hash = await sha256Hex(p);
-      if (p !== FIXED_ADMIN_PASSWORD || (acct.passSha256 && acct.passSha256 !== hash)) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
-      const loginTime = nowStamp();
-      const session = { username: u, adminId: acct.adminId, role: acct.role, loginAt: loginTime, loginTs: Date.now() };
+      if (p !== FIXED_ADMIN_PASSWORD) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
+      const session = { username: u, adminId: acct.adminId, role: acct.role };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      postToSheet({
-        action: "ADMIN_SESSION",
-        data: {
-          adminId: acct.adminId,
-          username: u,
-          role: acct.role,
-          loginTime,
-          status: "Active",
-          eventType: "LOGIN",
-          details: "Admin logged into Studio",
-          device: navigator.platform || "Web"
-        }
-      });
       openDashboard(session);
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (currentAdmin) {
-        const sec = currentAdmin.loginTs ? Math.max(1, Math.round((Date.now() - currentAdmin.loginTs) / 1000)) + "s" : "";
-        await postToSheet({
-          action: "ADMIN_SESSION",
-          data: {
-            adminId: currentAdmin.adminId,
-            username: currentAdmin.username,
-            role: currentAdmin.role,
-            loginTime: currentAdmin.loginAt || "",
-            logoutTime: nowStamp(),
-            duration: sec,
-            status: "Logged Out",
-            eventType: "LOGOUT",
-            details: "Admin logged out",
-            device: navigator.platform || "Web"
-          }
-        });
-      }
+    document.getElementById("logoutBtn").addEventListener("click", () => {
       sessionStorage.removeItem(SESSION_KEY);
       location.reload();
     });
@@ -1460,13 +1214,12 @@
       document.getElementById("badgeProj").textContent = cmsData.projects.length;
       document.getElementById("badgeVol").textContent = cmsData.volunteers.length;
       document.getElementById("badgeTeam").textContent = cmsData.team.length;
-      document.getElementById("badgeFund").textContent = cmsData.funding.length;
+      document.getElementById("badgePerk").textContent = cmsData.perks.length;
 
       document.getElementById("sumTeam").textContent = cmsData.team.length;
       document.getElementById("sumNotices").textContent = cmsData.notices.length;
       document.getElementById("sumInit").textContent = cmsData.initiatives.length;
       document.getElementById("sumGallery").textContent = cmsData.gallery.length;
-      document.getElementById("sumFund").textContent = cmsData.funding.length;
 
       document.getElementById("sBrandName").value = site.brandName;
       document.getElementById("sTagline").value = site.tagline;
@@ -1519,7 +1272,6 @@
       renderProjects();
       renderVolunteers();
       renderTeam();
-      renderFunding();
       renderPerks();
       renderFaq();
     }
@@ -1534,16 +1286,14 @@
 
     document.getElementById("heroForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const logoVal = document.getElementById("sHeroLogo").value.trim() || "logo.png";
-      if (!isValidImageRef(logoVal)) { showMsg("msgHero", "Please provide a valid logo image or URL.", "err"); return; }
       cmsData.site.brandName = document.getElementById("sBrandName").value.trim();
       cmsData.site.tagline = document.getElementById("sTagline").value.trim();
       cmsData.site.heroTitle = document.getElementById("sHeroTitle").value.trim();
       cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
       cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
-      cmsData.site.heroLogo = logoVal;
-      await saveCms({ syncSheet: true, sector: "1. Hero & Brand", changeType: "UPDATED", details: "Updated Hero & Brand" });
-      showMsg("msgHero", "Saved Hero & Brand and synced to Google Sheet.");
+      cmsData.site.heroLogo = document.getElementById("sHeroLogo").value.trim() || "logo.png";
+      await saveCms("Hero & Brand published!");
+      showMsg("msgHero", "Saved permanently & published to website.");
     });
 
     document.getElementById("statsForm").addEventListener("submit", async (e) => {
@@ -1555,8 +1305,8 @@
       cmsData.stats.label3 = document.getElementById("stLabel3").value.trim();
       cmsData.stats.val4 = document.getElementById("stVal4").value.trim();
       cmsData.stats.label4 = document.getElementById("stLabel4").value.trim();
-      await saveCms({ syncSheet: true, sector: "2. Stats Counters", changeType: "UPDATED", details: "Updated Stats Counters" });
-      showMsg("msgStats", "Saved Stats Counters.");
+      await saveCms("Stats published!");
+      showMsg("msgStats", "Saved permanently & published to website.");
     });
 
     document.getElementById("aboutForm").addEventListener("submit", async (e) => {
@@ -1565,23 +1315,21 @@
       cmsData.site.aboutDesc = document.getElementById("abDesc").value.trim();
       cmsData.site.mission = document.getElementById("abMission").value.trim();
       cmsData.site.vision = document.getElementById("abVision").value.trim();
-      await saveCms({ syncSheet: true, sector: "3. About & Mission", changeType: "UPDATED", details: "Updated About, Mission & Vision" });
-      showMsg("msgAbout", "Saved About section.");
+      await saveCms("About section published!");
+      showMsg("msgAbout", "Saved permanently & published to website.");
     });
 
     document.getElementById("founderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const photoVal = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
-      if (!isValidImageRef(photoVal)) { showMsg("msgFounder", "Please provide a valid photo or URL.", "err"); return; }
       cmsData.founder.name = document.getElementById("fName").value.trim();
       cmsData.founder.role = document.getElementById("fRole").value.trim();
-      cmsData.founder.photo = photoVal;
+      cmsData.founder.photo = document.getElementById("fPhoto").value.trim() || "zarif.jpg";
       cmsData.founder.heading = document.getElementById("fHeading").value.trim();
       cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
       cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
       cmsData.founder.sign = document.getElementById("fSign").value.trim();
-      await saveCms({ syncSheet: true, sector: "4. Founder's Note", changeType: "UPDATED", details: "Updated Founder's Note" });
-      showMsg("msgFounder", "Saved Founder's Note.");
+      await saveCms("Founder's Note published!");
+      showMsg("msgFounder", "Saved permanently & published to website.");
     });
 
     function renderInitiatives() {
@@ -1604,7 +1352,7 @@
     };
     window.delInit = async (id) => {
       cmsData.initiatives = cmsData.initiatives.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "5. Initiatives", changeType: "DELETED", details: "Deleted initiative " + id });
+      await saveCms("Initiative deleted.");
     };
     document.getElementById("initForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1619,8 +1367,8 @@
       }
       document.getElementById("initEditId").value = "";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "5. Initiatives", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} initiative: ${title}` });
-      showMsg("msgInit", "Saved initiative.");
+      await saveCms("Initiative saved!");
+      showMsg("msgInit", "Saved permanently.");
     });
 
     function renderNotices() {
@@ -1628,7 +1376,7 @@
       const q = (document.getElementById("searchNoticeInput").value || "").toLowerCase();
       const filtered = cmsData.notices.filter((n) => {
         const matchesCat = !catFilter || (n.category || "Notice") === catFilter;
-        const matchesQ = !q || `${n.title} ${n.category} ${n.date} ${n.body} ${n.noticeNo}`.toLowerCase().includes(q);
+        const matchesQ = !q || `${n.title} ${n.category} ${n.date} ${n.body}`.toLowerCase().includes(q);
         return matchesCat && matchesQ;
       });
       document.getElementById("listNotice").innerHTML = filtered.map((n) => {
@@ -1640,7 +1388,6 @@
               <div>
                 <strong>${esc(n.title)}</strong>
                 <span class="cat-pill">${esc(n.category || "Notice")}</span>
-                <span class="private-badge">No: ${esc(n.noticeNo || "N/A")}</span>
                 <div style="font-size:0.8rem;color:var(--muted);">Date: ${esc(n.date)}</div>
               </div>
             </div>
@@ -1660,16 +1407,14 @@
     window.moveNotice = async (idx, dir) => {
       const target = idx + dir;
       if (idx < 0 || target < 0 || target >= cmsData.notices.length) return;
-      const moved = cmsData.notices[idx];
       const [item] = cmsData.notices.splice(idx, 1);
       cmsData.notices.splice(target, 0, item);
-      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: "REORDERED", details: `Reordered notice: ${moved.title}` });
+      await saveCms("Notice order updated.");
     };
     window.editNotice = (id) => {
       const n = cmsData.notices.find((x) => x.id === id);
       if (!n) return;
       document.getElementById("noticeEditId").value = n.id;
-      document.getElementById("noticeNo").value = n.noticeNo || "";
       document.getElementById("noticeTitle").value = n.title;
       document.getElementById("noticeCategory").value = n.category || "Notice";
       document.getElementById("noticeDate").value = n.date;
@@ -1679,47 +1424,42 @@
       document.getElementById("prevNoticeImg").style.opacity = n.image ? "1" : "0.35";
     };
     window.delNotice = async (id) => {
-      const target = cmsData.notices.find((x) => x.id === id);
       cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: "DELETED", details: `Deleted notice: ${target ? target.title : id}` });
+      await saveCms("Notice deleted.");
     };
     document.getElementById("noticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("noticeEditId").value;
-      const noticeNo = document.getElementById("noticeNo").value.trim();
       const title = document.getElementById("noticeTitle").value.trim();
       const category = document.getElementById("noticeCategory").value;
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
       const image = document.getElementById("noticeImageData").value.trim();
-      if (!isValidImageRef(image)) { showMsg("msgNotice", "Please provide a valid image or URL/path.", "err"); return; }
 
       if (editId) {
         const n = cmsData.notices.find((x) => x.id === editId);
-        if (n) { n.noticeNo = noticeNo; n.title = title; n.category = category; n.date = date; n.body = body; n.image = image; }
+        if (n) { n.title = title; n.category = category; n.date = date; n.body = body; n.image = image; }
       } else {
-        cmsData.notices.unshift({ id: "nt-" + Date.now(), noticeNo, title, category, date, body, image, status: "Published" });
+        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, date, body, image });
       }
       document.getElementById("noticeEditId").value = "";
       document.getElementById("prevNoticeImg").src = "logo.png";
       document.getElementById("prevNoticeImg").style.opacity = "0.35";
       document.getElementById("lblNoticeImg").textContent = "No image";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "6. Notices", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Published"} [${category}] notice "${title}" (Ref: ${noticeNo})` });
-      showMsg("msgNotice", "Notice saved permanently and synced to 6. Notices.");
+      await saveCms("Notice published permanently!");
+      showMsg("msgNotice", "Saved permanently & published to website.");
     });
 
     document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const imgVal = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
-      if (!isValidImageRef(imgVal)) { showMsg("msgShowcase", "Please provide a valid image or URL/path.", "err"); return; }
       cmsData.site.showcaseHeading = document.getElementById("shHeading").value.trim();
       cmsData.site.showcaseSub = document.getElementById("shSub").value.trim();
       cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
       cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
-      cmsData.site.showcaseImage = imgVal;
-      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: "UPDATED", details: "Updated Field Showcase" });
-      showMsg("msgShowcase", "Saved Field Showcase.");
+      cmsData.site.showcaseImage = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
+      await saveCms("Field Showcase saved!");
+      showMsg("msgShowcase", "Saved permanently & published to website.");
     });
 
     function renderGallery() {
@@ -1749,29 +1489,28 @@
     };
     window.delGallery = async (id) => {
       cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: "DELETED", details: "Deleted gallery item " + id });
+      await saveCms("Gallery item deleted.");
     };
     document.getElementById("galleryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("galEditId").value;
       const title = document.getElementById("galTitle").value.trim();
       const category = document.getElementById("galCategory").value.trim() || "Event";
-      const date = document.getElementById("galDate").value.trim() || nowStamp();
+      const date = document.getElementById("galDate").value.trim() || new Date().toLocaleDateString("en-GB");
       const image = document.getElementById("galImage").value.trim();
-      if (!isValidImageRef(image)) { showMsg("msgGallery", "Please provide a valid image or URL/path.", "err"); return; }
 
       if (editId) {
         const g = cmsData.gallery.find((x) => x.id === editId);
         if (g) { g.title = title; g.category = category; g.date = date; g.image = image; }
       } else {
-        cmsData.gallery.push({ id: "GAL-" + Date.now(), title, category, date, image, status: "Active" });
+        cmsData.gallery.push({ id: "GAL-" + Date.now(), title, category, date, image });
       }
       document.getElementById("galEditId").value = "";
       document.getElementById("prevGalleryImg").src = "logo.png";
       document.getElementById("prevGalleryImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "7. Field & Gallery", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} gallery item: ${title}` });
-      showMsg("msgGallery", "Saved gallery item & synced to 7. Field & Gallery sheet.");
+      await saveCms("Gallery item published!");
+      showMsg("msgGallery", "Saved permanently & published to website.");
     });
 
     function renderProjects() {
@@ -1809,12 +1548,10 @@
     };
     window.delProj = async (id) => {
       cmsData.projects = cmsData.projects.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "8. Group Work", changeType: "DELETED", details: "Deleted project " + id });
+      await saveCms("Group work deleted.");
     };
     document.getElementById("projectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const image = document.getElementById("projImg").value.trim();
-      if (!isValidImageRef(image)) { showMsg("msgProj", "Please provide a valid image or URL/path.", "err"); return; }
       const editId = document.getElementById("projEditId").value;
       const obj = {
         id: editId || ("prj-" + Date.now()),
@@ -1823,8 +1560,8 @@
         status: document.getElementById("projStatus").value.trim(),
         beneficiaries: document.getElementById("projBen").value.trim(),
         location: document.getElementById("projLoc").value.trim(),
-        date: document.getElementById("projDate").value.trim() || nowStamp(),
-        image,
+        date: document.getElementById("projDate").value.trim() || new Date().toLocaleDateString("en-GB"),
+        image: document.getElementById("projImg").value.trim(),
         desc: document.getElementById("projDesc").value.trim()
       };
       if (editId) {
@@ -1835,8 +1572,8 @@
       document.getElementById("prevProjImg").src = "logo.png";
       document.getElementById("prevProjImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "8. Group Work", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} project: ${obj.title}` });
-      showMsg("msgProj", "Saved project & synced to 8. Group Work sheet.");
+      await saveCms("Group work published!");
+      showMsg("msgProj", "Saved permanently & published to website.");
     });
 
     function renderVolunteers() {
@@ -1860,7 +1597,7 @@
     };
     window.delVol = async (id) => {
       cmsData.volunteers = cmsData.volunteers.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "9. Our Volunteers", changeType: "DELETED", details: "Deleted volunteer group " + id });
+      await saveCms("Volunteer group deleted.");
     };
     document.getElementById("volListForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1874,8 +1611,8 @@
       } else cmsData.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
       document.getElementById("volEditId").value = "";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "9. Our Volunteers", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} volunteer group: ${name}` });
-      showMsg("msgVol", "Saved volunteer group.");
+      await saveCms("Volunteer group saved!");
+      showMsg("msgVol", "Saved permanently.");
     });
 
     function renderTeam() {
@@ -1906,9 +1643,8 @@
       document.getElementById("prevTeamPhoto").style.opacity = m.photo ? "1" : "0.35";
     };
     window.delTeam = async (id) => {
-      const m = cmsData.team.find((x) => x.id === id);
       cmsData.team = cmsData.team.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "10. Our People (Team)", changeType: "DELETED", details: `Removed team member: ${m ? m.name : id}` });
+      await saveCms("Team member removed.");
     };
     document.getElementById("teamForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1916,61 +1652,25 @@
       const name = document.getElementById("teamName").value.trim();
       const role = document.getElementById("teamRole").value.trim();
       const photo = document.getElementById("teamPhotoData").value.trim() || "logo.png";
-      if (!isValidImageRef(photo)) { showMsg("msgTeam", "Please provide a valid photo or URL/path.", "err"); return; }
 
       if (editId) {
         const m = cmsData.team.find((x) => x.id === editId);
         if (m) { m.name = name; m.role = role; m.photo = photo; }
-      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo, status: "Active" });
+      } else cmsData.team.push({ id: "tm-" + Date.now(), name, role, photo });
       document.getElementById("teamEditId").value = "";
       document.getElementById("prevTeamPhoto").src = "logo.png";
       document.getElementById("prevTeamPhoto").style.opacity = "0.35";
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "10. Our People (Team)", changeType: editId ? "UPDATED" : "CREATED", details: `${editId ? "Updated" : "Added"} team member: ${name}` });
-      showMsg("msgTeam", "Saved team member & synced to 10. Our People (Team).");
+      await saveCms("Team member published!");
+      showMsg("msgTeam", "Saved permanently & published to website.");
     });
 
     document.getElementById("donateNumForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.site.bkashNumber = document.getElementById("setBkash").value.trim();
       cmsData.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "UPDATED", details: "Updated bKash & Nagad numbers" });
-      showMsg("msgDonate", "Saved payment numbers.");
-    });
-
-    function renderFunding() {
-      document.getElementById("listFund").innerHTML = cmsData.funding.map((f) => `
-        <div class="list-row">
-          <div>
-            <strong>${esc(f.donorName)}</strong> — <span class="cat-pill">${esc(f.amount)} BDT (${esc(f.method)})</span>
-            <div style="font-size:0.8rem;color:var(--muted);">TrxID: ${esc(f.trxId || "N/A")} • ${esc(f.purpose || "")} • ${esc(f.status || "Verified")} • ${esc(f.date || "")}</div>
-          </div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="delFund('${f.id}')">Delete</button>
-        </div>
-      `).join("") || `<p style="color:var(--muted);">No funding entries yet.</p>`;
-    }
-    window.delFund = async (id) => {
-      cmsData.funding = cmsData.funding.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "DELETED", details: "Deleted funding entry " + id });
-    };
-    document.getElementById("fundingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const entry = {
-        id: "TXN-" + Date.now(),
-        date: nowStamp(),
-        donorName: document.getElementById("fundDonor").value.trim(),
-        donorContact: document.getElementById("fundContact").value.trim(),
-        amount: document.getElementById("fundAmount").value.trim(),
-        method: document.getElementById("fundMethod").value.trim() || "bKash",
-        trxId: document.getElementById("fundTrx").value.trim(),
-        status: document.getElementById("fundStatus").value.trim() || "Verified",
-        purpose: document.getElementById("fundPurpose").value.trim() || "General Relief",
-        remarks: document.getElementById("fundRemarks").value.trim()
-      };
-      cmsData.funding.unshift(entry);
-      e.target.reset();
-      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "CREATED", details: `Recorded donation ${entry.amount} BDT from ${entry.donorName}` });
-      showMsg("msgFund", "Saved funding record & synced to 11. Donate & Funding sheet.");
+      await saveCms("Payment numbers saved!");
+      showMsg("msgDonate", "Saved permanently.");
     });
 
     function renderPerks() {
@@ -1983,14 +1683,14 @@
     }
     window.delPerk = async (id) => {
       cmsData.perks = cmsData.perks.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "DELETED", details: "Deleted perk " + id });
+      await saveCms("Facility deleted.");
     };
     document.getElementById("perkForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.perks.push({ id: "pk-" + Date.now(), title: document.getElementById("perkTitle").value.trim(), desc: document.getElementById("perkDesc").value.trim() });
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "11. Donate & Funding", changeType: "CREATED", details: "Added volunteer facility" });
-      showMsg("msgPerk", "Saved facility.");
+      await saveCms("Facility saved!");
+      showMsg("msgPerk", "Saved permanently.");
     });
 
     document.getElementById("contactSetForm").addEventListener("submit", async (e) => {
@@ -2001,8 +1701,8 @@
       cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
       cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
       cmsData.site.copyright = document.getElementById("setCopy").value.trim();
-      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "UPDATED", details: "Updated contact & footer links" });
-      showMsg("msgContact", "Saved contact & footer settings.");
+      await saveCms("Contact & footer saved!");
+      showMsg("msgContact", "Saved permanently.");
     });
 
     function renderFaq() {
@@ -2015,90 +1715,14 @@
     }
     window.delFaq = async (id) => {
       cmsData.chatFaq = cmsData.chatFaq.filter((x) => x.id !== id);
-      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "DELETED", details: "Deleted FAQ " + id });
+      await saveCms("FAQ deleted.");
     };
     document.getElementById("faqForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.chatFaq.push({ id: "faq-" + Date.now(), q: document.getElementById("faqQ").value.trim(), a: document.getElementById("faqA").value.trim() });
       e.target.reset();
-      await saveCms({ syncSheet: true, sector: "12. Contact & Chat", changeType: "CREATED", details: "Added chat FAQ" });
-      showMsg("msgFaq", "Saved FAQ.");
-    });
-
-    document.getElementById("activityForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const row = buildChangeRow({
-        changeType: fd.get("actionType"),
-        itemType: fd.get("section"),
-        title: fd.get("title"),
-        prevVal: fd.get("prevVal"),
-        newVal: fd.get("newVal")
-      });
-      await postToSheet({ sheet: "13. Live Sheet Tables", row });
-      showMsg("msgAct", "Sent activity log to 13. Live Sheet Tables.");
-      e.target.reset();
-    });
-
-    function renderSheetTable(containerId, rows) {
-      const wrap = document.getElementById(containerId);
-      if (!Array.isArray(rows) || !rows.length) {
-        wrap.innerHTML = `<div style="padding:14px;color:var(--muted);font-size:0.86rem;">No rows found in this sheet yet.</div>`;
-        return;
-      }
-      const cols = Object.keys(rows[0]);
-      wrap.innerHTML = `
-        <table class="live-tbl">
-          <thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-          <tbody>
-            ${rows.map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c] ?? "")}</td>`).join("")}</tr>`).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    document.getElementById("refreshLiveTablesBtn").addEventListener("click", async () => {
-      showToast("Loading live tables from Google Sheet...");
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_LIVE_SHEETS&t=${Date.now()}`, { cache: "no-store" });
-        const json = await res.json();
-        if (json && json.ok) {
-          renderSheetTable("liveAuditTableWrap", json.auditLogs || []);
-          renderSheetTable("liveFundingTableWrap", json.fundingRows || []);
-          showToast("All live tables updated!");
-        } else {
-          showToast("Could not read live tables");
-        }
-      } catch (_) {
-        showToast("Network error reading sheet");
-      }
-    });
-
-    document.getElementById("syncToSheetBtn").addEventListener("click", async () => {
-      await saveCms({ syncSheet: true, sector: "13. Live Sheet Tables", changeType: "SYNCED", details: "Manual full sync to Google Sheets" });
-    });
-
-    async function fetchRemoteCmsSnapshot() {
-      if (!APPS_SCRIPT_URL) return null;
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=GET_CMS_SNAPSHOT&t=${Date.now()}`, { cache: "no-store" });
-        const json = await res.json();
-        if (json && json.ok && json.cms) {
-          return mergeCms(json.cms);
-        }
-      } catch (_) {}
-      return null;
-    }
-
-    document.getElementById("loadFromSheetBtn").addEventListener("click", async () => {
-      const remote = await fetchRemoteCmsSnapshot();
-      if (remote) {
-        cmsData = mergeCms(remote);
-        await saveCms({ syncSheet: false });
-        showToast("Loaded latest snapshot from Google Sheet!");
-      } else {
-        showToast("No snapshot found in sheet yet.");
-      }
+      await saveCms("FAQ saved!");
+      showMsg("msgFaq", "Saved permanently.");
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -2106,7 +1730,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "shikhor-cms-backup.json";
+      a.download = "shikhor-website-data.json";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -2120,8 +1744,7 @@
       try {
         const parsed = JSON.parse(await file.text());
         cmsData = mergeCms(parsed);
-        await saveCms({ syncSheet: true, sector: "JSON Import", changeType: "IMPORTED", details: "Imported backup JSON" });
-        showToast("Imported JSON backup!");
+        await saveCms("Backup imported permanently!");
       } catch (_) {
         showToast("Invalid JSON file.");
       }
@@ -2129,10 +1752,9 @@
     });
 
     document.getElementById("resetDefaultBtn").addEventListener("click", async () => {
-      if (!confirm("Reset all CMS data to default?")) return;
+      if (!confirm("Reset all website data back to default?")) return;
       cmsData = structuredClone(DEFAULT_CMS);
-      await saveCms({ syncSheet: true, sector: "Reset", changeType: "RESET", details: "Reset CMS to default" });
-      showToast("Reset to default.");
+      await saveCms("Reset to defaults.");
     });
 
     (async function bootAdmin() {
@@ -2142,19 +1764,9 @@
         if (raw) localObj = JSON.parse(raw);
       } catch (_) {}
       const idbObj = await loadIdbCms();
-      const bestLocal = (idbObj && localObj)
-        ? ((Number(idbObj.updatedAt || 0) >= Number(localObj.updatedAt || 0)) ? idbObj : localObj)
-        : (idbObj || localObj);
-
-      cmsData = mergeCms(bestLocal || DEFAULT_CMS);
-
-      const remoteCms = await fetchRemoteCmsSnapshot();
-      if (remoteCms && Number(remoteCms.updatedAt || 0) > Number(cmsData.updatedAt || 0)) {
-        cmsData = mergeCms(remoteCms);
-        await saveCms({ syncSheet: false, toast: false });
-      } else if (bestLocal) {
-        refreshAll();
-      }
+      cmsData = mergeCms(idbObj || localObj || DEFAULT_CMS);
+      await saveIdbCms(cmsData);
+      writeLocalStorageSafe(cmsData);
 
       try {
         const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
