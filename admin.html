@@ -296,6 +296,71 @@
       font-size: 0.84rem;
     }
 
+    /* Multi-image tray */
+    .multi-upload-panel {
+      padding: 14px;
+      border: 1.5px dashed var(--warm-clay);
+      border-radius: 12px;
+      background: var(--cream);
+    }
+    .multi-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .multi-thumbs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .multi-thumb-card {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--warm-clay);
+      background: var(--white);
+    }
+    .multi-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .multi-thumb-remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(155, 44, 44, 0.92);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .multi-thumb-index {
+      position: absolute;
+      left: 3px;
+      bottom: 3px;
+      background: rgba(38, 24, 16, 0.82);
+      color: var(--gold-soft);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
     .folder-panel { display: none; }
     .folder-panel.active { display: block; animation: panelIn 0.24s ease; }
     @keyframes panelIn {
@@ -438,7 +503,7 @@
         <button type="button" class="folder-btn" data-folder="f-about"><span>3. About &amp; Mission</span><span class="f-pill">TXT</span></button>
         <button type="button" class="folder-btn" data-folder="f-founder"><span>4. Founder's Note</span><span class="f-pill">NOTE</span></button>
         <button type="button" class="folder-btn" data-folder="f-initiatives"><span>5. Initiatives</span><span class="f-pill" id="badgeInit">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices</span><span class="f-pill" id="badgeNotice">3</span></button>
+        <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices / News</span><span class="f-pill" id="badgeNotice">3</span></button>
         <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field &amp; Gallery</span><span class="f-pill" id="badgeGallery">1</span></button>
         <button type="button" class="folder-btn" data-folder="f-projects"><span>8. Group Work</span><span class="f-pill" id="badgeProj">0</span></button>
         <button type="button" class="folder-btn" data-folder="f-volunteers"><span>9. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
@@ -455,7 +520,7 @@
       <main class="main-pane">
         <div class="summary-strip">
           <div class="mini-stat"><span>Team Roster</span><strong id="sumTeam">14</strong></div>
-          <div class="mini-stat"><span>Notices</span><strong id="sumNotices">3</strong></div>
+          <div class="mini-stat"><span>Notices / News</span><strong id="sumNotices">3</strong></div>
           <div class="mini-stat"><span>Initiatives</span><strong id="sumInit">3</strong></div>
           <div class="mini-stat"><span>Gallery Items</span><strong id="sumGallery">1</strong></div>
         </div>
@@ -572,11 +637,11 @@
 
         <section id="f-notices" class="folder-panel">
           <div class="card">
-            <h2>6. Notices (Add / Edit / Reorder / Delete)</h2>
+            <h2>6. Notices / News (0, 1, or Multiple Photos Allowed)</h2>
             <form id="noticeForm">
               <input type="hidden" id="noticeEditId" />
               <div class="grid-3">
-                <div class="form-row"><label>Title / Subject *</label><input class="input" id="noticeTitle" required /></div>
+                <div class="form-row"><label>Title / News Headline *</label><input class="input" id="noticeTitle" required /></div>
                 <div class="form-row">
                   <label>Category *</label>
                   <select class="select" id="noticeCategory">
@@ -589,25 +654,32 @@
                 </div>
                 <div class="form-row"><label>Issued Date *</label><input class="input" id="noticeDate" required /></div>
               </div>
-              <div class="form-row"><label>Body / Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
+              <div class="form-row"><label>Body / News Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
+
               <div class="form-row">
-                <label>Notice Image (Any Image File or URL/Path)</label>
-                <input type="file" id="pickNoticeImg" accept="image/*" style="display:none;" />
-                <div class="upload-box">
-                  <img id="prevNoticeImg" class="thumb-preview" src="logo.png" alt="Notice" onerror="this.style.opacity='0.35'" />
-                  <input type="text" class="url-inline-input" id="noticeImageData" placeholder="Upload any image or enter URL / file path" />
-                  <button type="button" class="btn btn-accent btn-sm" id="btnNoticeImg">Upload Image</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnClearNoticeImg">Clear</button>
-                  <span class="upload-meta" id="lblNoticeImg">No image</span>
+                <label>News / Notice Images (Select 1 or many like 10+ photos; adding more appends to the list)</label>
+                <input type="file" id="pickNoticeMulti" accept="image/*" multiple style="display:none;" />
+                <div class="multi-upload-panel">
+                  <div class="multi-controls">
+                    <button type="button" class="btn btn-accent btn-sm" id="btnAddNoticeMulti">+ Add Image(s)</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnAddNoticeUrl">+ Add by URL/Path</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btnClearNoticeMulti">Clear All Images</button>
+                    <span class="upload-meta" id="lblNoticeMultiCount">0 images attached (optional)</span>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <input type="text" class="url-inline-input" id="noticeUrlInput" placeholder="Optional: paste image URL or filename and click '+ Add by URL/Path'" />
+                  </div>
+                  <div id="noticeMultiThumbs" class="multi-thumbs-grid"></div>
                 </div>
               </div>
+
               <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Publish Notice</button>
               <div id="msgNotice" class="msg"></div>
             </form>
           </div>
           <div class="card">
             <div class="card-head-row">
-              <h3 style="margin:0;">All Notices</h3>
+              <h3 style="margin:0;">All Notices / News</h3>
               <div class="filter-controls">
                 <select class="filter-select" id="filterNoticeCategory">
                   <option value="">All Categories</option>
@@ -894,7 +966,8 @@
           date: "11/11/2026",
           title: "New V.P. Appointment",
           body: "Official notice regarding the appointment of a new Vice President. Issued by Administration Dept. to All Dept.",
-          image: ""
+          image: "",
+          images: []
         },
         {
           id: "nt-13nov-launch",
@@ -902,7 +975,8 @@
           date: "13/11/2026",
           title: "Launch of the Shikhor Foundation Website",
           body: "Official launch announcement of the Shikhor Foundation website. Issued by Marketing Dept. to All Dept.",
-          image: ""
+          image: "",
+          images: []
         },
         {
           id: "nt-16nov-signin",
@@ -910,7 +984,8 @@
           date: "16/11/2026",
           title: "Mandatory Website Sign-In or Sign-Up",
           body: "Order for all members to complete mandatory website Sign-In or Sign-Up. Issued by Marketing Dept. to All Member.",
-          image: ""
+          image: "",
+          images: []
         }
       ],
       gallery: [
@@ -955,6 +1030,19 @@
         { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
       ]
     };
+
+    function normalizeNoticeList(arr) {
+      return (Array.isArray(arr) ? arr : []).map((n) => {
+        const imgs = Array.isArray(n.images)
+          ? n.images.filter(Boolean)
+          : (n.image ? [n.image] : []);
+        return {
+          ...n,
+          images: imgs,
+          image: imgs[0] || n.image || ""
+        };
+      });
+    }
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -1017,6 +1105,7 @@
 
     let currentAdmin = null;
     let cmsData = structuredClone(DEFAULT_CMS);
+    let draftNoticeImages = [];
 
     function mergeCms(raw) {
       const p = raw && typeof raw === "object" ? raw : {};
@@ -1025,7 +1114,7 @@
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
         initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
-        notices: Array.isArray(p.notices) ? p.notices : structuredClone(DEFAULT_CMS.notices),
+        notices: Array.isArray(p.notices) ? normalizeNoticeList(p.notices) : normalizeNoticeList(DEFAULT_CMS.notices),
         gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(DEFAULT_CMS.gallery),
         projects: Array.isArray(p.projects) ? p.projects : [],
         volunteers: Array.isArray(p.volunteers) ? p.volunteers : structuredClone(DEFAULT_CMS.volunteers),
@@ -1067,7 +1156,10 @@
               showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage
             },
             founder: { ...obj.founder, photo: obj.founder.photo?.startsWith("data:") ? "zarif.jpg" : obj.founder.photo },
-            notices: obj.notices.map((n) => ({ ...n, image: n.image?.startsWith("data:") ? "" : n.image })),
+            notices: obj.notices.map((n) => {
+              const kept = (n.images || []).filter((u) => !String(u).startsWith("data:"));
+              return { ...n, images: kept, image: kept[0] || "" };
+            }),
             gallery: obj.gallery.map((g) => ({ ...g, image: g.image?.startsWith("data:") ? "gallery1.jpg" : g.image })),
             projects: obj.projects.map((p) => ({ ...p, image: p.image?.startsWith("data:") ? "" : p.image })),
             team: obj.team.map((t) => ({ ...t, photo: t.photo?.startsWith("data:") ? "logo.png" : t.photo }))
@@ -1170,6 +1262,60 @@
       }
     }
 
+    /* Multi-image helper for Notices / News */
+    function renderNoticeMultiThumbs() {
+      const wrap = document.getElementById("noticeMultiThumbs");
+      const lbl = document.getElementById("lblNoticeMultiCount");
+      lbl.textContent = `${draftNoticeImages.length} image(s) attached (0, 1, or 10+ allowed)`;
+      wrap.innerHTML = draftNoticeImages.map((src, idx) => `
+        <div class="multi-thumb-card">
+          <img src="${esc(src)}" alt="Img ${idx + 1}" onerror="this.style.opacity='0.3'" />
+          <span class="multi-thumb-index">#${idx + 1}</span>
+          <button type="button" class="multi-thumb-remove" title="Remove image" onclick="removeDraftNoticeImage(${idx})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeDraftNoticeImage = (idx) => {
+      draftNoticeImages.splice(idx, 1);
+      renderNoticeMultiThumbs();
+    };
+
+    document.getElementById("btnAddNoticeMulti").addEventListener("click", () => {
+      document.getElementById("pickNoticeMulti").click();
+    });
+
+    document.getElementById("pickNoticeMulti").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      document.getElementById("lblNoticeMultiCount").textContent = `Processing ${files.length} image(s)...`;
+      for (const f of files) {
+        try {
+          const dataUrl = await processUploadedImageFile(f, 640, 0.76);
+          draftNoticeImages.push(dataUrl);
+        } catch (_) {}
+      }
+      e.target.value = "";
+      renderNoticeMultiThumbs();
+      showToast(`${files.length} image(s) added to news!`);
+    });
+
+    document.getElementById("btnAddNoticeUrl").addEventListener("click", () => {
+      const inp = document.getElementById("noticeUrlInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      draftNoticeImages.push(val);
+      inp.value = "";
+      renderNoticeMultiThumbs();
+      showToast("Image URL/path added!");
+    });
+
+    document.getElementById("btnClearNoticeMulti").addEventListener("click", () => {
+      draftNoticeImages = [];
+      renderNoticeMultiThumbs();
+      showToast("All news images cleared.");
+    });
+
     function openDashboard(session) {
       currentAdmin = session;
       document.getElementById("loginBox").style.display = "none";
@@ -1266,6 +1412,7 @@
       document.getElementById("setInsta").value = site.instagramUrl;
       document.getElementById("setCopy").value = site.copyright;
 
+      renderNoticeMultiThumbs();
       renderInitiatives();
       renderNotices();
       renderGallery();
@@ -1278,7 +1425,6 @@
 
     setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", clearBtnId: "btnClearHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 400 });
     setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", clearBtnId: "btnClearFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 550 });
-    setupImageHelper({ fileInputId: "pickNoticeImg", btnId: "btnNoticeImg", clearBtnId: "btnClearNoticeImg", urlInputId: "noticeImageData", previewId: "prevNoticeImg", labelId: "lblNoticeImg", maxSize: 640 });
     setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", clearBtnId: "btnClearShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 700 });
     setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", clearBtnId: "btnClearGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 700 });
     setupImageHelper({ fileInputId: "pickProjImg", btnId: "btnProjImg", clearBtnId: "btnClearProjImg", urlInputId: "projImg", previewId: "prevProjImg", labelId: "lblProjImg", maxSize: 640 });
@@ -1381,13 +1527,15 @@
       });
       document.getElementById("listNotice").innerHTML = filtered.map((n) => {
         const realIdx = cmsData.notices.findIndex((x) => x.id === n.id);
+        const imgs = Array.isArray(n.images) && n.images.length ? n.images : (n.image ? [n.image] : []);
         return `
           <div class="list-row">
             <div class="row-left">
-              ${n.image ? `<img class="row-avatar" src="${esc(n.image)}" alt="" onerror="this.style.display='none'" />` : ""}
+              ${imgs[0] ? `<img class="row-avatar" src="${esc(imgs[0])}" alt="" onerror="this.style.display='none'" />` : ""}
               <div>
                 <strong>${esc(n.title)}</strong>
                 <span class="cat-pill">${esc(n.category || "Notice")}</span>
+                <span class="cat-pill">${imgs.length} Photo${imgs.length === 1 ? "" : "s"}</span>
                 <div style="font-size:0.8rem;color:var(--muted);">Date: ${esc(n.date)}</div>
               </div>
             </div>
@@ -1419,9 +1567,10 @@
       document.getElementById("noticeCategory").value = n.category || "Notice";
       document.getElementById("noticeDate").value = n.date;
       document.getElementById("noticeBody").value = n.body;
-      document.getElementById("noticeImageData").value = n.image || "";
-      document.getElementById("prevNoticeImg").src = n.image || "logo.png";
-      document.getElementById("prevNoticeImg").style.opacity = n.image ? "1" : "0.35";
+      draftNoticeImages = Array.isArray(n.images) && n.images.length
+        ? [...n.images]
+        : (n.image ? [n.image] : []);
+      renderNoticeMultiThumbs();
     };
     window.delNotice = async (id) => {
       cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
@@ -1434,18 +1583,18 @@
       const category = document.getElementById("noticeCategory").value;
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
-      const image = document.getElementById("noticeImageData").value.trim();
+      const images = [...draftNoticeImages];
+      const image = images[0] || "";
 
       if (editId) {
         const n = cmsData.notices.find((x) => x.id === editId);
-        if (n) { n.title = title; n.category = category; n.date = date; n.body = body; n.image = image; }
+        if (n) { n.title = title; n.category = category; n.date = date; n.body = body; n.images = images; n.image = image; }
       } else {
-        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, date, body, image });
+        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, date, body, images, image });
       }
       document.getElementById("noticeEditId").value = "";
-      document.getElementById("prevNoticeImg").src = "logo.png";
-      document.getElementById("prevNoticeImg").style.opacity = "0.35";
-      document.getElementById("lblNoticeImg").textContent = "No image";
+      draftNoticeImages = [];
+      renderNoticeMultiThumbs();
       e.target.reset();
       await saveCms("Notice published permanently!");
       showMsg("msgNotice", "Saved permanently & published to website.");
