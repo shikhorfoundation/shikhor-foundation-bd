@@ -447,8 +447,8 @@
         <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">PERMANENT LOCAL SAVE</div>
-          <div id="storageQuotaDisp">Saving directly to browser storage...</div>
+          <div class="cloud-tag">PERMANENT STORAGE</div>
+          <div id="storageQuotaDisp">IndexedDB + localStorage active. Never auto-deleted.</div>
         </div>
       </aside>
 
@@ -821,7 +821,7 @@
     </div>
   </div>
 
-  <div class="toast-bar" id="toastBar">Saved!</div>
+  <div class="toast-bar" id="toastBar">Saved permanently!</div>
 
   <script>
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
@@ -1008,11 +1008,11 @@
         try {
           const est = await navigator.storage.estimate();
           const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `Saved permanently in browser (<strong>${usedMb} MB</strong> used). Never auto-deleted.`;
+          box.innerHTML = `IndexedDB + localStorage active (<strong>${usedMb} MB</strong> used). Stays until you delete.`;
           return;
         } catch (_) {}
       }
-      box.textContent = "Saved permanently in browser. Never auto-deleted.";
+      box.textContent = "IndexedDB + localStorage active. Stays until you delete.";
     }
 
     let currentAdmin = null;
@@ -1152,7 +1152,7 @@
           prevEl.style.opacity = "1";
           prevEl.src = dataUrl;
           const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
-          lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB)`;
+          lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB) — click Save below`;
           showToast(`Image attached (${file.name || "uploaded"})`);
         } catch (_) {
           lblEl.textContent = "Could not read image file";
@@ -1165,7 +1165,7 @@
           urlEl.value = "";
           prevEl.style.opacity = "0.35";
           prevEl.src = "logo.png";
-          lblEl.textContent = "Cleared";
+          lblEl.textContent = "Cleared — click Save below";
         });
       }
     }
@@ -1292,7 +1292,7 @@
       cmsData.site.volunteerFormUrl = document.getElementById("sVolunteerFormUrl").value.trim();
       cmsData.site.heroSubtitle = document.getElementById("sHeroSubtitle").value.trim();
       cmsData.site.heroLogo = document.getElementById("sHeroLogo").value.trim() || "logo.png";
-      await saveCms("Hero & Brand published!");
+      await saveCms("Hero & Brand published permanently!");
       showMsg("msgHero", "Saved permanently & published to website.");
     });
 
@@ -1305,7 +1305,7 @@
       cmsData.stats.label3 = document.getElementById("stLabel3").value.trim();
       cmsData.stats.val4 = document.getElementById("stVal4").value.trim();
       cmsData.stats.label4 = document.getElementById("stLabel4").value.trim();
-      await saveCms("Stats published!");
+      await saveCms("Stats published permanently!");
       showMsg("msgStats", "Saved permanently & published to website.");
     });
 
@@ -1315,7 +1315,7 @@
       cmsData.site.aboutDesc = document.getElementById("abDesc").value.trim();
       cmsData.site.mission = document.getElementById("abMission").value.trim();
       cmsData.site.vision = document.getElementById("abVision").value.trim();
-      await saveCms("About section published!");
+      await saveCms("About section published permanently!");
       showMsg("msgAbout", "Saved permanently & published to website.");
     });
 
@@ -1328,7 +1328,7 @@
       cmsData.founder.para1 = document.getElementById("fPara1").value.trim();
       cmsData.founder.para2 = document.getElementById("fPara2").value.trim();
       cmsData.founder.sign = document.getElementById("fSign").value.trim();
-      await saveCms("Founder's Note published!");
+      await saveCms("Founder's Note published permanently!");
       showMsg("msgFounder", "Saved permanently & published to website.");
     });
 
@@ -1352,7 +1352,7 @@
     };
     window.delInit = async (id) => {
       cmsData.initiatives = cmsData.initiatives.filter((x) => x.id !== id);
-      await saveCms("Initiative deleted.");
+      await saveCms("Initiative deleted permanently.");
     };
     document.getElementById("initForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1367,7 +1367,7 @@
       }
       document.getElementById("initEditId").value = "";
       e.target.reset();
-      await saveCms("Initiative saved!");
+      await saveCms("Initiative saved permanently!");
       showMsg("msgInit", "Saved permanently.");
     });
 
@@ -1409,7 +1409,7 @@
       if (idx < 0 || target < 0 || target >= cmsData.notices.length) return;
       const [item] = cmsData.notices.splice(idx, 1);
       cmsData.notices.splice(target, 0, item);
-      await saveCms("Notice order updated.");
+      await saveCms("Notice order saved permanently.");
     };
     window.editNotice = (id) => {
       const n = cmsData.notices.find((x) => x.id === id);
@@ -1425,7 +1425,7 @@
     };
     window.delNotice = async (id) => {
       cmsData.notices = cmsData.notices.filter((x) => x.id !== id);
-      await saveCms("Notice deleted.");
+      await saveCms("Notice deleted permanently.");
     };
     document.getElementById("noticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1458,7 +1458,7 @@
       cmsData.site.showcaseTitle = document.getElementById("shTitle").value.trim();
       cmsData.site.showcaseBody = document.getElementById("shBody").value.trim();
       cmsData.site.showcaseImage = document.getElementById("shImgData").value.trim() || "gallery1.jpg";
-      await saveCms("Field Showcase saved!");
+      await saveCms("Field Showcase saved permanently!");
       showMsg("msgShowcase", "Saved permanently & published to website.");
     });
 
@@ -1489,7 +1489,7 @@
     };
     window.delGallery = async (id) => {
       cmsData.gallery = cmsData.gallery.filter((x) => x.id !== id);
-      await saveCms("Gallery item deleted.");
+      await saveCms("Gallery item deleted permanently.");
     };
     document.getElementById("galleryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1509,7 +1509,7 @@
       document.getElementById("prevGalleryImg").src = "logo.png";
       document.getElementById("prevGalleryImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms("Gallery item published!");
+      await saveCms("Gallery item published permanently!");
       showMsg("msgGallery", "Saved permanently & published to website.");
     });
 
@@ -1548,7 +1548,7 @@
     };
     window.delProj = async (id) => {
       cmsData.projects = cmsData.projects.filter((x) => x.id !== id);
-      await saveCms("Group work deleted.");
+      await saveCms("Group work deleted permanently.");
     };
     document.getElementById("projectForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1572,7 +1572,7 @@
       document.getElementById("prevProjImg").src = "logo.png";
       document.getElementById("prevProjImg").style.opacity = "0.35";
       e.target.reset();
-      await saveCms("Group work published!");
+      await saveCms("Group work published permanently!");
       showMsg("msgProj", "Saved permanently & published to website.");
     });
 
@@ -1597,7 +1597,7 @@
     };
     window.delVol = async (id) => {
       cmsData.volunteers = cmsData.volunteers.filter((x) => x.id !== id);
-      await saveCms("Volunteer group deleted.");
+      await saveCms("Volunteer group deleted permanently.");
     };
     document.getElementById("volListForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1611,7 +1611,7 @@
       } else cmsData.volunteers.push({ id: "vl-" + Date.now(), name, role, note });
       document.getElementById("volEditId").value = "";
       e.target.reset();
-      await saveCms("Volunteer group saved!");
+      await saveCms("Volunteer group saved permanently!");
       showMsg("msgVol", "Saved permanently.");
     });
 
@@ -1644,7 +1644,7 @@
     };
     window.delTeam = async (id) => {
       cmsData.team = cmsData.team.filter((x) => x.id !== id);
-      await saveCms("Team member removed.");
+      await saveCms("Team member removed permanently.");
     };
     document.getElementById("teamForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1661,7 +1661,7 @@
       document.getElementById("prevTeamPhoto").src = "logo.png";
       document.getElementById("prevTeamPhoto").style.opacity = "0.35";
       e.target.reset();
-      await saveCms("Team member published!");
+      await saveCms("Team member published permanently!");
       showMsg("msgTeam", "Saved permanently & published to website.");
     });
 
@@ -1669,7 +1669,7 @@
       e.preventDefault();
       cmsData.site.bkashNumber = document.getElementById("setBkash").value.trim();
       cmsData.site.nagadNumber = document.getElementById("setNagad").value.trim();
-      await saveCms("Payment numbers saved!");
+      await saveCms("Payment numbers saved permanently!");
       showMsg("msgDonate", "Saved permanently.");
     });
 
@@ -1683,13 +1683,13 @@
     }
     window.delPerk = async (id) => {
       cmsData.perks = cmsData.perks.filter((x) => x.id !== id);
-      await saveCms("Facility deleted.");
+      await saveCms("Facility deleted permanently.");
     };
     document.getElementById("perkForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.perks.push({ id: "pk-" + Date.now(), title: document.getElementById("perkTitle").value.trim(), desc: document.getElementById("perkDesc").value.trim() });
       e.target.reset();
-      await saveCms("Facility saved!");
+      await saveCms("Facility saved permanently!");
       showMsg("msgPerk", "Saved permanently.");
     });
 
@@ -1701,7 +1701,7 @@
       cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
       cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
       cmsData.site.copyright = document.getElementById("setCopy").value.trim();
-      await saveCms("Contact & footer saved!");
+      await saveCms("Contact & footer saved permanently!");
       showMsg("msgContact", "Saved permanently.");
     });
 
@@ -1715,13 +1715,13 @@
     }
     window.delFaq = async (id) => {
       cmsData.chatFaq = cmsData.chatFaq.filter((x) => x.id !== id);
-      await saveCms("FAQ deleted.");
+      await saveCms("FAQ deleted permanently.");
     };
     document.getElementById("faqForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       cmsData.chatFaq.push({ id: "faq-" + Date.now(), q: document.getElementById("faqQ").value.trim(), a: document.getElementById("faqA").value.trim() });
       e.target.reset();
-      await saveCms("FAQ saved!");
+      await saveCms("FAQ saved permanently!");
       showMsg("msgFaq", "Saved permanently.");
     });
 
@@ -1733,6 +1733,7 @@
       a.download = "shikhor-website-data.json";
       a.click();
       URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded!");
     });
 
     document.getElementById("importJsonBtn").addEventListener("click", () => {
