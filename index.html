@@ -337,7 +337,7 @@
       cursor: pointer;
     }
 
-    /* Donate Payment Cards with bKash & Nagad Logos */
+    /* Donate Payment Cards with bkash.png & nagad.png */
     .pay-card-head {
       display: flex;
       align-items: center;
@@ -345,15 +345,27 @@
       gap: 12px;
       margin-bottom: 14px;
     }
+    .pay-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pay-logo-img {
+      height: 42px;
+      max-width: 118px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--white);
+      padding: 3px 6px;
+      border: 1px solid var(--border);
+    }
     .pay-logo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 5px 11px;
+      border-radius: 9px;
       font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.02em;
+      font-size: 0.86rem;
     }
     .bkash-badge {
       background: rgba(226, 19, 110, 0.1);
@@ -737,13 +749,9 @@
       <div class="grid-2" style="margin-bottom:24px;">
         <div class="card">
           <div class="pay-card-head">
-            <div class="pay-logo-badge bkash-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect width="24" height="24" rx="6" fill="#E2136E"/>
-                <path d="M5 7.5L13.5 10.5L10.5 16.5L5 7.5Z" fill="#FFFFFF"/>
-                <path d="M14.2 10.8L19.5 12.6L13.2 17.5L14.2 10.8Z" fill="#FFD1E6"/>
-              </svg>
-              <span>bKash</span>
+            <div class="pay-logo-wrap">
+              <img src="bkash.png" alt="bKash" class="pay-logo-img" onerror="this.style.display='none'; document.getElementById('bkashFallback').style.display='inline-flex';" />
+              <span id="bkashFallback" class="pay-logo-badge bkash-badge" style="display:none;">bKash</span>
             </div>
             <span class="pill" style="margin:0;">SEND MONEY</span>
           </div>
@@ -756,12 +764,9 @@
 
         <div class="card">
           <div class="pay-card-head">
-            <div class="pay-logo-badge nagad-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect width="24" height="24" rx="6" fill="#F7941D"/>
-                <path d="M6.5 16.5L10.5 7.5L14.5 14.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Nagad</span>
+            <div class="pay-logo-wrap">
+              <img src="nagad.png" alt="Nagad" class="pay-logo-img" onerror="this.style.display='none'; document.getElementById('nagadFallback').style.display='inline-flex';" />
+              <span id="nagadFallback" class="pay-logo-badge nagad-badge" style="display:none;">Nagad</span>
             </div>
             <span class="pill" style="margin:0;">SEND MONEY</span>
           </div>
