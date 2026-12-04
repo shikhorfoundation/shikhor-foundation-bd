@@ -244,6 +244,16 @@
       border-color: var(--warm-clay);
       box-shadow: 0 0 0 3px rgba(182, 136, 90, 0.18);
     }
+    .admin-only-hint {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--earth-brown);
+      background: var(--sand-beige);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
 
     .btn {
       display: inline-flex;
@@ -309,12 +319,7 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .multi-thumbs-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .multi-thumbs-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .multi-thumb-card {
       position: relative;
       width: 78px;
@@ -324,12 +329,7 @@
       border: 2px solid var(--warm-clay);
       background: var(--white);
     }
-    .multi-thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .multi-thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .multi-thumb-remove {
       position: absolute;
       top: 3px;
@@ -397,6 +397,17 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.73rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .admin-no-pill {
+      display: inline-block;
+      background: #EFE3D0;
+      color: var(--deep-brown);
+      border: 1px solid var(--warm-clay);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 700;
       margin-left: 6px;
     }
@@ -486,6 +497,7 @@
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <span id="roleTag" class="badge"></span>
         <a href="index.html" target="_blank" class="btn btn-accent btn-sm">Open Live Website</a>
+        <button type="button" id="pushSyncBtn" class="btn btn-outline btn-sm">Sync to Cloud</button>
         <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export Backup</button>
         <button type="button" id="importJsonBtn" class="btn btn-outline btn-sm">Import Backup</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
@@ -511,8 +523,8 @@
         <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">PERMANENT STORAGE</div>
-          <div id="storageQuotaDisp">IndexedDB + localStorage active. Never auto-deleted.</div>
+          <div class="cloud-tag">DEVICE &amp; CLOUD SYNC</div>
+          <div id="storageQuotaDisp">IndexedDB + localStorage active. Add Sync URL in #12 for phone &amp; PC sync.</div>
         </div>
       </aside>
 
@@ -645,16 +657,22 @@
                   <label>Category *</label>
                   <select class="select" id="noticeCategory">
                     <option value="Notice">Notice</option>
-                    <option value="Event">Event</option>
                     <option value="Urgent">Urgent</option>
                     <option value="Appointment">Appointment</option>
                     <option value="Order">Order</option>
+                    <option value="Event">Event</option>
                     <option value="News">News</option>
                     <option value="Post">Post</option>
                   </select>
                 </div>
                 <div class="form-row"><label>Issued Date *</label><input class="input" id="noticeDate" required /></div>
               </div>
+
+              <div class="form-row" id="noticeNoRow">
+                <label>Notice No. <span class="admin-only-hint">Admin Only — Hidden on Website</span></label>
+                <input class="input" id="noticeNo" placeholder="e.g. SF-BD/2026/004 (Shown only to Admins)" />
+              </div>
+
               <div class="form-row"><label>Body / News Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
 
               <div class="form-row">
@@ -685,14 +703,14 @@
                 <select class="filter-select" id="filterNoticeCategory">
                   <option value="">All Categories</option>
                   <option value="Notice">Notice</option>
-                  <option value="Event">Event</option>
                   <option value="Urgent">Urgent</option>
                   <option value="Appointment">Appointment</option>
                   <option value="Order">Order</option>
+                  <option value="Event">Event</option>
                   <option value="News">News</option>
                   <option value="Post">Post</option>
                 </select>
-                <input type="text" class="search-box" id="searchNoticeInput" placeholder="Search notices..." />
+                <input type="text" class="search-box" id="searchNoticeInput" placeholder="Search notices or notice no..." />
               </div>
             </div>
             <div id="listNotice"></div>
@@ -864,7 +882,7 @@
 
         <section id="f-contact" class="folder-panel">
           <div class="card">
-            <h2>12. Contact, Social &amp; Footer</h2>
+            <h2>12. Contact, Social, Cloud Sync &amp; Footer</h2>
             <form id="contactSetForm">
               <div class="grid-2">
                 <div class="form-row"><label>Official Email</label><input class="input" id="setEmail" required /></div>
@@ -873,6 +891,10 @@
               <div class="grid-2">
                 <div class="form-row"><label>Facebook URL</label><input class="input" id="setFb" required /></div>
                 <div class="form-row"><label>Instagram URL</label><input class="input" id="setInsta" required /></div>
+              </div>
+              <div class="form-row">
+                <label>Cross-Device Sync JSON Endpoint (Optional — for Phone &amp; PC sync)</label>
+                <input class="input" id="setSyncEndpoint" placeholder="https://..." />
               </div>
               <div class="form-row"><label>Footer Copyright Text</label><input class="input" id="setCopy" required /></div>
               <button type="submit" class="btn btn-primary">Save Contact &amp; Footer</button>
@@ -904,6 +926,7 @@
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
     const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
+    const NOTICE_NO_CATEGORIES = new Set(["Notice", "Urgent", "Appointment", "Order"]);
 
     const ADMIN_ACCOUNTS = {
       "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN" },
@@ -937,6 +960,7 @@
         showcaseTitle: "Rooted in Empathy, Driven by Youth",
         showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
         showcaseImage: "gallery1.jpg",
+        syncEndpoint: "",
         copyright: "© 2026 Shikhor Foundation — Together For A Better Tomorrow"
       },
       stats: {
@@ -965,6 +989,7 @@
       notices: [
         {
           id: "nt-11nov-vp",
+          noticeNo: "",
           category: "Appointment",
           date: "11/11/2026",
           title: "New V.P. Appointment",
@@ -974,6 +999,7 @@
         },
         {
           id: "nt-13nov-launch",
+          noticeNo: "",
           category: "Event",
           date: "13/11/2026",
           title: "Launch of the Shikhor Foundation Website",
@@ -983,6 +1009,7 @@
         },
         {
           id: "nt-16nov-signin",
+          noticeNo: "",
           category: "Order",
           date: "16/11/2026",
           title: "Mandatory Website Sign-In or Sign-Up",
@@ -1041,6 +1068,7 @@
           : (n.image ? [n.image] : []);
         return {
           ...n,
+          noticeNo: String(n.noticeNo || ""),
           images: imgs,
           image: imgs[0] || n.image || ""
         };
@@ -1092,18 +1120,43 @@
       } catch (_) { return null; }
     }
 
+    async function pushToSyncEndpoint(dataObj, silent = true) {
+      const url = (dataObj && dataObj.site && dataObj.site.syncEndpoint || "").trim();
+      if (!url) {
+        if (!silent) showToast("Set Sync JSON Endpoint in Section #12 first.");
+        return false;
+      }
+      try {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dataObj)
+        });
+        if (res.ok) {
+          if (!silent) showToast("Synced to cloud for Phone & PC!");
+          return true;
+        }
+        if (!silent) showToast("Sync server returned status " + res.status);
+        return false;
+      } catch (_) {
+        if (!silent) showToast("Could not reach Sync Endpoint.");
+        return false;
+      }
+    }
+
     async function updateStorageEstimate() {
       const box = document.getElementById("storageQuotaDisp");
       if (!box) return;
+      const syncActive = Boolean((cmsData.site && cmsData.site.syncEndpoint || "").trim());
       if (navigator.storage && navigator.storage.estimate) {
         try {
           const est = await navigator.storage.estimate();
           const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `IndexedDB + localStorage active (<strong>${usedMb} MB</strong> used). Stays until you delete.`;
+          box.innerHTML = `IndexedDB + localStorage (<strong>${usedMb} MB</strong>). ${syncActive ? "<strong>Cloud Sync ON</strong> for Phone & PC." : "Set Sync URL in #12 for Phone & PC."}`;
           return;
         } catch (_) {}
       }
-      box.textContent = "IndexedDB + localStorage active. Stays until you delete.";
+      box.textContent = syncActive ? "Cloud Sync ON for Phone & PC." : "Set Sync URL in #12 for Phone & PC.";
     }
 
     let currentAdmin = null;
@@ -1179,10 +1232,21 @@
       cmsData = mergeCms(cmsData);
       await saveIdbCms(cmsData);
       writeLocalStorageSafe(cmsData);
+      pushToSyncEndpoint(cmsData, true);
       updateStorageEstimate();
       refreshAll();
       showToast(toastText);
     }
+
+    function syncNoticeNoFieldVisibility() {
+      const cat = document.getElementById("noticeCategory").value;
+      const row = document.getElementById("noticeNoRow");
+      const inp = document.getElementById("noticeNo");
+      const show = NOTICE_NO_CATEGORIES.has(cat);
+      row.style.display = show ? "block" : "none";
+      if (!show) inp.value = "";
+    }
+    document.getElementById("noticeCategory").addEventListener("change", syncNoticeNoFieldVisibility);
 
     function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
       return new Promise((resolve, reject) => {
@@ -1345,6 +1409,10 @@
       location.reload();
     });
 
+    document.getElementById("pushSyncBtn").addEventListener("click", () => {
+      pushToSyncEndpoint(cmsData, false);
+    });
+
     document.querySelectorAll(".folder-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".folder-btn").forEach((b) => b.classList.remove("active"));
@@ -1412,8 +1480,10 @@
       document.getElementById("setWa").value = site.whatsapp;
       document.getElementById("setFb").value = site.facebookUrl;
       document.getElementById("setInsta").value = site.instagramUrl;
+      document.getElementById("setSyncEndpoint").value = site.syncEndpoint || "";
       document.getElementById("setCopy").value = site.copyright;
 
+      syncNoticeNoFieldVisibility();
       renderNoticeMultiThumbs();
       renderInitiatives();
       renderNotices();
@@ -1526,12 +1596,13 @@
       const q = (document.getElementById("searchNoticeInput").value || "").toLowerCase();
       const filtered = cmsData.notices.filter((n) => {
         const matchesCat = !catFilter || (n.category || "Notice") === catFilter;
-        const matchesQ = !q || `${n.title} ${n.category} ${n.date} ${n.body}`.toLowerCase().includes(q);
+        const matchesQ = !q || `${n.title} ${n.noticeNo || ""} ${n.category} ${n.date} ${n.body}`.toLowerCase().includes(q);
         return matchesCat && matchesQ;
       });
       document.getElementById("listNotice").innerHTML = filtered.map((n) => {
         const realIdx = cmsData.notices.findIndex((x) => x.id === n.id);
         const imgs = Array.isArray(n.images) && n.images.length ? n.images : (n.image ? [n.image] : []);
+        const hasNoticeNo = NOTICE_NO_CATEGORIES.has(n.category || "Notice") && n.noticeNo;
         return `
           <div class="list-row">
             <div class="row-left">
@@ -1539,6 +1610,7 @@
               <div>
                 <strong>${esc(n.title)}</strong>
                 <span class="cat-pill">${esc(n.category || "Notice")}</span>
+                ${hasNoticeNo ? `<span class="admin-no-pill">Notice No: ${esc(n.noticeNo)}</span>` : ""}
                 <span class="cat-pill">${imgs.length} Photo${imgs.length === 1 ? "" : "s"}</span>
                 <div style="font-size:0.8rem;color:var(--muted);">Date: ${esc(n.date)}</div>
               </div>
@@ -1578,6 +1650,8 @@
       document.getElementById("noticeEditId").value = n.id;
       document.getElementById("noticeTitle").value = n.title;
       document.getElementById("noticeCategory").value = n.category || "Notice";
+      syncNoticeNoFieldVisibility();
+      document.getElementById("noticeNo").value = NOTICE_NO_CATEGORIES.has(n.category || "Notice") ? (n.noticeNo || "") : "";
       document.getElementById("noticeDate").value = n.date;
       document.getElementById("noticeBody").value = n.body;
       draftNoticeImages = Array.isArray(n.images) && n.images.length
@@ -1594,6 +1668,7 @@
       const editId = document.getElementById("noticeEditId").value;
       const title = document.getElementById("noticeTitle").value.trim();
       const category = document.getElementById("noticeCategory").value;
+      const noticeNo = NOTICE_NO_CATEGORIES.has(category) ? document.getElementById("noticeNo").value.trim() : "";
       const date = document.getElementById("noticeDate").value.trim();
       const body = document.getElementById("noticeBody").value.trim();
       const images = [...draftNoticeImages];
@@ -1601,16 +1676,17 @@
 
       if (editId) {
         const n = cmsData.notices.find((x) => x.id === editId);
-        if (n) { n.title = title; n.category = category; n.date = date; n.body = body; n.images = images; n.image = image; }
+        if (n) { n.title = title; n.category = category; n.noticeNo = noticeNo; n.date = date; n.body = body; n.images = images; n.image = image; }
       } else {
-        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, date, body, images, image });
+        cmsData.notices.unshift({ id: "nt-" + Date.now(), title, category, noticeNo, date, body, images, image });
       }
       document.getElementById("noticeEditId").value = "";
       draftNoticeImages = [];
       renderNoticeMultiThumbs();
       e.target.reset();
+      syncNoticeNoFieldVisibility();
       await saveCms("Notice published permanently!");
-      showMsg("msgNotice", "Saved permanently & published to website.");
+      showMsg("msgNotice", "Saved permanently (Notice No. kept admin-only).");
     });
 
     document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
@@ -1874,8 +1950,9 @@
       cmsData.site.whatsappRaw = cmsData.site.whatsapp.replace(/\D/g, "") || "8801956631465";
       cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
       cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
+      cmsData.site.syncEndpoint = document.getElementById("setSyncEndpoint").value.trim();
       cmsData.site.copyright = document.getElementById("setCopy").value.trim();
-      await saveCms("Contact & footer saved permanently!");
+      await saveCms("Contact, sync & footer saved permanently!");
       showMsg("msgContact", "Saved permanently.");
     });
 
