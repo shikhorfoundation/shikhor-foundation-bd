@@ -296,7 +296,6 @@
       font-size: 0.84rem;
     }
 
-    /* Multi-image tray */
     .multi-upload-panel {
       padding: 14px;
       border: 1.5px dashed var(--warm-clay);
@@ -457,7 +456,7 @@
       <div style="text-align:center;margin-bottom:20px;">
         <div class="login-brand-ring"><img src="logo.png" alt="Shikhor Foundation" onerror="this.style.display='none'" /></div>
         <h1 style="font-size:1.55rem;margin-bottom:4px;">Shikhor Admin Studio</h1>
-        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Enter your Admin Username &amp; Password manually</p>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">Enter your Admin Username & Password manually</p>
       </div>
       <form id="loginForm" autocomplete="off">
         <div class="form-row">
@@ -498,22 +497,22 @@
     <div class="workspace">
       <aside class="sidebar">
         <div class="sidebar-title">Website Sections</div>
-        <button type="button" class="folder-btn active" data-folder="f-hero"><span>1. Hero &amp; Brand</span><span class="f-pill">UI</span></button>
+        <button type="button" class="folder-btn active" data-folder="f-hero"><span>1. Hero & Brand</span><span class="f-pill">UI</span></button>
         <button type="button" class="folder-btn" data-folder="f-stats"><span>2. Stats Counters</span><span class="f-pill">4</span></button>
-        <button type="button" class="folder-btn" data-folder="f-about"><span>3. About &amp; Mission</span><span class="f-pill">TXT</span></button>
+        <button type="button" class="folder-btn" data-folder="f-about"><span>3. About & Mission</span><span class="f-pill">TXT</span></button>
         <button type="button" class="folder-btn" data-folder="f-founder"><span>4. Founder's Note</span><span class="f-pill">NOTE</span></button>
         <button type="button" class="folder-btn" data-folder="f-initiatives"><span>5. Initiatives</span><span class="f-pill" id="badgeInit">3</span></button>
         <button type="button" class="folder-btn" data-folder="f-notices"><span>6. Notices / News</span><span class="f-pill" id="badgeNotice">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field &amp; Gallery</span><span class="f-pill" id="badgeGallery">1</span></button>
+        <button type="button" class="folder-btn" data-folder="f-showcase"><span>7. Field & Gallery</span><span class="f-pill" id="badgeGallery">1</span></button>
         <button type="button" class="folder-btn" data-folder="f-projects"><span>8. Group Work</span><span class="f-pill" id="badgeProj">0</span></button>
         <button type="button" class="folder-btn" data-folder="f-volunteers"><span>9. Our Volunteers</span><span class="f-pill" id="badgeVol">3</span></button>
         <button type="button" class="folder-btn" data-folder="f-team"><span>10. Our People (Team)</span><span class="f-pill" id="badgeTeam">14</span></button>
-        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate &amp; Perks</span><span class="f-pill" id="badgePerk">3</span></button>
-        <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact &amp; Chat</span><span class="f-pill">FAQ</span></button>
+        <button type="button" class="folder-btn" data-folder="f-donate"><span>11. Donate & Perks</span><span class="f-pill" id="badgePerk">3</span></button>
+        <button type="button" class="folder-btn" data-folder="f-contact"><span>12. Contact & Chat</span><span class="f-pill">FAQ</span></button>
 
         <div class="sidebar-cloud-box">
-          <div class="cloud-tag">PERMANENT STORAGE</div>
-          <div id="storageQuotaDisp">IndexedDB + localStorage active. Never auto-deleted.</div>
+          <div class="cloud-tag">SUPABASE CLOUD + STORAGE</div>
+          <div id="storageQuotaDisp">Connected to Supabase (site_content & site-media).</div>
         </div>
       </aside>
 
@@ -527,7 +526,7 @@
 
         <section id="f-hero" class="folder-panel active">
           <div class="card">
-            <h2>1. Hero, Brand &amp; Form Links</h2>
+            <h2>1. Hero, Brand & Form Links</h2>
             <form id="heroForm">
               <div class="grid-2">
                 <div class="form-row"><label>Organization Name</label><input class="input" id="sBrandName" required /></div>
@@ -546,10 +545,10 @@
                   <input type="text" class="url-inline-input" id="sHeroLogo" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnHeroLogo">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearHeroLogo">Clear</button>
-                  <span class="upload-meta" id="lblHeroLogo">All image types supported</span>
+                  <span class="upload-meta" id="lblHeroLogo">Uploads to site-media bucket</span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish to Website</button>
+              <button type="submit" class="btn btn-primary">Save & Publish to Website</button>
               <div id="msgHero" class="msg"></div>
             </form>
           </div>
@@ -572,7 +571,7 @@
                 <div class="form-row"><label>Stat 4 Value</label><input class="input" id="stVal4" required /></div>
                 <div class="form-row"><label>Stat 4 Label</label><input class="input" id="stLabel4" required /></div>
               </div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish Stats</button>
+              <button type="submit" class="btn btn-primary">Save & Publish Stats</button>
               <div id="msgStats" class="msg"></div>
             </form>
           </div>
@@ -580,13 +579,13 @@
 
         <section id="f-about" class="folder-panel">
           <div class="card">
-            <h2>3. About, Mission &amp; Vision</h2>
+            <h2>3. About, Mission & Vision</h2>
             <form id="aboutForm">
               <div class="form-row"><label>About Heading</label><input class="input" id="abHeading" required /></div>
               <div class="form-row"><label>About Description</label><textarea class="textarea" rows="3" id="abDesc" required></textarea></div>
               <div class="form-row"><label>Our Mission</label><textarea class="textarea" rows="3" id="abMission" required></textarea></div>
               <div class="form-row"><label>Our Vision</label><textarea class="textarea" rows="3" id="abVision" required></textarea></div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish About</button>
+              <button type="submit" class="btn btn-primary">Save & Publish About</button>
               <div id="msgAbout" class="msg"></div>
             </form>
           </div>
@@ -608,14 +607,14 @@
                   <input type="text" class="url-inline-input" id="fPhoto" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnFounderPhoto">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearFounderPhoto">Clear</button>
-                  <span class="upload-meta" id="lblFounderPhoto">All image types supported</span>
+                  <span class="upload-meta" id="lblFounderPhoto">Uploads to site-media bucket</span>
                 </div>
               </div>
               <div class="form-row"><label>Speech Heading</label><input class="input" id="fHeading" required /></div>
               <div class="form-row"><label>Paragraph 1</label><textarea class="textarea" rows="3" id="fPara1" required></textarea></div>
               <div class="form-row"><label>Paragraph 2</label><textarea class="textarea" rows="3" id="fPara2" required></textarea></div>
               <div class="form-row"><label>Signature</label><input class="input" id="fSign" required /></div>
-              <button type="submit" class="btn btn-primary">Save &amp; Publish Founder's Note</button>
+              <button type="submit" class="btn btn-primary">Save & Publish Founder's Note</button>
               <div id="msgFounder" class="msg"></div>
             </form>
           </div>
@@ -659,7 +658,7 @@
               <div class="form-row"><label>Body / News Details *</label><textarea class="textarea" rows="3" id="noticeBody" required></textarea></div>
 
               <div class="form-row">
-                <label>News / Notice Images (Select 1 or many like 10+ photos; adding more appends to the list)</label>
+                <label>News / Notice Images (Select 1 or many photos; uploads to site-media)</label>
                 <input type="file" id="pickNoticeMulti" accept="image/*" multiple style="display:none;" />
                 <div class="multi-upload-panel">
                   <div class="multi-controls">
@@ -675,7 +674,7 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save &amp; Publish Notice</button>
+              <button type="submit" class="btn btn-primary" id="noticeSaveBtn">Save & Publish Notice</button>
               <div id="msgNotice" class="msg"></div>
             </form>
           </div>
@@ -702,7 +701,7 @@
 
         <section id="f-showcase" class="folder-panel">
           <div class="card">
-            <h2>7. Field Showcase &amp; Gallery</h2>
+            <h2>7. Field Showcase & Gallery</h2>
             <form id="showcaseForm">
               <div class="grid-2">
                 <div class="form-row"><label>Section Heading</label><input class="input" id="shHeading" required /></div>
@@ -718,7 +717,7 @@
                   <input type="text" class="url-inline-input" id="shImgData" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnShowcaseImg">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearShowcaseImg">Clear</button>
-                  <span class="upload-meta" id="lblShowcaseImg">All image types supported</span>
+                  <span class="upload-meta" id="lblShowcaseImg">Uploads to site-media bucket</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Showcase</button>
@@ -743,7 +742,7 @@
                   <input type="text" class="url-inline-input" id="galImage" placeholder="Upload any image or enter URL / file path" required />
                   <button type="button" class="btn btn-accent btn-sm" id="btnGalleryImg">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearGalleryImg">Clear</button>
-                  <span class="upload-meta" id="lblGalleryImg">All image types supported</span>
+                  <span class="upload-meta" id="lblGalleryImg">Uploads to site-media bucket</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Save Gallery Item</button>
@@ -776,7 +775,7 @@
                   <input type="text" class="url-inline-input" id="projImg" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnProjImg">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearProjImg">Clear</button>
-                  <span class="upload-meta" id="lblProjImg">All image types supported</span>
+                  <span class="upload-meta" id="lblProjImg">Uploads to site-media bucket</span>
                 </div>
               </div>
               <div class="form-row"><label>Description *</label><textarea class="textarea" rows="2" id="projDesc" required></textarea></div>
@@ -821,7 +820,7 @@
                   <input type="text" class="url-inline-input" id="teamPhotoData" placeholder="Upload any image or enter URL / file path" />
                   <button type="button" class="btn btn-accent btn-sm" id="btnTeamPhoto">Upload Image</button>
                   <button type="button" class="btn btn-outline btn-sm" id="btnClearTeamPhoto">Clear</button>
-                  <span class="upload-meta" id="lblTeamPhoto">All image types supported</span>
+                  <span class="upload-meta" id="lblTeamPhoto">Uploads to site-media bucket</span>
                 </div>
               </div>
               <button type="submit" class="btn btn-primary" id="teamSaveBtn">Save Member</button>
@@ -839,7 +838,7 @@
 
         <section id="f-donate" class="folder-panel">
           <div class="card">
-            <h2>11. bKash, Nagad &amp; Volunteer Perks</h2>
+            <h2>11. bKash, Nagad & Volunteer Perks</h2>
             <form id="donateNumForm">
               <div class="grid-2">
                 <div class="form-row"><label>bKash Number</label><input class="input" id="setBkash" required /></div>
@@ -865,7 +864,7 @@
 
         <section id="f-contact" class="folder-panel">
           <div class="card">
-            <h2>12. Contact, Social &amp; Footer</h2>
+            <h2>12. Contact, Social & Footer</h2>
             <form id="contactSetForm">
               <div class="grid-2">
                 <div class="form-row"><label>Official Email</label><input class="input" id="setEmail" required /></div>
@@ -876,7 +875,7 @@
                 <div class="form-row"><label>Instagram URL</label><input class="input" id="setInsta" required /></div>
               </div>
               <div class="form-row"><label>Footer Copyright Text</label><input class="input" id="setCopy" required /></div>
-              <button type="submit" class="btn btn-primary">Save Contact &amp; Footer</button>
+              <button type="submit" class="btn btn-primary">Save Contact & Footer</button>
               <div id="msgContact" class="msg"></div>
             </form>
           </div>
@@ -897,9 +896,14 @@
     </div>
   </div>
 
-  <div class="toast-bar" id="toastBar">Saved permanently!</div>
+  <div class="toast-bar" id="toastBar">Saved to Supabase!</div>
 
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://etasoiukbsnqayopywhz.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_dOYvEVGeU9-UpPgpKkE2sg_snseysq8";
+    const STORAGE_BUCKET = "site-media";
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const SESSION_KEY = "SHIKHOR_ADMIN_TAB_SESSION";
     const IDB_NAME = "ShikhorStudioDB";
@@ -907,12 +911,34 @@
     const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
 
     const ADMIN_ACCOUNTS = {
-      "shikhor@bd-1": { adminId: "ADMIN-001", role: "MAIN_ADMIN" },
-      "shikhor@bd-01": { adminId: "ADMIN-002", role: "REGULAR_ADMIN" },
-      "shikhor@bd-001": { adminId: "ADMIN-003", role: "REGULAR_ADMIN" },
-      "shikhor@bd-0001": { adminId: "ADMIN-004", role: "REGULAR_ADMIN" },
-      "shikhor@bd-00001": { adminId: "ADMIN-005", role: "REGULAR_ADMIN" }
+      "shikhor@bd-1": {
+        adminId: "ADMIN-001",
+        role: "MAIN_ADMIN",
+        authEmail: "shikhor.foundation.bd@gmail.com"
+      },
+      "shikhor@bd-01": {
+        adminId: "ADMIN-002",
+        role: "REGULAR_ADMIN",
+        authEmail: "rudrarikto@gmail.com"
+      },
+      "shikhor@bd-001": {
+        adminId: "ADMIN-003",
+        role: "REGULAR_ADMIN",
+        authEmail: "riktouddru123@gmail.com"
+      },
+      "shikhor@bd-0001": {
+        adminId: "ADMIN-004",
+        role: "REGULAR_ADMIN",
+        authEmail: "riktouddur3@gmail.com"
+      },
+      "shikhor@bd-00001": {
+        adminId: "ADMIN-005",
+        role: "REGULAR_ADMIN",
+        authEmail: "shailaiqbalritu@gmail.com"
+      }
     };
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const DEFAULT_CMS = {
       site: {
@@ -1050,7 +1076,7 @@
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
       }[m]));
     }
 
@@ -1093,23 +1119,15 @@
       } catch (_) { return null; }
     }
 
-    async function updateStorageEstimate() {
-      const box = document.getElementById("storageQuotaDisp");
-      if (!box) return;
-      if (navigator.storage && navigator.storage.estimate) {
-        try {
-          const est = await navigator.storage.estimate();
-          const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `IndexedDB + localStorage active (<strong>${usedMb} MB</strong> used). Stays until you delete.`;
-          return;
-        } catch (_) {}
-      }
-      box.textContent = "IndexedDB + localStorage active. Stays until you delete.";
-    }
-
     let currentAdmin = null;
     let cmsData = structuredClone(DEFAULT_CMS);
     let draftNoticeImages = [];
+
+    function updateStorageEstimate() {
+      const box = document.getElementById("storageQuotaDisp");
+      if (!box) return;
+      box.innerHTML = `5 Admin roles ready • Synced with <strong>Supabase</strong> (<code>site_content</code> & <code>site-media</code>).`;
+    }
 
     function mergeCms(raw) {
       const p = raw && typeof raw === "object" ? raw : {};
@@ -1133,7 +1151,7 @@
       el.textContent = text;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function showMsg(id, text, type = "ok") {
@@ -1143,7 +1161,7 @@
       el.className = "msg " + type;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3800);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
     }
 
     function writeLocalStorageSafe(obj) {
@@ -1151,51 +1169,78 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
         return true;
       } catch (_) {
-        try {
-          const light = {
-            ...obj,
-            site: {
-              ...obj.site,
-              heroLogo: obj.site.heroLogo?.startsWith("data:") ? "logo.png" : obj.site.heroLogo,
-              showcaseImage: obj.site.showcaseImage?.startsWith("data:") ? "gallery1.jpg" : obj.site.showcaseImage
-            },
-            founder: { ...obj.founder, photo: obj.founder.photo?.startsWith("data:") ? "zarif.jpg" : obj.founder.photo },
-            notices: obj.notices.map((n) => {
-              const kept = (n.images || []).filter((u) => !String(u).startsWith("data:"));
-              return { ...n, images: kept, image: kept[0] || "" };
-            }),
-            gallery: obj.gallery.map((g) => ({ ...g, image: g.image?.startsWith("data:") ? "gallery1.jpg" : g.image })),
-            projects: obj.projects.map((p) => ({ ...p, image: p.image?.startsWith("data:") ? "" : p.image })),
-            team: obj.team.map((t) => ({ ...t, photo: t.photo?.startsWith("data:") ? "logo.png" : t.photo }))
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(light));
-          return true;
-        } catch (_) {
-          return false;
-        }
+        return false;
       }
     }
 
-    async function saveCms(toastText = "Saved permanently!") {
+    async function ensureSupabaseSession(sessionObj = currentAdmin) {
+      const { data: sessData } = await supabase.auth.getSession();
+      if (sessData?.session?.user) return sessData.session;
+
+      const acct = sessionObj?.username ? ADMIN_ACCOUNTS[sessionObj.username] : null;
+      if (acct?.authEmail) {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: acct.authEmail,
+          password: FIXED_ADMIN_PASSWORD
+        });
+        if (!error && data?.session) return data.session;
+      }
+      return null;
+    }
+
+    async function fetchRemoteCms() {
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("data")
+        .eq("id", 1)
+        .maybeSingle();
+      if (error) throw error;
+      return data && data.data && Object.keys(data.data).length ? data.data : null;
+    }
+
+    async function pushRemoteCms(obj) {
+      const activeSess = await ensureSupabaseSession();
+      if (!activeSess) {
+        throw new Error("Supabase Auth session missing — check user email/password in Supabase Auth");
+      }
+      const { error } = await supabase
+        .from("site_content")
+        .upsert(
+          { id: 1, data: obj, updated_at: new Date().toISOString() },
+          { onConflict: "id" }
+        );
+      if (error) throw error;
+    }
+
+    async function saveCms(toastText = "Saved to Supabase!") {
       cmsData = mergeCms(cmsData);
       await saveIdbCms(cmsData);
       writeLocalStorageSafe(cmsData);
       updateStorageEstimate();
       refreshAll();
-      showToast(toastText);
+      try {
+        await pushRemoteCms(cmsData);
+        showToast(toastText);
+      } catch (err) {
+        showToast("Saved locally (Supabase sync: " + (err?.message || "check RLS/login") + ")");
+      }
     }
 
-    function processUploadedImageFile(file, maxSize = 600, quality = 0.78) {
+    function prepareImageBlob(file, maxSize = 900, quality = 0.82) {
       return new Promise((resolve, reject) => {
         if (!file) return reject(new Error("No file"));
         const mime = String(file.type || "").toLowerCase();
         const isVectorOrAnimated = /svg|gif/.test(mime) || /\.(svg|gif)$/i.test(file.name || "");
+        if (isVectorOrAnimated) {
+          return resolve({
+            blob: file,
+            ext: (file.name || "").split(".").pop()?.toLowerCase() || (mime.includes("svg") ? "svg" : "gif"),
+            contentType: file.type || "image/png"
+          });
+        }
 
         const reader = new FileReader();
         reader.onload = () => {
-          const rawDataUrl = String(reader.result || "");
-          if (isVectorOrAnimated) return resolve(rawDataUrl);
-
           const img = new Image();
           img.onload = () => {
             let { width: w, height: h } = img;
@@ -1211,18 +1256,72 @@
 
             const hasAlpha = /png|webp|avif/.test(mime);
             const outMime = hasAlpha ? "image/webp" : "image/jpeg";
-            const outUrl = canvas.toDataURL(outMime, quality);
-            resolve(outUrl.startsWith("data:image/") ? outUrl : rawDataUrl);
+            const outExt = hasAlpha ? "webp" : "jpg";
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error("Canvas export failed"));
+              resolve({ blob, ext: outExt, contentType: outMime });
+            }, outMime, quality);
           };
-          img.onerror = () => resolve(rawDataUrl);
-          img.src = rawDataUrl;
+          img.onerror = () => resolve({
+            blob: file,
+            ext: (file.name || "").split(".").pop()?.toLowerCase() || "jpg",
+            contentType: file.type || "image/jpeg"
+          });
+          img.src = String(reader.result || "");
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, maxSize = 600 }) {
+    function fileToDataUrl(file, maxSize = 600, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const raw = String(reader.result || "");
+          const img = new Image();
+          img.onload = () => {
+            let { width: w, height: h } = img;
+            if (w > maxSize || h > maxSize) {
+              if (w >= h) { h = Math.max(1, Math.round((h * maxSize) / w)); w = maxSize; }
+              else { w = Math.max(1, Math.round((w * maxSize) / h)); h = maxSize; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(raw);
+          img.src = raw;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageToSupabase(file, folder = "general", maxSize = 900) {
+      const activeSess = await ensureSupabaseSession();
+      if (!activeSess) {
+        throw new Error("Supabase Auth session required to upload to site-media");
+      }
+      const { blob, ext, contentType } = await prepareImageBlob(file, maxSize, 0.82);
+      const tag = (currentAdmin?.adminId || "admin").toLowerCase();
+      const filePath = `${folder}/${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, blob, { contentType, upsert: false });
+      if (upErr) throw upErr;
+
+      const { data: pubData } = supabase.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+      if (!pubData?.publicUrl) throw new Error("Public URL missing");
+      return pubData.publicUrl;
+    }
+
+    function setupImageHelper({ fileInputId, btnId, clearBtnId, urlInputId, previewId, labelId, folder = "general", maxSize = 800 }) {
       const fileEl = document.getElementById(fileInputId);
       const btnEl = document.getElementById(btnId);
       const clearEl = clearBtnId ? document.getElementById(clearBtnId) : null;
@@ -1241,19 +1340,30 @@
       fileEl.addEventListener("change", async () => {
         const file = fileEl.files && fileEl.files[0];
         if (!file) return;
-        lblEl.textContent = "Processing...";
+        btnEl.disabled = true;
+        lblEl.textContent = "Uploading to site-media...";
         try {
-          const dataUrl = await processUploadedImageFile(file, maxSize, 0.78);
-          urlEl.value = dataUrl;
+          const imgUrl = await uploadImageToSupabase(file, folder, maxSize);
+          urlEl.value = imgUrl;
           prevEl.style.opacity = "1";
-          prevEl.src = dataUrl;
-          const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
-          lblEl.textContent = `Ready (${file.name || "image"}, ~${kb} KB) — click Save below`;
-          showToast(`Image attached (${file.name || "uploaded"})`);
-        } catch (_) {
-          lblEl.textContent = "Could not read image file";
+          prevEl.src = imgUrl;
+          lblEl.textContent = "Uploaded to site-media — click Save below";
+          showToast("Image uploaded to Supabase Storage!");
+        } catch (err) {
+          try {
+            const fallbackUrl = await fileToDataUrl(file, Math.min(maxSize, 600), 0.76);
+            urlEl.value = fallbackUrl;
+            prevEl.style.opacity = "1";
+            prevEl.src = fallbackUrl;
+            lblEl.textContent = "Local preview ready (Storage: " + (err?.message || "auth check") + ")";
+            showToast("Storage upload failed — local image attached");
+          } catch (_) {
+            lblEl.textContent = "Could not read image file";
+          }
+        } finally {
+          btnEl.disabled = false;
+          fileEl.value = "";
         }
-        fileEl.value = "";
       });
 
       if (clearEl) {
@@ -1266,7 +1376,6 @@
       }
     }
 
-    /* Multi-image helper for Notices / News */
     function renderNoticeMultiThumbs() {
       const wrap = document.getElementById("noticeMultiThumbs");
       const lbl = document.getElementById("lblNoticeMultiCount");
@@ -1292,16 +1401,27 @@
     document.getElementById("pickNoticeMulti").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      document.getElementById("lblNoticeMultiCount").textContent = `Processing ${files.length} image(s)...`;
+      const btn = document.getElementById("btnAddNoticeMulti");
+      btn.disabled = true;
+      document.getElementById("lblNoticeMultiCount").textContent = `Uploading ${files.length} image(s)...`;
+      let addedCount = 0;
       for (const f of files) {
         try {
-          const dataUrl = await processUploadedImageFile(f, 640, 0.76);
-          draftNoticeImages.push(dataUrl);
-        } catch (_) {}
+          const url = await uploadImageToSupabase(f, "notices", 850);
+          draftNoticeImages.push(url);
+          addedCount += 1;
+        } catch (_) {
+          try {
+            const localUrl = await fileToDataUrl(f, 600, 0.76);
+            draftNoticeImages.push(localUrl);
+            addedCount += 1;
+          } catch (_) {}
+        }
       }
+      btn.disabled = false;
       e.target.value = "";
       renderNoticeMultiThumbs();
-      showToast(`${files.length} image(s) added to news!`);
+      showToast(`${addedCount} image(s) added to news!`);
     });
 
     document.getElementById("btnAddNoticeUrl").addEventListener("click", () => {
@@ -1320,30 +1440,50 @@
       showToast("All news images cleared.");
     });
 
-    function openDashboard(session) {
+    async function openDashboard(session) {
       currentAdmin = session;
       document.getElementById("loginBox").style.display = "none";
       document.getElementById("dashBox").style.display = "block";
       document.getElementById("whoAmI").textContent = `${session.username} (${session.adminId})`;
       document.getElementById("roleTag").textContent = session.role;
       updateStorageEstimate();
+
+      try {
+        const remote = await fetchRemoteCms();
+        if (remote) {
+          cmsData = mergeCms(remote);
+          await saveIdbCms(cmsData);
+          writeLocalStorageSafe(cmsData);
+        }
+      } catch (_) {}
       refreshAll();
     }
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const u = document.getElementById("usernameInput").value.trim();
       const p = document.getElementById("passwordInput").value;
       const acct = ADMIN_ACCOUNTS[u];
       if (!acct) { showMsg("loginMsg", "Invalid Admin Username.", "err"); return; }
       if (p !== FIXED_ADMIN_PASSWORD) { showMsg("loginMsg", "Incorrect password.", "err"); return; }
+
+      const { error: authErr } = await supabase.auth.signInWithPassword({
+        email: acct.authEmail,
+        password: p
+      });
+      if (authErr) {
+        showMsg("loginMsg", "Supabase Auth error: " + authErr.message, "err");
+        return;
+      }
+
       const session = { username: u, adminId: acct.adminId, role: acct.role };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      openDashboard(session);
+      await openDashboard(session);
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
       sessionStorage.removeItem(SESSION_KEY);
+      await supabase.auth.signOut().catch(() => {});
       location.reload();
     });
 
@@ -1427,12 +1567,12 @@
       renderFaq();
     }
 
-    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", clearBtnId: "btnClearHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", maxSize: 400 });
-    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", clearBtnId: "btnClearFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", maxSize: 550 });
-    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", clearBtnId: "btnClearShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", maxSize: 700 });
-    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", clearBtnId: "btnClearGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", maxSize: 700 });
-    setupImageHelper({ fileInputId: "pickProjImg", btnId: "btnProjImg", clearBtnId: "btnClearProjImg", urlInputId: "projImg", previewId: "prevProjImg", labelId: "lblProjImg", maxSize: 640 });
-    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", maxSize: 480 });
+    setupImageHelper({ fileInputId: "pickHeroLogo", btnId: "btnHeroLogo", clearBtnId: "btnClearHeroLogo", urlInputId: "sHeroLogo", previewId: "prevHeroLogo", labelId: "lblHeroLogo", folder: "brand", maxSize: 500 });
+    setupImageHelper({ fileInputId: "pickFounderPhoto", btnId: "btnFounderPhoto", clearBtnId: "btnClearFounderPhoto", urlInputId: "fPhoto", previewId: "prevFounderPhoto", labelId: "lblFounderPhoto", folder: "founder", maxSize: 700 });
+    setupImageHelper({ fileInputId: "pickShowcaseImg", btnId: "btnShowcaseImg", clearBtnId: "btnClearShowcaseImg", urlInputId: "shImgData", previewId: "prevShowcaseImg", labelId: "lblShowcaseImg", folder: "showcase", maxSize: 900 });
+    setupImageHelper({ fileInputId: "pickGalleryImg", btnId: "btnGalleryImg", clearBtnId: "btnClearGalleryImg", urlInputId: "galImage", previewId: "prevGalleryImg", labelId: "lblGalleryImg", folder: "gallery", maxSize: 900 });
+    setupImageHelper({ fileInputId: "pickProjImg", btnId: "btnProjImg", clearBtnId: "btnClearProjImg", urlInputId: "projImg", previewId: "prevProjImg", labelId: "lblProjImg", folder: "projects", maxSize: 850 });
+    setupImageHelper({ fileInputId: "pickTeamPhoto", btnId: "btnTeamPhoto", clearBtnId: "btnClearTeamPhoto", urlInputId: "teamPhotoData", previewId: "prevTeamPhoto", labelId: "lblTeamPhoto", folder: "team", maxSize: 600 });
 
     document.getElementById("heroForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1951,7 +2091,10 @@
 
       try {
         const sess = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-        if (sess && sess.username) openDashboard(sess);
+        if (sess && sess.username && ADMIN_ACCOUNTS[sess.username]) {
+          await ensureSupabaseSession(sess);
+          await openDashboard(sess);
+        }
       } catch (_) {}
     })();
   </script>
