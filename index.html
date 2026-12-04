@@ -969,7 +969,7 @@
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
-    const DEFAULT_SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbwqfNEkQZTp4T_-UqmewPyh9WpftFpNm3DXknvbJ6un7TlX9UuNdcjXnt-RNAvvEpJI-g/exec";
+    const DEFAULT_SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvugNDQUbr0sKu1Lgsia-_Dblvsne7oH9nsyCkrSPMHmU9iJsX5NFtAqX7tviJVZj9/exec";
 
     const DEFAULT_CMS = {
       site: {
@@ -1211,7 +1211,7 @@
       if (!endpoint) return null;
       try {
         const sep = endpoint.includes("?") ? "&" : "?";
-        const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${endpoint}${sep}action=getLive&t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return null;
         const json = await res.json();
         const candidate = json && json.record && typeof json.record === "object" ? json.record : json;
