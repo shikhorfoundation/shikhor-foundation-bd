@@ -60,13 +60,13 @@
     }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1 !important;
+      transform: none !important;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .nav {
@@ -688,48 +688,48 @@
   </header>
 
   <main class="container">
-    <section class="stats-grid reveal">
+    <section class="stats-grid reveal visible">
       <div class="stat-card"><strong id="statVal1">14</strong><span id="statLabel1">Core Team Members</span></div>
       <div class="stat-card"><strong id="statVal2">Updating Soon</strong><span id="statLabel2">Families Supported</span></div>
       <div class="stat-card"><strong id="statVal3">Updating Soon</strong><span id="statLabel3">Active Volunteers</span></div>
       <div class="stat-card"><strong id="statVal4">Updating Soon</strong><span id="statLabel4">Events & Drives</span></div>
     </section>
 
-    <section id="about" class="reveal" style="margin-bottom:52px;">
+    <section id="about" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">About Foundation</div>
         <h2 id="aboutHeading">Who We Are</h2>
-        <p id="aboutDesc"></p>
+        <p id="aboutDesc">Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.</p>
       </div>
       <div class="grid-2">
         <div class="card">
           <span class="pill">MISSION</span>
           <h3>Our Mission</h3>
-          <p id="aboutMission" style="margin:0;color:var(--muted);"></p>
+          <p id="aboutMission" style="margin:0;color:var(--muted);">To empower youth and support underserved communities across Bangladesh through accessible education, environmental stewardship, humanitarian care, and transparent local action.</p>
         </div>
         <div class="card">
           <span class="pill">VISION</span>
           <h3>Our Vision</h3>
-          <p id="aboutVision" style="margin:0;color:var(--muted);"></p>
+          <p id="aboutVision" style="margin:0;color:var(--muted);">A resilient, compassionate Bangladesh where young people lead honest, sustainable change in their own communities.</p>
         </div>
       </div>
     </section>
 
-    <section id="founder" class="reveal" style="margin-bottom:52px;">
+    <section id="founder" class="reveal visible" style="margin-bottom:52px;">
       <div class="card founder-box">
         <img id="founderPhoto" class="founder-photo" src="zarif.jpg" alt="Founder" onerror="this.style.display='none'" />
         <div>
           <span class="pill" id="founderRole">Founder & CEO / President</span>
           <h2 id="founderName" style="margin-bottom:6px;">Md. Shewise Al Islam Zarif</h2>
-          <h3 id="founderHeading" style="font-size:1.15rem;color:var(--earth-brown);"></h3>
-          <p id="founderPara1"></p>
-          <p id="founderPara2"></p>
-          <strong id="founderSign" style="color:var(--deep-brown);"></strong>
+          <h3 id="founderHeading" style="font-size:1.15rem;color:var(--earth-brown);">“Together For A Better Tomorrow”</h3>
+          <p id="founderPara1">When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.</p>
+          <p id="founderPara2">Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.</p>
+          <strong id="founderSign" style="color:var(--deep-brown);">— Md. Shewise Al Islam Zarif, Founder & CEO / President</strong>
         </div>
       </div>
     </section>
 
-    <section id="initiatives" class="reveal" style="margin-bottom:52px;">
+    <section id="initiatives" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">What We Do</div>
         <h2>Our Initiatives</h2>
@@ -738,7 +738,7 @@
       <div id="initGrid" class="grid-3"></div>
     </section>
 
-    <section id="notices" class="reveal" style="margin-bottom:52px;">
+    <section id="notices" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Announcements</div>
         <h2>Notices & Circulars</h2>
@@ -761,7 +761,7 @@
       </div>
     </section>
 
-    <section id="gallery" class="reveal" style="margin-bottom:52px;">
+    <section id="gallery" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Field Moments</div>
         <h2 id="showcaseHeading">Community & Field Highlights</h2>
@@ -772,8 +772,8 @@
           <img id="showcaseImg" class="item-img" style="height:245px;margin:0;" src="gallery1.jpg" alt="Showcase" onclick="openImageModal(this.src, document.getElementById('showcaseTitle').textContent, document.getElementById('showcaseBody').textContent)" onerror="this.style.display='none'" />
           <div>
             <span class="pill">FEATURED HIGHLIGHT</span>
-            <h3 id="showcaseTitle"></h3>
-            <p id="showcaseBody" style="margin:0;color:var(--muted);"></p>
+            <h3 id="showcaseTitle">Rooted in Empathy, Driven by Youth</h3>
+            <p id="showcaseBody" style="margin:0;color:var(--muted);">Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.</p>
           </div>
         </div>
       </div>
@@ -785,7 +785,7 @@
       <div id="galleryGrid" class="grid-3"></div>
     </section>
 
-    <section id="projectsSection" class="reveal" style="margin-bottom:52px;display:none;">
+    <section id="projectsSection" class="reveal visible" style="margin-bottom:52px;display:none;">
       <div class="section-head">
         <div class="section-eyebrow">Community Action</div>
         <h2>Group Work & Projects</h2>
@@ -794,7 +794,7 @@
       <div id="projectsGrid" class="grid-3"></div>
     </section>
 
-    <section id="volunteers" class="reveal" style="margin-bottom:52px;">
+    <section id="volunteers" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Volunteer Wings</div>
         <h2>Our Volunteers</h2>
@@ -803,7 +803,7 @@
       <div id="volGrid" class="grid-3"></div>
     </section>
 
-    <section id="team" class="reveal" style="margin-bottom:52px;">
+    <section id="team" class="reveal visible" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Leadership & Members</div>
         <h2>Our People</h2>
@@ -812,7 +812,7 @@
       <div id="teamGrid" class="grid-3"></div>
     </section>
 
-    <section id="donate" class="reveal" style="margin-bottom:36px;">
+    <section id="donate" class="reveal visible" style="margin-bottom:36px;">
       <div class="section-head">
         <div class="section-eyebrow">Contribution & Benefits</div>
         <h2>Donate & Volunteer Perks</h2>
@@ -881,10 +881,10 @@
 
       <div class="footer-links-col">
         <h4>Connect With Us</h4>
-        <p style="margin-bottom:6px;">Email: <strong id="footerEmail" style="color:var(--white);"></strong></p>
-        <p style="margin-bottom:10px;">WhatsApp: <strong id="footerWa" style="color:var(--white);"></strong></p>
-        <a id="footerFb" href="#" target="_blank">Facebook Page</a>
-        <a id="footerInsta" href="#" target="_blank">Instagram Profile</a>
+        <p style="margin-bottom:6px;">Email: <strong id="footerEmail" style="color:var(--white);">shikhor.foundation.bd@gmail.com</strong></p>
+        <p style="margin-bottom:10px;">WhatsApp: <strong id="footerWa" style="color:var(--white);">+880 1956-631465</strong></p>
+        <a id="footerFb" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook Page</a>
+        <a id="footerInsta" href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram Profile</a>
         <a href="admin.html">Admin Studio Login</a>
       </div>
     </div>
@@ -977,18 +977,85 @@
         role: "Founder & CEO / President",
         photo: "zarif.jpg",
         heading: "“Together For A Better Tomorrow”",
-        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises.",
-        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities.",
+        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
+        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
         sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
       },
-      initiatives: [],
-      notices: [],
-      gallery: [],
+      initiatives: [
+        { id: "in-1", title: "Education & Literacy", desc: "Supporting learning resources, student encouragement, and grassroots mentorship." },
+        { id: "in-2", title: "Environmental Protection", desc: "Promoting local greening, cleanliness, and youth climate responsibility." },
+        { id: "in-3", title: "Humanitarian Support", desc: "Coordinating dignified assistance for families during seasonal and local hardship." }
+      ],
+      notices: [
+        {
+          id: "nt-11nov-vp",
+          category: "Appointment",
+          date: "11/11/2026",
+          title: "New V.P. Appointment",
+          body: "Official notice regarding the appointment of a new Vice President. Issued by Administration Dept. to All Dept.",
+          image: "",
+          images: []
+        },
+        {
+          id: "nt-13nov-launch",
+          category: "Event",
+          date: "13/11/2026",
+          title: "Launch of the Shikhor Foundation Website",
+          body: "Official launch announcement of the Shikhor Foundation website. Issued by Marketing Dept. to All Dept.",
+          image: "",
+          images: []
+        },
+        {
+          id: "nt-16nov-signin",
+          category: "Order",
+          date: "16/11/2026",
+          title: "Mandatory Website Sign-In or Sign-Up",
+          body: "Order for all members to complete mandatory website Sign-In or Sign-Up. Issued by Marketing Dept. to All Member.",
+          image: "",
+          images: []
+        }
+      ],
+      gallery: [
+        {
+          id: "GAL-001",
+          title: "Winter Relief Blanket Distribution Drive",
+          category: "Event",
+          date: "26 Nov 2026",
+          image: "gallery1.jpg"
+        }
+      ],
       projects: [],
-      volunteers: [],
-      team: [],
-      perks: [],
-      chatFaq: []
+      volunteers: [
+        { id: "vl-1", name: "Field & Outreach Volunteers", role: "Community Mobilization", note: "Leading local awareness, cleanliness, and family support drives." },
+        { id: "vl-2", name: "Education & Youth Mentors", role: "Learning Support", note: "Helping students access study resources and guidance." },
+        { id: "vl-3", name: "Media & Documentation Team", role: "Outreach & Storytelling", note: "Documenting field work and sharing verified updates." }
+      ],
+      team: [
+        { id: "tm-1", name: "Md. Shewise Al Islam Zarif", role: "Founder & CEO / President", photo: "zarif.jpg" },
+        { id: "tm-2", name: "Ahsan Zaman", role: "Co-Founder & Vice President", photo: "ahsan.jpg" },
+        { id: "tm-3", name: "Md. Nafew Khalil", role: "Vice President of Program Organisation", photo: "nafew.jpg" },
+        { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
+        { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
+        { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
+        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "logo.png" },
+        { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
+        { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
+        { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
+        { id: "tm-11", name: "Mayasha Afrin", role: "Asst. Head of Volunteer", photo: "mayasha.jpg" },
+        { id: "tm-12", name: "Wahid Yashfi", role: "Executive Member", photo: "wahid.jpg" },
+        { id: "tm-13", name: "Raiyanul Islam Rahat", role: "Executive Member", photo: "raiyanul.jpg" },
+        { id: "tm-14", name: "Arafat Sultan", role: "Executive Member", photo: "arafat.jpg" }
+      ],
+      perks: [
+        { id: "pk-1", title: "Volunteer Certificate", desc: "Official recognition for active community and drive participation." },
+        { id: "pk-2", title: "Leadership & Skill Growth", desc: "Hands-on experience in event planning, outreach, and teamwork." },
+        { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
+      ],
+      chatFaq: [
+        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on the website or click 'Join via Google Form'." },
+        { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
+        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
+      ]
     };
 
     let activeData = structuredClone(DEFAULT_CMS);
@@ -1187,7 +1254,14 @@
         ...(raw || {}),
         site: { ...DEFAULT_CMS.site, ...((raw && raw.site) || {}) },
         stats: { ...DEFAULT_CMS.stats, ...((raw && raw.stats) || {}) },
-        founder: { ...DEFAULT_CMS.founder, ...((raw && raw.founder) || {}) }
+        founder: { ...DEFAULT_CMS.founder, ...((raw && raw.founder) || {}) },
+        initiatives: Array.isArray(raw?.initiatives) && raw.initiatives.length ? raw.initiatives : DEFAULT_CMS.initiatives,
+        notices: Array.isArray(raw?.notices) && raw.notices.length ? raw.notices : DEFAULT_CMS.notices,
+        gallery: Array.isArray(raw?.gallery) && raw.gallery.length ? raw.gallery : DEFAULT_CMS.gallery,
+        volunteers: Array.isArray(raw?.volunteers) && raw.volunteers.length ? raw.volunteers : DEFAULT_CMS.volunteers,
+        team: Array.isArray(raw?.team) && raw.team.length ? raw.team : DEFAULT_CMS.team,
+        perks: Array.isArray(raw?.perks) && raw.perks.length ? raw.perks : DEFAULT_CMS.perks,
+        chatFaq: Array.isArray(raw?.chatFaq) && raw.chatFaq.length ? raw.chatFaq : DEFAULT_CMS.chatFaq
       };
       activeData = d;
 
@@ -1319,20 +1393,11 @@
     };
 
     function initRevealAnimations() {
-      const els = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach((el) => el.classList.add("visible"));
-        return;
-      }
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      els.forEach((el) => obs.observe(el));
+      document.querySelectorAll(".reveal").forEach((el) => {
+        el.classList.add("visible");
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
     }
 
     document.querySelectorAll("#noticeCatTabs .tab-btn").forEach((btn) => {
@@ -1358,6 +1423,8 @@
       document.getElementById("chatBox").classList.toggle("open");
     });
 
+    renderSite(DEFAULT_CMS);
+
     (async function bootSite() {
       let localObj = null;
       try {
@@ -1365,7 +1432,9 @@
         if (raw) localObj = JSON.parse(raw);
       } catch (_) {}
       const idbObj = await loadIdbCms();
-      renderSite(idbObj || localObj || DEFAULT_CMS);
+      if (idbObj || localObj) {
+        renderSite(idbObj || localObj);
+      }
 
       try {
         const remote = await fetchSupabaseCms();
