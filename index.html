@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shikhor Foundation | Together For A Better Tomorrow</title>
+  <title>SHIKHOR FOUNDATION | Together For A Better Tomorrow</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,9 +21,9 @@
       --ink: #2C2019;
       --muted: #635247;
       --border: #D9CBB5;
+      --wa: #1B9A4A;
       --bkash: #E2136E;
       --nagad: #F7941D;
-      --wa: #25D366;
     }
 
     * { box-sizing: border-box; }
@@ -31,9 +31,7 @@
     body {
       margin: 0;
       font-family: 'Inter', 'Hind Siliguri', sans-serif;
-      background:
-        radial-gradient(circle at 92% 8%, rgba(182, 136, 90, 0.12), transparent 32%),
-        linear-gradient(180deg, #F5EFE4 0%, var(--cream) 48%, #EFE6D8 100%);
+      background: linear-gradient(180deg, #F3ECE0 0%, var(--cream) 100%);
       color: var(--ink);
       line-height: 1.65;
       overflow-x: hidden;
@@ -43,16 +41,21 @@
       font-family: 'Playfair Display', 'Hind Siliguri', serif;
       color: var(--deep-brown);
       margin-top: 0;
+      line-height: 1.25;
     }
 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
-      70% { box-shadow: 0 0 0 13px rgba(37, 211, 102, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(27, 154, 74, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(27, 154, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(27, 154, 74, 0); }
     }
     @keyframes panelPop {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -60,28 +63,28 @@
     }
 
     .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
-      opacity: 1 !important;
-      transform: none !important;
+      opacity: 1;
+      transform: none;
     }
 
+    /* Navigation */
     .nav {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(38, 24, 16, 0.95);
-      backdrop-filter: blur(12px);
-      color: var(--cream);
-      border-bottom: 1px solid rgba(229, 194, 149, 0.25);
+      background: rgba(38, 24, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 194, 149, 0.24);
     }
     .nav-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -91,135 +94,143 @@
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--white);
     }
     .brand-link img {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: var(--cream);
-      padding: 4px;
+      padding: 3px;
       object-fit: contain;
-      border: 1px solid rgba(229, 194, 149, 0.45);
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--sand-beige);
       text-decoration: none;
+      font-size: 0.87rem;
       font-weight: 500;
       position: relative;
-      padding: 4px 0;
+      padding: 3px 0;
       transition: color 0.2s ease;
     }
-    .nav-links a::after {
+    .nav-links a:not(.nav-admin-pill):hover { color: var(--gold-soft); }
+    .nav-links a:not(.nav-admin-pill)::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
+      bottom: -1px;
       width: 0;
       height: 2px;
       background: var(--gold-soft);
-      transition: width 0.25s ease;
+      transition: width 0.24s ease;
     }
-    .nav-links a:hover { color: var(--gold-soft); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:not(.nav-admin-pill):hover::after { width: 100%; }
     .nav-admin-pill {
       background: linear-gradient(135deg, var(--warm-clay), var(--earth-brown));
       color: var(--white) !important;
-      padding: 6px 14px !important;
+      padding: 6px 13px !important;
       border-radius: 999px;
       font-weight: 600 !important;
+      font-size: 0.8rem !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
-    .nav-admin-pill::after { display: none !important; }
+    .nav-admin-pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
+    /* Hero */
     .hero {
       position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 18% 22%, rgba(182, 136, 90, 0.3), transparent 46%),
-        radial-gradient(circle at 84% 78%, rgba(229, 194, 149, 0.16), transparent 52%),
-        linear-gradient(135deg, var(--espresso) 0%, var(--deep-brown) 62%, #4A3122 100%);
-      color: var(--cream);
-      padding: 80px 20px 76px;
+        radial-gradient(circle at 15% 20%, rgba(182, 136, 90, 0.26), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(229, 194, 149, 0.16), transparent 50%),
+        linear-gradient(135deg, var(--espresso) 0%, var(--deep-brown) 55%, #4A3123 100%);
+      color: var(--white);
+      padding: 78px 20px 68px;
       text-align: center;
     }
-    .hero-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(229, 194, 149, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 840px;
+      margin: 0 auto;
+      animation: fadeUp 0.75s ease both;
+    }
     .hero-badge {
       display: inline-block;
-      background: rgba(229, 194, 149, 0.15);
-      border: 1px solid rgba(229, 194, 149, 0.38);
+      background: rgba(229, 194, 149, 0.14);
+      border: 1px solid rgba(229, 194, 149, 0.35);
       color: var(--gold-soft);
-      padding: 5px 15px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       margin-bottom: 16px;
     }
     .hero-logo {
-      width: 98px;
-      height: 98px;
-      border-radius: 24px;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
       background: var(--cream);
-      padding: 10px;
+      padding: 9px;
       object-fit: contain;
       margin: 0 auto 18px;
       display: block;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
-      border: 2px solid var(--gold-soft);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       animation: floatSoft 4.2s ease-in-out infinite;
     }
-    .hero h1 { color: var(--white); font-size: clamp(2.05rem, 4.6vw, 3.2rem); margin-bottom: 12px; }
-    .hero p { color: var(--sand-beige); font-size: 1.05rem; margin: 0 auto 26px; max-width: 670px; }
-    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero h1 { color: var(--white); font-size: clamp(2.1rem, 5vw, 3.35rem); margin-bottom: 14px; }
+    .hero p { color: var(--sand-beige); font-size: 1.06rem; max-width: 660px; margin: 0 auto 26px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 11px;
       font-weight: 600;
       font-size: 0.9rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold-soft), var(--warm-clay)); color: var(--espresso); }
-    .btn-light { background: var(--white); color: var(--deep-brown); }
-    .btn-outline-light { background: transparent; color: var(--cream); border: 1.5px solid rgba(229, 194, 149, 0.55); }
-    .btn-dark { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 48px 20px; }
-    .section-head { margin-bottom: 24px; }
-    .section-eyebrow {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--earth-brown);
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--warm-clay));
+      color: var(--espresso);
       font-weight: 700;
-      margin-bottom: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
-    .section-head h2 { font-size: 1.9rem; margin-bottom: 6px; }
-    .section-head p { color: var(--muted); margin: 0; }
+    .btn-light { background: var(--cream); color: var(--deep-brown); }
+    .btn-outline-light { background: transparent; color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.65); }
+    .btn-dark { background: linear-gradient(135deg, var(--earth-brown), var(--deep-brown)); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--deep-brown); border: 1.5px solid var(--border); }
 
+    .container { max-width: 1180px; margin: 0 auto; padding: 48px 20px 24px; }
+
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-top: -38px;
-      margin-bottom: 44px;
+      margin-top: -82px;
+      margin-bottom: 48px;
       position: relative;
       z-index: 5;
     }
@@ -227,38 +238,50 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 20px 16px;
       text-align: center;
-      box-shadow: 0 12px 26px rgba(59, 39, 28, 0.09);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 12px 28px rgba(38, 24, 16, 0.09);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .stat-card:hover { transform: translateY(-4px); border-color: var(--warm-clay); }
-    .stat-card strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--deep-brown); }
-    .stat-card span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(38, 24, 16, 0.14); }
+    .stat-card strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--deep-brown); }
+    .stat-card span { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
 
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 24px rgba(59, 39, 28, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .section-eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--earth-brown);
+      margin-bottom: 6px;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 34px rgba(59, 39, 28, 0.12);
-      border-color: rgba(182, 136, 90, 0.8);
-    }
+    .section-head h2 { font-size: clamp(1.65rem, 3.2vw, 2.25rem); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); margin: 0; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(59, 39, 28, 0.06);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(59, 39, 28, 0.11);
+      border-color: var(--warm-clay);
+    }
+
     .founder-box {
       display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 26px;
-      align-items: start;
-      background: linear-gradient(135deg, #FFFFFF 0%, #FCF9F3 100%);
+      grid-template-columns: 270px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--white) 0%, #FBF7F0 100%);
     }
     .founder-photo {
       width: 100%;
@@ -291,6 +314,7 @@
       margin-bottom: 8px;
     }
 
+    /* Filter & Search */
     .toolbar-row {
       display: flex;
       align-items: center;
@@ -325,6 +349,7 @@
       min-width: 220px;
     }
 
+    /* Team */
     .team-card { text-align: center; }
     .team-avatar {
       width: 92px;
@@ -335,8 +360,10 @@
       margin: 0 auto 12px;
       display: block;
       cursor: pointer;
+      background: var(--cream);
     }
 
+    /* Donate Cards with bkash.png & nagad.png + Label in Front */
     .pay-card-head {
       display: flex;
       align-items: center;
@@ -389,6 +416,7 @@
     }
     .pay-num-text { font-size: 1.08rem; font-weight: 700; color: var(--deep-brown); }
 
+    /* Modal & Multi-Photo Gallery inside Notice Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -467,6 +495,7 @@
       border-radius: 999px;
     }
 
+    /* Footer */
     .footer {
       background: linear-gradient(180deg, var(--deep-brown) 0%, var(--espresso) 100%);
       color: var(--sand-beige);
@@ -512,6 +541,7 @@
       color: rgba(234, 224, 206, 0.8);
     }
 
+    /* Left Chatbot Icon + Right WhatsApp Button */
     .chat-btn {
       position: fixed;
       left: 20px;
@@ -682,54 +712,54 @@
       <div class="hero-actions">
         <a id="joinFormBtn" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" class="btn btn-gold">Join as Volunteer</a>
         <a href="#notices" class="btn btn-light">Latest Notices</a>
-        <a href="#donate" class="btn btn-outline-light">Support & Donate</a>
+        <a href="#donate" class="btn btn-outline-light">Support &amp; Donate</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="stats-grid reveal visible">
+    <section class="stats-grid reveal">
       <div class="stat-card"><strong id="statVal1">14</strong><span id="statLabel1">Core Team Members</span></div>
       <div class="stat-card"><strong id="statVal2">Updating Soon</strong><span id="statLabel2">Families Supported</span></div>
       <div class="stat-card"><strong id="statVal3">Updating Soon</strong><span id="statLabel3">Active Volunteers</span></div>
-      <div class="stat-card"><strong id="statVal4">Updating Soon</strong><span id="statLabel4">Events & Drives</span></div>
+      <div class="stat-card"><strong id="statVal4">Updating Soon</strong><span id="statLabel4">Events &amp; Drives</span></div>
     </section>
 
-    <section id="about" class="reveal visible" style="margin-bottom:52px;">
+    <section id="about" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">About Foundation</div>
         <h2 id="aboutHeading">Who We Are</h2>
-        <p id="aboutDesc">Shikhor Foundation is an emerging youth-led non-profit initiative in Bangladesh focused on education, environmental care, humanitarian relief, and ethical community leadership.</p>
+        <p id="aboutDesc"></p>
       </div>
       <div class="grid-2">
         <div class="card">
           <span class="pill">MISSION</span>
           <h3>Our Mission</h3>
-          <p id="aboutMission" style="margin:0;color:var(--muted);">To empower youth and support underserved communities across Bangladesh through accessible education, environmental stewardship, humanitarian care, and transparent local action.</p>
+          <p id="aboutMission" style="margin:0;color:var(--muted);"></p>
         </div>
         <div class="card">
           <span class="pill">VISION</span>
           <h3>Our Vision</h3>
-          <p id="aboutVision" style="margin:0;color:var(--muted);">A resilient, compassionate Bangladesh where young people lead honest, sustainable change in their own communities.</p>
+          <p id="aboutVision" style="margin:0;color:var(--muted);"></p>
         </div>
       </div>
     </section>
 
-    <section id="founder" class="reveal visible" style="margin-bottom:52px;">
+    <section id="founder" class="reveal" style="margin-bottom:52px;">
       <div class="card founder-box">
         <img id="founderPhoto" class="founder-photo" src="zarif.jpg" alt="Founder" onerror="this.style.display='none'" />
         <div>
-          <span class="pill" id="founderRole">Founder & CEO / President</span>
+          <span class="pill" id="founderRole">Founder &amp; CEO / President</span>
           <h2 id="founderName" style="margin-bottom:6px;">Md. Shewise Al Islam Zarif</h2>
-          <h3 id="founderHeading" style="font-size:1.15rem;color:var(--earth-brown);">“Together For A Better Tomorrow”</h3>
-          <p id="founderPara1">When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.</p>
-          <p id="founderPara2">Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.</p>
-          <strong id="founderSign" style="color:var(--deep-brown);">— Md. Shewise Al Islam Zarif, Founder & CEO / President</strong>
+          <h3 id="founderHeading" style="font-size:1.15rem;color:var(--earth-brown);"></h3>
+          <p id="founderPara1"></p>
+          <p id="founderPara2"></p>
+          <strong id="founderSign" style="color:var(--deep-brown);"></strong>
         </div>
       </div>
     </section>
 
-    <section id="initiatives" class="reveal visible" style="margin-bottom:52px;">
+    <section id="initiatives" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">What We Do</div>
         <h2>Our Initiatives</h2>
@@ -738,10 +768,10 @@
       <div id="initGrid" class="grid-3"></div>
     </section>
 
-    <section id="notices" class="reveal visible" style="margin-bottom:52px;">
+    <section id="notices" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Announcements</div>
-        <h2>Notices & Circulars</h2>
+        <h2>Notices &amp; Circulars</h2>
         <p>Official updates, events, and orders from the foundation.</p>
       </div>
       <div class="toolbar-row">
@@ -761,10 +791,10 @@
       </div>
     </section>
 
-    <section id="gallery" class="reveal visible" style="margin-bottom:52px;">
+    <section id="gallery" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Field Moments</div>
-        <h2 id="showcaseHeading">Community & Field Highlights</h2>
+        <h2 id="showcaseHeading">Community &amp; Field Highlights</h2>
         <p id="showcaseSub">Moments from our youth-led grassroots initiatives across Bangladesh.</p>
       </div>
       <div class="card" style="margin-bottom:22px;">
@@ -772,8 +802,8 @@
           <img id="showcaseImg" class="item-img" style="height:245px;margin:0;" src="gallery1.jpg" alt="Showcase" onclick="openImageModal(this.src, document.getElementById('showcaseTitle').textContent, document.getElementById('showcaseBody').textContent)" onerror="this.style.display='none'" />
           <div>
             <span class="pill">FEATURED HIGHLIGHT</span>
-            <h3 id="showcaseTitle">Rooted in Empathy, Driven by Youth</h3>
-            <p id="showcaseBody" style="margin:0;color:var(--muted);">Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.</p>
+            <h3 id="showcaseTitle"></h3>
+            <p id="showcaseBody" style="margin:0;color:var(--muted);"></p>
           </div>
         </div>
       </div>
@@ -785,16 +815,16 @@
       <div id="galleryGrid" class="grid-3"></div>
     </section>
 
-    <section id="projectsSection" class="reveal visible" style="margin-bottom:52px;display:none;">
+    <section id="projectsSection" class="reveal" style="margin-bottom:52px;display:none;">
       <div class="section-head">
         <div class="section-eyebrow">Community Action</div>
-        <h2>Group Work & Projects</h2>
+        <h2>Group Work &amp; Projects</h2>
         <p>Grassroots drives and ongoing community projects.</p>
       </div>
       <div id="projectsGrid" class="grid-3"></div>
     </section>
 
-    <section id="volunteers" class="reveal visible" style="margin-bottom:52px;">
+    <section id="volunteers" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Volunteer Wings</div>
         <h2>Our Volunteers</h2>
@@ -803,19 +833,19 @@
       <div id="volGrid" class="grid-3"></div>
     </section>
 
-    <section id="team" class="reveal visible" style="margin-bottom:52px;">
+    <section id="team" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
-        <div class="section-eyebrow">Leadership & Members</div>
+        <div class="section-eyebrow">Leadership &amp; Members</div>
         <h2>Our People</h2>
         <p>Core leadership and active members driving Shikhor Foundation.</p>
       </div>
       <div id="teamGrid" class="grid-3"></div>
     </section>
 
-    <section id="donate" class="reveal visible" style="margin-bottom:36px;">
+    <section id="donate" class="reveal" style="margin-bottom:36px;">
       <div class="section-head">
-        <div class="section-eyebrow">Contribution & Benefits</div>
-        <h2>Donate & Volunteer Perks</h2>
+        <div class="section-eyebrow">Contribution &amp; Benefits</div>
+        <h2>Donate &amp; Volunteer Perks</h2>
         <p>Support our community drives via bKash or Nagad, and explore volunteer facilities.</p>
       </div>
 
@@ -851,7 +881,7 @@
         </div>
       </div>
 
-      <h3 style="margin-bottom:14px;">Volunteer Facilities & Perks</h3>
+      <h3 style="margin-bottom:14px;">Volunteer Facilities &amp; Perks</h3>
       <div id="perksGrid" class="grid-3"></div>
     </section>
   </main>
@@ -871,20 +901,20 @@
 
       <div class="footer-links-col">
         <h4>Quick Navigation</h4>
-        <a href="#about">About & Mission</a>
+        <a href="#about">About &amp; Mission</a>
         <a href="#initiatives">Our Initiatives</a>
-        <a href="#notices">Notices & Circulars</a>
+        <a href="#notices">Notices &amp; Circulars</a>
         <a href="#gallery">Field Gallery</a>
         <a href="#team">Our People</a>
-        <a href="#donate">Donate & Volunteer Perks</a>
+        <a href="#donate">Donate &amp; Volunteer Perks</a>
       </div>
 
       <div class="footer-links-col">
         <h4>Connect With Us</h4>
-        <p style="margin-bottom:6px;">Email: <strong id="footerEmail" style="color:var(--white);">shikhor.foundation.bd@gmail.com</strong></p>
-        <p style="margin-bottom:10px;">WhatsApp: <strong id="footerWa" style="color:var(--white);">+880 1956-631465</strong></p>
-        <a id="footerFb" href="https://www.facebook.com/Shikhor.Foundation.For.BD" target="_blank">Facebook Page</a>
-        <a id="footerInsta" href="https://www.instagram.com/shikhor_foundation" target="_blank">Instagram Profile</a>
+        <p style="margin-bottom:6px;">Email: <strong id="footerEmail" style="color:var(--white);"></strong></p>
+        <p style="margin-bottom:10px;">WhatsApp: <strong id="footerWa" style="color:var(--white);"></strong></p>
+        <a id="footerFb" href="#" target="_blank">Facebook Page</a>
+        <a id="footerInsta" href="#" target="_blank">Instagram Profile</a>
         <a href="admin.html">Admin Studio Login</a>
       </div>
     </div>
@@ -908,7 +938,7 @@
       <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
       <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
     </svg>
-    <span>Help & FAQ</span>
+    <span>Help &amp; FAQ</span>
   </button>
 
   <div class="chat-box" id="chatBox">
@@ -926,16 +956,10 @@
     <span class="wa-label">WhatsApp</span>
   </a>
 
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-    const SUPABASE_URL = "https://etasoiukbsnqayopywhz.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_dOYvEVGeU9-UpPgpKkE2sg_snseysq8";
+  <script>
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const DEFAULT_CMS = {
       site: {
@@ -977,8 +1001,8 @@
         role: "Founder & CEO / President",
         photo: "zarif.jpg",
         heading: "“Together For A Better Tomorrow”",
-        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises. We believe young people in Bangladesh carry extraordinary energy and conscience, and when guided by purpose, they can transform local challenges into lasting hope.",
-        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities. Let us keep our roots strong in integrity and grow together for a kinder, stronger tomorrow.",
+        para1: "When we started Shikhor Foundation, our goal was simple yet deep-rooted: to stand beside people with honesty, empathy, and practical action rather than empty promises.",
+        para2: "Whether it is supporting learning, caring for our environment, or reaching families in need, every step we take belongs to our volunteers, well-wishers, and communities.",
         sign: "— Md. Shewise Al Islam Zarif, Founder & CEO / President"
       },
       initiatives: [
@@ -1037,7 +1061,7 @@
         { id: "tm-4", name: "Md. Shakhawat Hossain Sayem", role: "Head Of Administration & Marketing", photo: "shakhawat.jpg" },
         { id: "tm-5", name: "MD. Minhajul Islam", role: "Head of Accounts & Finance", photo: "minhajul.jpg" },
         { id: "tm-6", name: "Faymul Islam Shafi", role: "Head Of Volunteer", photo: "shafi.jpg" },
-        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "logo.png" },
+        { id: "tm-7", name: "Shaila Ekbal Ritu", role: "Website Management Officer", photo: "Ritu.jpg" },
         { id: "tm-8", name: "Sayed Bin Kamal", role: "Asst. Head Of Administration", photo: "sayed.jpg" },
         { id: "tm-9", name: "Alif Hasan Ayman", role: "Asst. Head of Accounts & Finance", photo: "alif.jpg" },
         { id: "tm-10", name: "Rikto Ruddur Lyric", role: "Asst. Head Of Marketing", photo: "rikto.png" },
@@ -1052,9 +1076,9 @@
         { id: "pk-3", title: "Direct Impact Network", desc: "Collaborate with youth leaders across Bangladesh." }
       ],
       chatFaq: [
-        { id: "faq-1", q: "How to join as volunteer?", a: "Fill out the Direct Volunteer Application form on the website or click 'Join via Google Form'." },
+        { id: "faq-1", q: "How to join as volunteer?", a: "Click 'Join via Google Form' or 'Apply via Google Form' to submit your volunteer application." },
         { id: "faq-2", q: "How can I donate?", a: "Go to the Donate section for our official bKash and Nagad Send Money numbers." },
-        { id: "faq-3", q: "Need more help?", a: "Message us directly on WhatsApp, Facebook, or Instagram using the footer links." }
+        { id: "faq-3", q: "Need more help?", a: "Click the WhatsApp button on the bottom-right or use the Contact buttons to reach us." }
       ]
     };
 
@@ -1066,7 +1090,7 @@
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
@@ -1076,18 +1100,18 @@
       return n.image ? [n.image] : [];
     }
 
-    window.copyText = (text, label = "Copied!") => {
+    function copyText(text, label = "Copied!") {
       const clean = String(text || "").trim();
       if (!clean) return;
       navigator.clipboard?.writeText(clean).catch(() => {});
       const el = document.getElementById("copiedToast");
       el.textContent = label;
       el.classList.add("show");
-      clearTimeout(window.copyText._t);
-      window.copyText._t = setTimeout(() => el.classList.remove("show"), 1800);
-    };
+      clearTimeout(copyText._t);
+      copyText._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
 
-    window.openImageModal = (src, title, desc, fromNoticeIdx = null) => {
+    function openImageModal(src, title, desc, fromNoticeIdx = null) {
       lastNoticeModalIdx = fromNoticeIdx;
       const backBtn = fromNoticeIdx !== null
         ? `<div style="margin-bottom:12px;"><button type="button" class="btn btn-outline btn-sm" onclick="openNoticeModal(${fromNoticeIdx})">← Back to Notice Photos</button></div>`
@@ -1099,9 +1123,9 @@
         ${desc ? `<p style="margin:0;color:var(--muted);">${esc(desc)}</p>` : ""}
       `;
       document.getElementById("infoModal").classList.add("open");
-    };
+    }
 
-    window.openNoticeModal = (idx) => {
+    function openNoticeModal(idx) {
       const n = (activeData.notices || [])[idx];
       if (!n) return;
       lastNoticeModalIdx = idx;
@@ -1135,12 +1159,12 @@
         <p style="margin:0;white-space:pre-line;">${esc(n.body)}</p>
       `;
       document.getElementById("infoModal").classList.add("open");
-    };
+    }
 
-    window.closeInfoModal = () => {
+    function closeInfoModal() {
       lastNoticeModalIdx = null;
       document.getElementById("infoModal").classList.remove("open");
-    };
+    }
 
     function openIdb() {
       return new Promise((resolve) => {
@@ -1166,29 +1190,6 @@
           req.onerror = () => resolve(null);
         });
       } catch (_) { return null; }
-    }
-
-    async function saveCacheCms(cmsObj) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsObj));
-      } catch (_) {}
-      try {
-        const db = await openIdb();
-        if (db) {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(cmsObj, "latest");
-        }
-      } catch (_) {}
-    }
-
-    async function fetchSupabaseCms() {
-      const { data, error } = await supabase
-        .from("site_content")
-        .select("data")
-        .eq("id", 1)
-        .maybeSingle();
-      if (error) throw error;
-      return data && data.data && Object.keys(data.data).length ? data.data : null;
     }
 
     function renderNoticesList(d) {
@@ -1255,13 +1256,13 @@
         site: { ...DEFAULT_CMS.site, ...((raw && raw.site) || {}) },
         stats: { ...DEFAULT_CMS.stats, ...((raw && raw.stats) || {}) },
         founder: { ...DEFAULT_CMS.founder, ...((raw && raw.founder) || {}) },
-        initiatives: Array.isArray(raw?.initiatives) && raw.initiatives.length ? raw.initiatives : DEFAULT_CMS.initiatives,
-        notices: Array.isArray(raw?.notices) && raw.notices.length ? raw.notices : DEFAULT_CMS.notices,
-        gallery: Array.isArray(raw?.gallery) && raw.gallery.length ? raw.gallery : DEFAULT_CMS.gallery,
-        volunteers: Array.isArray(raw?.volunteers) && raw.volunteers.length ? raw.volunteers : DEFAULT_CMS.volunteers,
-        team: Array.isArray(raw?.team) && raw.team.length ? raw.team : DEFAULT_CMS.team,
-        perks: Array.isArray(raw?.perks) && raw.perks.length ? raw.perks : DEFAULT_CMS.perks,
-        chatFaq: Array.isArray(raw?.chatFaq) && raw.chatFaq.length ? raw.chatFaq : DEFAULT_CMS.chatFaq
+        initiatives: Array.isArray(raw && raw.initiatives) && raw.initiatives.length ? raw.initiatives : DEFAULT_CMS.initiatives,
+        notices: Array.isArray(raw && raw.notices) && raw.notices.length ? raw.notices : DEFAULT_CMS.notices,
+        gallery: Array.isArray(raw && raw.gallery) && raw.gallery.length ? raw.gallery : DEFAULT_CMS.gallery,
+        volunteers: Array.isArray(raw && raw.volunteers) && raw.volunteers.length ? raw.volunteers : DEFAULT_CMS.volunteers,
+        team: Array.isArray(raw && raw.team) && raw.team.length ? raw.team : DEFAULT_CMS.team,
+        perks: Array.isArray(raw && raw.perks) && raw.perks.length ? raw.perks : DEFAULT_CMS.perks,
+        chatFaq: Array.isArray(raw && raw.chatFaq) && raw.chatFaq.length ? raw.chatFaq : DEFAULT_CMS.chatFaq
       };
       activeData = d;
 
@@ -1346,7 +1347,7 @@
 
       document.getElementById("teamGrid").innerHTML = (d.team || []).map((m) => `
         <div class="card team-card">
-          <img class="team-avatar" src="${esc(m.photo || "logo.png")}" alt="" onclick="openImageModal(${JSON.stringify(m.photo || "logo.png")}, ${JSON.stringify(m.name || "")}, ${JSON.stringify(m.role || "")})" onerror="this.style.opacity='0.35'" />
+          <img class="team-avatar" src="${esc(m.photo || "logo.png")}" alt="${esc(m.name || "")}" onclick="openImageModal(${JSON.stringify(m.photo || "logo.png")}, ${JSON.stringify(m.name || "")}, ${JSON.stringify(m.role || "")})" onerror="if(this.src.indexOf('logo.png')===-1){this.src='logo.png';}else{this.style.opacity='0.45';}" />
           <h3 style="font-size:1.06rem;margin-bottom:4px;">${esc(m.name)}</h3>
           <div style="font-size:0.85rem;color:var(--muted);">${esc(m.role)}</div>
         </div>
@@ -1384,19 +1385,35 @@
       initRevealAnimations();
     }
 
-    window.toggleFaqAnswer = (button) => {
+    function toggleFaqAnswer(button) {
       const item = button.closest(".faq-item");
       if (!item) return;
       const willOpen = !item.classList.contains("open");
       item.classList.toggle("open", willOpen);
       button.setAttribute("aria-expanded", String(willOpen));
-    };
+    }
 
     function initRevealAnimations() {
-      document.querySelectorAll(".reveal").forEach((el) => {
-        el.classList.add("visible");
-        el.style.opacity = "1";
-        el.style.transform = "none";
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: "0px 0px 120px 0px" });
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          el.classList.add("visible");
+        } else {
+          obs.observe(el);
+        }
       });
     }
 
@@ -1423,8 +1440,6 @@
       document.getElementById("chatBox").classList.toggle("open");
     });
 
-    renderSite(DEFAULT_CMS);
-
     (async function bootSite() {
       let localObj = null;
       try {
@@ -1432,17 +1447,7 @@
         if (raw) localObj = JSON.parse(raw);
       } catch (_) {}
       const idbObj = await loadIdbCms();
-      if (idbObj || localObj) {
-        renderSite(idbObj || localObj);
-      }
-
-      try {
-        const remote = await fetchSupabaseCms();
-        if (remote) {
-          await saveCacheCms(remote);
-          renderSite(remote);
-        }
-      } catch (_) {}
+      renderSite(idbObj || localObj || DEFAULT_CMS);
     })();
   </script>
 </body>
