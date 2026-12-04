@@ -969,6 +969,7 @@
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
+    const DEFAULT_SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbwqfNEkQZTp4T_-UqmewPyh9WpftFpNm3DXknvbJ6un7TlX9UuNdcjXnt-RNAvvEpJI-g/exec";
 
     const DEFAULT_CMS = {
       site: {
@@ -994,7 +995,7 @@
         showcaseTitle: "Rooted in Empathy, Driven by Youth",
         showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
         showcaseImage: "gallery1.jpg",
-        syncEndpoint: "",
+        syncEndpoint: DEFAULT_SYNC_ENDPOINT,
         copyright: "© 2026 Shikhor Foundation — Together For A Better Tomorrow"
       },
       stats: {
@@ -1206,14 +1207,17 @@
     }
 
     async function fetchRemoteCms(localObj) {
-      const endpoint = (localObj && localObj.site && localObj.site.syncEndpoint) || DEFAULT_CMS.site.syncEndpoint || "";
+      const endpoint = ((localObj && localObj.site && localObj.site.syncEndpoint) || DEFAULT_CMS.site.syncEndpoint || DEFAULT_SYNC_ENDPOINT).trim();
       if (!endpoint) return null;
       try {
         const sep = endpoint.includes("?") ? "&" : "?";
         const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return null;
         const json = await res.json();
-        return json && json.record && typeof json.record === "object" ? json.record : json;
+        const candidate = json && json.record && typeof json.record === "object" ? json.record : json;
+        if (!candidate || typeof candidate !== "object" || !candidate.site) return null;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(candidate)); } catch (_) {}
+        return candidate;
       } catch (_) {
         return null;
       }
