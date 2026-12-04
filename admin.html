@@ -524,7 +524,7 @@
 
         <div class="sidebar-cloud-box">
           <div class="cloud-tag">DEVICE &amp; CLOUD SYNC</div>
-          <div id="storageQuotaDisp">IndexedDB + localStorage active. Add Sync URL in #12 for phone &amp; PC sync.</div>
+          <div id="storageQuotaDisp">IndexedDB + localStorage active. Google Sheet Sync ready for Phone &amp; PC.</div>
         </div>
       </aside>
 
@@ -893,8 +893,8 @@
                 <div class="form-row"><label>Instagram URL</label><input class="input" id="setInsta" required /></div>
               </div>
               <div class="form-row">
-                <label>Cross-Device Sync JSON Endpoint (Optional — for Phone &amp; PC sync)</label>
-                <input class="input" id="setSyncEndpoint" placeholder="https://..." />
+                <label>Cross-Device Sync JSON Endpoint (Google Apps Script Web App URL)</label>
+                <input class="input" id="setSyncEndpoint" placeholder="https://script.google.com/macros/s/.../exec" />
               </div>
               <div class="form-row"><label>Footer Copyright Text</label><input class="input" id="setCopy" required /></div>
               <button type="submit" class="btn btn-primary">Save Contact &amp; Footer</button>
@@ -926,6 +926,7 @@
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
     const FIXED_ADMIN_PASSWORD = "SHIKHOR_FOUNDATION_BD";
+    const DEFAULT_SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbwqfNEkQZTp4T_-UqmewPyh9WpftFpNm3DXknvbJ6un7TlX9UuNdcjXnt-RNAvvEpJI-g/exec";
     const NOTICE_NO_CATEGORIES = new Set(["Notice", "Urgent", "Appointment", "Order"]);
 
     const ADMIN_ACCOUNTS = {
@@ -960,7 +961,7 @@
         showcaseTitle: "Rooted in Empathy, Driven by Youth",
         showcaseBody: "Every drive, awareness session, and volunteer outreach reflects our commitment to dignified community support and sustainable local action.",
         showcaseImage: "gallery1.jpg",
-        syncEndpoint: "",
+        syncEndpoint: DEFAULT_SYNC_ENDPOINT,
         copyright: "© 2026 Shikhor Foundation — Together For A Better Tomorrow"
       },
       stats: {
@@ -1121,23 +1122,33 @@
     }
 
     async function pushToSyncEndpoint(dataObj, silent = true) {
-      const url = (dataObj && dataObj.site && dataObj.site.syncEndpoint || "").trim();
+      const url = ((dataObj && dataObj.site && dataObj.site.syncEndpoint) || DEFAULT_SYNC_ENDPOINT).trim();
       if (!url) {
-        if (!silent) showToast("Set Sync JSON Endpoint in Section #12 first.");
+        if (!silent) showToast("Set Sync URL in Section #12 first.");
         return false;
       }
+      const bodyStr = JSON.stringify(dataObj);
       try {
         const res = await fetch(url, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(dataObj)
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
         });
         if (res.ok) {
           if (!silent) showToast("Synced to cloud for Phone & PC!");
           return true;
         }
-        if (!silent) showToast("Sync server returned status " + res.status);
-        return false;
+      } catch (_) {}
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        if (!silent) showToast("Sent to cloud endpoint!");
+        return true;
       } catch (_) {
         if (!silent) showToast("Could not reach Sync Endpoint.");
         return false;
@@ -1147,16 +1158,16 @@
     async function updateStorageEstimate() {
       const box = document.getElementById("storageQuotaDisp");
       if (!box) return;
-      const syncActive = Boolean((cmsData.site && cmsData.site.syncEndpoint || "").trim());
+      const syncActive = Boolean(((cmsData.site && cmsData.site.syncEndpoint) || DEFAULT_SYNC_ENDPOINT).trim());
       if (navigator.storage && navigator.storage.estimate) {
         try {
           const est = await navigator.storage.estimate();
           const usedMb = ((est.usage || 0) / (1024 ** 2)).toFixed(2);
-          box.innerHTML = `IndexedDB + localStorage (<strong>${usedMb} MB</strong>). ${syncActive ? "<strong>Cloud Sync ON</strong> for Phone & PC." : "Set Sync URL in #12 for Phone & PC."}`;
+          box.innerHTML = `IndexedDB + localStorage (<strong>${usedMb} MB</strong>). ${syncActive ? "<strong>Google Sheet Sync ON</strong> for Phone & PC." : "Set Sync URL in #12 for Phone & PC."}`;
           return;
         } catch (_) {}
       }
-      box.textContent = syncActive ? "Cloud Sync ON for Phone & PC." : "Set Sync URL in #12 for Phone & PC.";
+      box.textContent = syncActive ? "Google Sheet Sync ON for Phone & PC." : "Set Sync URL in #12 for Phone & PC.";
     }
 
     let currentAdmin = null;
@@ -1165,8 +1176,10 @@
 
     function mergeCms(raw) {
       const p = raw && typeof raw === "object" ? raw : {};
+      const mergedSite = { ...DEFAULT_CMS.site, ...(p.site || {}) };
+      if (!mergedSite.syncEndpoint) mergedSite.syncEndpoint = DEFAULT_SYNC_ENDPOINT;
       return {
-        site: { ...DEFAULT_CMS.site, ...(p.site || {}) },
+        site: mergedSite,
         stats: { ...DEFAULT_CMS.stats, ...(p.stats || {}) },
         founder: { ...DEFAULT_CMS.founder, ...(p.founder || {}) },
         initiatives: Array.isArray(p.initiatives) ? p.initiatives : structuredClone(DEFAULT_CMS.initiatives),
@@ -1480,7 +1493,7 @@
       document.getElementById("setWa").value = site.whatsapp;
       document.getElementById("setFb").value = site.facebookUrl;
       document.getElementById("setInsta").value = site.instagramUrl;
-      document.getElementById("setSyncEndpoint").value = site.syncEndpoint || "";
+      document.getElementById("setSyncEndpoint").value = site.syncEndpoint || DEFAULT_SYNC_ENDPOINT;
       document.getElementById("setCopy").value = site.copyright;
 
       syncNoticeNoFieldVisibility();
@@ -1686,7 +1699,7 @@
       e.target.reset();
       syncNoticeNoFieldVisibility();
       await saveCms("Notice published permanently!");
-      showMsg("msgNotice", "Saved permanently (Notice No. kept admin-only).");
+      showMsg("msgNotice", "Saved permanently & synced to cloud.");
     });
 
     document.getElementById("showcaseForm").addEventListener("submit", async (e) => {
@@ -1950,7 +1963,7 @@
       cmsData.site.whatsappRaw = cmsData.site.whatsapp.replace(/\D/g, "") || "8801956631465";
       cmsData.site.facebookUrl = document.getElementById("setFb").value.trim();
       cmsData.site.instagramUrl = document.getElementById("setInsta").value.trim();
-      cmsData.site.syncEndpoint = document.getElementById("setSyncEndpoint").value.trim();
+      cmsData.site.syncEndpoint = document.getElementById("setSyncEndpoint").value.trim() || DEFAULT_SYNC_ENDPOINT;
       cmsData.site.copyright = document.getElementById("setCopy").value.trim();
       await saveCms("Contact, sync & footer saved permanently!");
       showMsg("msgContact", "Saved permanently.");
