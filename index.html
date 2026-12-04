@@ -69,7 +69,6 @@
       transform: translateY(0);
     }
 
-    /* Navigation */
     .nav {
       position: sticky;
       top: 0;
@@ -141,7 +140,6 @@
     }
     .nav-admin-pill::after { display: none !important; }
 
-    /* Hero */
     .hero {
       position: relative;
       background:
@@ -216,7 +214,6 @@
     .section-head h2 { font-size: 1.9rem; margin-bottom: 6px; }
     .section-head p { color: var(--muted); margin: 0; }
 
-    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -256,7 +253,6 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
-    /* Founder */
     .founder-box {
       display: grid;
       grid-template-columns: 250px 1fr;
@@ -295,7 +291,6 @@
       margin-bottom: 8px;
     }
 
-    /* Filter & Search */
     .toolbar-row {
       display: flex;
       align-items: center;
@@ -330,7 +325,6 @@
       min-width: 220px;
     }
 
-    /* Team */
     .team-card { text-align: center; }
     .team-avatar {
       width: 92px;
@@ -343,7 +337,6 @@
       cursor: pointer;
     }
 
-    /* Donate Cards with bkash.png & nagad.png + Label in Front */
     .pay-card-head {
       display: flex;
       align-items: center;
@@ -396,7 +389,6 @@
     }
     .pay-num-text { font-size: 1.08rem; font-weight: 700; color: var(--deep-brown); }
 
-    /* Modal & Multi-Photo Gallery inside Notice Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -475,7 +467,6 @@
       border-radius: 999px;
     }
 
-    /* Footer */
     .footer {
       background: linear-gradient(180deg, var(--deep-brown) 0%, var(--espresso) 100%);
       color: var(--sand-beige);
@@ -521,7 +512,6 @@
       color: rgba(234, 224, 206, 0.8);
     }
 
-    /* Left Chatbot Icon + Right WhatsApp Button */
     .chat-btn {
       position: fixed;
       left: 20px;
@@ -597,7 +587,6 @@
     }
     .faq-item.open .faq-answer { display: block; }
 
-    /* Main website sections use normal page scrolling; only the chatbot FAQ scrolls internally. */
     #initGrid, #noticeGrid, #galleryGrid, #projectsGrid,
     #volGrid, #teamGrid, #perksGrid {
       max-height: none;
@@ -693,7 +682,7 @@
       <div class="hero-actions">
         <a id="joinFormBtn" href="https://forms.gle/G841ht9aQ9ca1ja86" target="_blank" class="btn btn-gold">Join as Volunteer</a>
         <a href="#notices" class="btn btn-light">Latest Notices</a>
-        <a href="#donate" class="btn btn-outline-light">Support &amp; Donate</a>
+        <a href="#donate" class="btn btn-outline-light">Support & Donate</a>
       </div>
     </div>
   </header>
@@ -703,7 +692,7 @@
       <div class="stat-card"><strong id="statVal1">14</strong><span id="statLabel1">Core Team Members</span></div>
       <div class="stat-card"><strong id="statVal2">Updating Soon</strong><span id="statLabel2">Families Supported</span></div>
       <div class="stat-card"><strong id="statVal3">Updating Soon</strong><span id="statLabel3">Active Volunteers</span></div>
-      <div class="stat-card"><strong id="statVal4">Updating Soon</strong><span id="statLabel4">Events &amp; Drives</span></div>
+      <div class="stat-card"><strong id="statVal4">Updating Soon</strong><span id="statLabel4">Events & Drives</span></div>
     </section>
 
     <section id="about" class="reveal" style="margin-bottom:52px;">
@@ -730,7 +719,7 @@
       <div class="card founder-box">
         <img id="founderPhoto" class="founder-photo" src="zarif.jpg" alt="Founder" onerror="this.style.display='none'" />
         <div>
-          <span class="pill" id="founderRole">Founder &amp; CEO / President</span>
+          <span class="pill" id="founderRole">Founder & CEO / President</span>
           <h2 id="founderName" style="margin-bottom:6px;">Md. Shewise Al Islam Zarif</h2>
           <h3 id="founderHeading" style="font-size:1.15rem;color:var(--earth-brown);"></h3>
           <p id="founderPara1"></p>
@@ -752,7 +741,7 @@
     <section id="notices" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Announcements</div>
-        <h2>Notices &amp; Circulars</h2>
+        <h2>Notices & Circulars</h2>
         <p>Official updates, events, and orders from the foundation.</p>
       </div>
       <div class="toolbar-row">
@@ -775,7 +764,7 @@
     <section id="gallery" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
         <div class="section-eyebrow">Field Moments</div>
-        <h2 id="showcaseHeading">Community &amp; Field Highlights</h2>
+        <h2 id="showcaseHeading">Community & Field Highlights</h2>
         <p id="showcaseSub">Moments from our youth-led grassroots initiatives across Bangladesh.</p>
       </div>
       <div class="card" style="margin-bottom:22px;">
@@ -799,7 +788,7 @@
     <section id="projectsSection" class="reveal" style="margin-bottom:52px;display:none;">
       <div class="section-head">
         <div class="section-eyebrow">Community Action</div>
-        <h2>Group Work &amp; Projects</h2>
+        <h2>Group Work & Projects</h2>
         <p>Grassroots drives and ongoing community projects.</p>
       </div>
       <div id="projectsGrid" class="grid-3"></div>
@@ -816,7 +805,7 @@
 
     <section id="team" class="reveal" style="margin-bottom:52px;">
       <div class="section-head">
-        <div class="section-eyebrow">Leadership &amp; Members</div>
+        <div class="section-eyebrow">Leadership & Members</div>
         <h2>Our People</h2>
         <p>Core leadership and active members driving Shikhor Foundation.</p>
       </div>
@@ -825,8 +814,8 @@
 
     <section id="donate" class="reveal" style="margin-bottom:36px;">
       <div class="section-head">
-        <div class="section-eyebrow">Contribution &amp; Benefits</div>
-        <h2>Donate &amp; Volunteer Perks</h2>
+        <div class="section-eyebrow">Contribution & Benefits</div>
+        <h2>Donate & Volunteer Perks</h2>
         <p>Support our community drives via bKash or Nagad, and explore volunteer facilities.</p>
       </div>
 
@@ -862,7 +851,7 @@
         </div>
       </div>
 
-      <h3 style="margin-bottom:14px;">Volunteer Facilities &amp; Perks</h3>
+      <h3 style="margin-bottom:14px;">Volunteer Facilities & Perks</h3>
       <div id="perksGrid" class="grid-3"></div>
     </section>
   </main>
@@ -882,12 +871,12 @@
 
       <div class="footer-links-col">
         <h4>Quick Navigation</h4>
-        <a href="#about">About &amp; Mission</a>
+        <a href="#about">About & Mission</a>
         <a href="#initiatives">Our Initiatives</a>
-        <a href="#notices">Notices &amp; Circulars</a>
+        <a href="#notices">Notices & Circulars</a>
         <a href="#gallery">Field Gallery</a>
         <a href="#team">Our People</a>
-        <a href="#donate">Donate &amp; Volunteer Perks</a>
+        <a href="#donate">Donate & Volunteer Perks</a>
       </div>
 
       <div class="footer-links-col">
@@ -919,7 +908,7 @@
       <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
       <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
     </svg>
-    <span>Help &amp; FAQ</span>
+    <span>Help & FAQ</span>
   </button>
 
   <div class="chat-box" id="chatBox">
@@ -937,10 +926,16 @@
     <span class="wa-label">WhatsApp</span>
   </a>
 
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://etasoiukbsnqayopywhz.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_dOYvEVGeU9-UpPgpKkE2sg_snseysq8";
     const STORAGE_KEY = "SHIKHOR_FULL_CMS_V2";
     const IDB_NAME = "ShikhorStudioDB";
     const IDB_STORE = "cmsStore";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const DEFAULT_CMS = {
       site: {
@@ -1004,7 +999,7 @@
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
       }[m]));
     }
 
@@ -1014,18 +1009,18 @@
       return n.image ? [n.image] : [];
     }
 
-    function copyText(text, label = "Copied!") {
+    window.copyText = (text, label = "Copied!") => {
       const clean = String(text || "").trim();
       if (!clean) return;
       navigator.clipboard?.writeText(clean).catch(() => {});
       const el = document.getElementById("copiedToast");
       el.textContent = label;
       el.classList.add("show");
-      clearTimeout(copyText._t);
-      copyText._t = setTimeout(() => el.classList.remove("show"), 1800);
-    }
+      clearTimeout(window.copyText._t);
+      window.copyText._t = setTimeout(() => el.classList.remove("show"), 1800);
+    };
 
-    function openImageModal(src, title, desc, fromNoticeIdx = null) {
+    window.openImageModal = (src, title, desc, fromNoticeIdx = null) => {
       lastNoticeModalIdx = fromNoticeIdx;
       const backBtn = fromNoticeIdx !== null
         ? `<div style="margin-bottom:12px;"><button type="button" class="btn btn-outline btn-sm" onclick="openNoticeModal(${fromNoticeIdx})">← Back to Notice Photos</button></div>`
@@ -1037,9 +1032,9 @@
         ${desc ? `<p style="margin:0;color:var(--muted);">${esc(desc)}</p>` : ""}
       `;
       document.getElementById("infoModal").classList.add("open");
-    }
+    };
 
-    function openNoticeModal(idx) {
+    window.openNoticeModal = (idx) => {
       const n = (activeData.notices || [])[idx];
       if (!n) return;
       lastNoticeModalIdx = idx;
@@ -1073,12 +1068,12 @@
         <p style="margin:0;white-space:pre-line;">${esc(n.body)}</p>
       `;
       document.getElementById("infoModal").classList.add("open");
-    }
+    };
 
-    function closeInfoModal() {
+    window.closeInfoModal = () => {
       lastNoticeModalIdx = null;
       document.getElementById("infoModal").classList.remove("open");
-    }
+    };
 
     function openIdb() {
       return new Promise((resolve) => {
@@ -1104,6 +1099,29 @@
           req.onerror = () => resolve(null);
         });
       } catch (_) { return null; }
+    }
+
+    async function saveCacheCms(cmsObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsObj));
+      } catch (_) {}
+      try {
+        const db = await openIdb();
+        if (db) {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(cmsObj, "latest");
+        }
+      } catch (_) {}
+    }
+
+    async function fetchSupabaseCms() {
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("data")
+        .eq("id", 1)
+        .maybeSingle();
+      if (error) throw error;
+      return data && data.data && Object.keys(data.data).length ? data.data : null;
     }
 
     function renderNoticesList(d) {
@@ -1292,13 +1310,13 @@
       initRevealAnimations();
     }
 
-    function toggleFaqAnswer(button) {
+    window.toggleFaqAnswer = (button) => {
       const item = button.closest(".faq-item");
       if (!item) return;
       const willOpen = !item.classList.contains("open");
       item.classList.toggle("open", willOpen);
       button.setAttribute("aria-expanded", String(willOpen));
-    }
+    };
 
     function initRevealAnimations() {
       const els = document.querySelectorAll(".reveal");
@@ -1348,6 +1366,14 @@
       } catch (_) {}
       const idbObj = await loadIdbCms();
       renderSite(idbObj || localObj || DEFAULT_CMS);
+
+      try {
+        const remote = await fetchSupabaseCms();
+        if (remote) {
+          await saveCacheCms(remote);
+          renderSite(remote);
+        }
+      } catch (_) {}
     })();
   </script>
 </body>
